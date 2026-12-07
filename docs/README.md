@@ -1,0 +1,1046 @@
+# Clip Snapper beta_0.1.0
+
+`ClipSnapper.exe` (wersja 0.1.0-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+
+## Zasady
+
+- Pliki dodajesz przeciągnięciem na okno (pliki lub folder, bez podfolderów) albo przyciskami.
+- Oryginały nigdy nie są zmieniane ani nadpisywane. Wyniki trafiają do podfolderu obok oryginałów
+  albo do wybranego folderu.
+- Każdy plik powstaje najpierw jako `.part`, jest sprawdzany i dopiero wtedy dostaje właściwą nazwę –
+  przerwana konwersja nie zostawia uszkodzonych plików.
+- „Preset” to rozwijana lista gotowych zestawów ustawień; „Brak (własne ustawienia)” niczego nie zmienia.
+  Gdy ręcznie ustawisz to samo co w presecie, lista pokaże jego nazwę.
+- Program potrzebuje `bin\ffmpeg.exe` obok siebie.
+- „Opcje” (u góry okna) otwierają okno ustawień: po lewej lista kategorii, po prawej zawartość wybranej
+  kategorii. Kategorię wybiera kliknięcie albo strzałki góra/dół (`Home`/`End` – pierwsza/ostatnia).
+  Okno zamyka krzyżyk w prawym górnym rogu, `Esc` albo kliknięcie obok okna. Kategorie to między innymi
+  „Ogólne”, „Logi”, „Wygląd” (rozmiary paneli, kolory klipów), „Eksport”,
+  „Rozpoznawanie mowy” i „Cache”.
+  W kategorii wiersze: opis po lewej, przycisk, lista lub przełącznik po prawej. Wynik akcji
+  (np. ile plików usunięto) pokazuje się pod nagłówkiem.
+- „Opcje” → „Ogólne” → „Język programu”: Polski / English. Zmiana działa od razu
+  (plik `%LOCALAPPDATA%\Mimban\settings.json`).
+- „Opcje” → „Logi”: ile miejsca zajmują logi, folder z przyciskiem „Pokaż folder”
+  i „Wyczyść logi” (zostaje log bieżącej sesji).
+  „Czyść logi przy zamykaniu” zostawia 3 ostatnie sesje i każdą, w której był błąd, ostrzeżenie
+  albo awaria – to te logi pomagają znaleźć przyczynę problemu.
+
+## Clip Snapper
+
+Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz na osi czasu i eksportujesz.
+
+**Edycja**
+
+1. Dodaj wideo, dźwięk albo obrazy (JPG, PNG, WebP, BMP, TIFF, GIF) (przeciągnij na okno albo „Dodaj pliki” w zakładce „Pliki robocze”). Po kilku sekundach oś czasu
+   ma miniatury i falę dźwięku. W tle powstaje kopia do podglądu (540p albo 360p, 30 kl./s, postęp widać przy
+   pliku: „Podgląd …%”; powstaje równocześnie z miniaturami) i dźwięk do podglądu. Pliki MP4 i MOV (H.264,
+   HEVC, AV1 – np. nagrania NVIDIA i Xbox Game Bar) podgląd sekwencji odtwarza od razu z oryginału; inne
+   pliki – z kopii, do tego czasu „Przygotowuję płynny podgląd… N%”. Podgląd „Źródło” odtwarza plik od razu.
+2. Kliknij plik, żeby zobaczyć go w podglądzie „Źródło”. Zaznacz fragment uchwytami na pasku albo
+   klawiszami `I` / `O` – albo zostaw cały.
+3. Przeciągnij plik (z listy lub z podglądu źródła) na oś czasu albo prosto na podgląd sekwencji.
+   „Dodaj” / `Enter` wstawia go na koniec.
+4. Na osi czasu: przesuwaj klipy, skracaj je za krawędzie, tnij (`S` w miejscu kursora albo nożyczki
+   i kliknięcie), usuwaj (`Delete`; z `Shift` reszta się dosuwa), kopiuj (`Ctrl+C/X/V`), duplikuj
+   (`Alt` + przeciągnięcie). Jest cofanie (`Ctrl+Z`) i „Historia” na górnym pasku: lista kroków, kliknięcie
+   wraca do wybranego. Przeciągnięcie po pustym miejscu ścieżek zaznacza klipy ramką.
+   **Usuwanie cięcia:** gdy obie części przeciętego klipu są nadal dokładnie obok siebie (niczego nie
+   przesunięto ani nie skrócono), na górnej krawędzi ścieżki w miejscu cięcia widać mały znacznik.
+   Kliknij go (albo zaznacz klawiszem `Enter`) i naciśnij `Delete` – cięcie znika, a klip znowu jest
+   w całości; połączony obraz i dźwięk scalają się razem. Gdy części różniły się głośnością albo
+   ułożeniem obrazu, całość dostaje ustawienia lewej części. Po przesunięciu albo skróceniu części
+   znacznik znika – takiego cięcia nie da się już cofnąć inaczej niż przez `Ctrl+Z`.
+5. Obraz i dźwięk klipu są połączone. `Ctrl+L` je rozłącza (i łączy z powrotem). Głośność klipu: 0–200%.
+
+**Split – 2 lub 3 wideo w jednym kadrze**
+
+- Właściwości → „Podział kadru”: 2 lub 3 kolumny (obok siebie) albo 2 lub 3 wiersze (jeden nad drugim).
+- W podglądzie pojawiają się puste boksy. Przeciągnij wideo na boks – ten, w który trafisz, podświetla się.
+  Upuszczenie nowego wideo na zajęty boks podmienia klip, który jest tam w miejscu kursora.
+- Każdy boks ma własną ścieżkę wideo i audio (V1/A1, V2/A2, V3/A3; podział tworzy brakujące), więc
+  każdy klip tnie się, skraca i ma dźwięk oraz głośność osobno.
+- Klipów nie przenosi się między ścieżkami przeciąganiem w pionie – upuść plik na docelową ścieżkę lub boks.
+- Podgląd zawsze pokazuje to, co jest pod kursorem – także w trakcie przesuwania i skracania klipów.
+
+**Ścieżki**
+
+- Ścieżki wideo (V) i audio (A) są liczone osobno – najwyżej 4 wideo i 4 audio. Układ jak w Premiere:
+  ścieżki wideo rosną w górę (najwyższa na górze, V1 tuż nad A1), audio w dół (A1, pod nią A2…).
+  Wyższa ścieżka wideo jest też wyżej w obrazie – jej klipy leżą nad klipami ścieżek pod nią.
+- „+” w rogu nagłówków otwiera menu: **Wideo + audio** (nowa para), **Tylko wideo** albo **Tylko audio**.
+  Przy każdej pozycji widać, jakie ścieżki powstaną (np. „V2 + A2”). „×” w nagłówku usuwa dowolną
+  ścieżkę (ścieżki o wyższych numerach zsuwają się o jeden); jeśli leżą na niej klipy, program najpierw pyta.
+- Całą ścieżkę (klipy i jej ustawienia: ukrycie, wyciszenie, solo, głośność, zwinięcie) przenosi się,
+  przeciągając jej nagłówek w górę albo w dół – podświetla się ścieżka, na której miejsce trafi, a te
+  pomiędzy przesuwają się o jedną. To samo krok po kroku: „Przesuń wyżej” / „Przesuń niżej” w menu ścieżki
+  (przy szerokich nagłówkach strzałki w nagłówku). „Zaznacz klipy ścieżki” w tym menu zaznacza wszystkie
+  jej klipy – przeciągnięcie jednego przesuwa w czasie całą zawartość ścieżki.
+- Przeciągając plik na oś czasu, upuszczasz go na wybrany wiersz. Obraz trafia na ścieżkę V, a dźwięk
+  na ścieżkę A o tym samym numerze – o ile taka istnieje. Ścieżka bez pary (np. A3, gdy nie ma V3)
+  przyjmuje więc tylko swoją część pliku: upuszczony na nią plik daje sam dźwięk (muzyka, lektor),
+  a na samotną ścieżkę wideo – sam obraz. Podczas przeciągania zaznaczają się dokładnie te wiersze,
+  na które trafi klip.
+- Pasek „Upuść tutaj, żeby utworzyć ścieżki…” u góry osi tworzy nową ścieżkę wideo i (gdy plik ma
+  dźwięk) nową ścieżkę audio, połączone ze sobą.
+- Ścieżki ponad liczbę boksów (bez podziału: V2 i dalsze) są warstwami na cały kadr, rysowanymi nad
+  niższymi – klip można zmniejszyć uchwytami (obraz w obrazie).
+- Nagłówek ścieżki: oko ukrywa obraz, `M` wycisza dźwięk, `S` to solo (słychać tylko ścieżki z `S`).
+  Pod `M` i `S` jest suwak głośności ścieżki (0–200%, dwuklik przywraca 100%); mnoży się z głośnością
+  klipu ustawianą we Właściwościach i działa także w eksporcie.
+- Klip można przenieść na inną ścieżkę: przeciągnij go w górę albo w dół (obraz między ścieżkami V, dźwięk
+  między A) albo zaznacz i naciśnij `Alt`+`↑` / `Alt`+`↓` (w górę i w dół tak, jak widać na ekranie:
+  `Alt`+`↑` na V1 daje V2). Połączony dźwięk zostaje na swojej ścieżce.
+- Znaczniki: `Z` albo przycisk z zakładką dodaje lub usuwa znacznik w miejscu kursora; `,` i `.` skaczą
+  do poprzedniego i następnego. Kursor i klipy przyciągają się do znaczników. Znaczniki zapisują się
+  z projektem.
+- Właściwości klipu z dźwiękiem: „Wyrównaj głośność” mierzy zaznaczone klipy i ustawia im jednakową
+  głośność (około −16 LUFS), nigdy powyżej poziomu, przy którym najgłośniejszy moment by się przesterował.
+  Żeby wyrównać całą sekwencję, zaznacz wszystko (`Ctrl`+`A`).
+- Właściwości klipu z obrazem, „Ułożenie obrazu”: Pozycja (poziomo i pionowo), Skala, Szerokość (po
+  wyłączeniu „Proporcje”), Obrót (dowolny kąt, wokół środka obrazu) i Kadrowanie. Wartości to same liczby:
+  przeciąga się je w lewo lub w prawo (`Shift` – dziesięć razy szybciej, `Ctrl` – dziesięć razy dokładniej),
+  klika i wpisuje albo zmienia strzałkami. Przyciski −90° / +90° obracają o ćwierć obrotu.
+- Kadrowanie na podglądzie: „Kadruj” włącza ramkę z siatką trójpodziału – przeciągnij krawędź albo róg,
+  żeby obciąć obraz, albo środek, żeby przesunąć wycięcie po obrazie; obcięta część jest przyciemniona.
+  `Enter`, `Esc` albo „Gotowe” kończy. Te same wartości widać w wierszu „Obcięte %” (L, G, P, D).
+  Podgląd, eksport i zapis klatki dają ten sam wynik.
+- Zmiana kadru sekwencji tylko docina obraz: klipy zachowują wielkość w pikselach i odległość od środka.
+  Opcja „Dopasuj obraz przy zmianie kadru” pod listą „Kadr” dopasowuje zamiast tego obrazy ułożone
+  automatycznie.
+- Pliki robocze można układać w foldery: przycisk z folderem obok „Dodaj pliki” tworzy folder, plik przeciąga
+  się na folder (albo wybiera folder z listy przy pliku), a wyjmuje, upuszczając na pole „Upuść tutaj,
+  żeby wyjąć z folderu”. Foldery to tylko porządek na liście i zapisują się z projektem.
+- Panel „Właściwości” ma dwie zakładki: „Sekwencja” i „Klip”. Zaznaczenie klipu samo przełącza na „Klip”,
+  a odznaczenie – z powrotem na „Sekwencja”.
+- Kolory klipów: kolor klipu ustawia się w menu klipu (prawy przycisk → „Kolor klipu”: 16 kolorów albo „Domyślny”).
+  Klipy wideo i audio mają kolory osobno – kolor wybrany na klipie wideo nie zmienia połączonego z nim dźwięku.
+  Kolory domyślne klipów wideo i audio ustawia się w „Opcjach” → „Wygląd” → „Kolory klipów”.
+- Menu klipu: prawy przycisk myszy na klipie na osi czasu (albo `Shift`+`F10` na zaznaczonym klipie).
+  Polecenia: Wytnij, Kopiuj, Wklej, Połącz obraz z dźwiękiem / Rozłącz obraz i dźwięk, Wyrównaj głośność,
+  Kanały audio (rozwijana lista: Oba kanały, Lewy kanał w obu głośnikach, Prawy kanał w obu głośnikach, Tylko lewy głośnik, Tylko prawy głośnik),
+  Kolor klipu (rozwijana lista 16 kolorów i „Domyślny”, jak „Label” w Premiere), Usuń, Usuń i dosuń resztę.
+  Działa na całym zaznaczeniu; klip, który nie był zaznaczony, zostaje zaznaczony jako jedyny. Kolor zmienia się
+  tylko klipom tego rodzaju (wideo albo audio), na którym otwarto menu.
+- Kanały audio: gdy dźwięk jest nagrany tylko z jednej strony (np. mikrofon w jednym kanale), „Lewy kanał na oba”
+  albo „Prawy kanał na oba” kopiuje ten kanał na obie strony – w podglądzie i w eksporcie (także WAV i MP3).
+  Ustawia się w menu klipu albo we „Właściwościach” klipu (pole „Kanały” pod głośnością); prawy przycisk na klipie
+  wideo zmienia połączony z nim dźwięk. Klip z takim ustawieniem ma na osi czasu znaczek „L” albo „P”.
+- „Przeciągany klip ucina inne” (dawniej „Nadpisywanie”; przycisk obok przyciągania, klawisz `B`): gdy włączone, przeciągnięty klip ucina to, na co nachodzi –
+  klip przykryty w całości znika, częściowo przykryty zostaje przycięty, przykryty w środku dzieli się na dwa
+  (jak „overwrite” w Premiere). Klipy, które zostaną ucięte, są przygaszone w trakcie przeciągania. Gdy wyłączone
+  (domyślnie), klip nie wejdzie na inny – po puszczeniu trafia w najbliższe wolne miejsce. `Ctrl`+`Z` cofa.
+- **Lista czcionek** (napisy i ramki tekstowe, jak w Premiere Pro): przycisk „Czcionka” otwiera listę wszystkich
+  rodzin zainstalowanych w systemie; przy każdej słowo „Przykład” napisane tą czcionką. Strzałka przy nazwie
+  (albo `→`) rozwija rodzinę do jej stylów (Thin, Light, Regular, Medium, SemiBold, Bold, Black, z kursywami –
+  tyle, ile ma rodzina), każdy też z próbką. Pole szukania (pisanie od razu po otwarciu), `↑` `↓` i `Enter`
+  wybierają, `Esc` zamyka. Gwiazdka (albo `Ctrl`+`Enter`) dodaje rodzinę do ulubionych, gwiazdka obok pola
+  szukania pokazuje tylko ulubione (zapamiętane w ustawieniach). Wybranie rodziny zostawia najbliższy styl
+  (Light zostaje Light), a pole „Styl” zmienia sam styl.
+- **Przełączniki tekstu**: pogrubienie i kursywa (dodatkowe, na każdym stylu – także takim, który ich nie ma),
+  wersaliki, kapitaliki, indeks górny, indeks dolny, podkreślenie; „Odstęp liter” w tysięcznych częściach
+  rozmiaru (jak w programach graficznych), „Kerning” automatyczny albo wyłączony, „Interlinia %”.
+  Podgląd, eksport i zapis klatki pokazują je tak samo.
+- Ramki tekstowe: przycisk „T” na pasku osi czasu albo `Ctrl`+`T` dodaje w miejscu kursora ramkę z tekstem (3 s)
+  na najniższej wolnej ścieżce V2 lub wyższej (gdy żadna nie jest wolna, powstaje nowa ścieżka). Ramka jest klipem
+  wideo: przesuwa się, skraca, tnie i kopiuje jak inne klipy i leży nad ścieżkami pod nią (V2 nad V1). Tekst
+  wpisujesz wprost na podglądzie: po dodaniu ramki od razu się pisze, później wystarczy dwuklik na ramce
+  (`Esc` albo kliknięcie obok kończy; to samo pole jest też w zakładce „Klip”). Wygląd w zakładce „Klip”:
+  czcionka i styl (lista czcionek opisana niżej), rozmiar (% wysokości kadru), przełączniki tekstu, odstęp liter,
+  kerning, kolor, wyrównanie, interlinia, obrys (grubość i kolor), tło pod tekstem (krycie i kolor), cień. Uchwyty ramki na podglądzie zmieniają jej kształt – tekst zawija się do
+  szerokości ramki („Dopasuj do tekstu” wraca do ramki tak dużej jak tekst); z `Shift` uchwyty skalują całość.
+  Pozycja, skala i obrót także w „Ułożeniu obrazu”. Eksport i zapis klatki pokazują tekst tak samo jak podgląd.
+  Projekt otwarty na komputerze bez danej czcionki pokaże ją jako brakującą i użyje zastępczej.
+- Napisy: przycisk z ikoną napisów na pasku osi czasu, `Shift`+`T` albo dwuklik na ścieżce napisów dodaje napis
+  w miejscu kursora (2 s albo do następnego napisu). Ścieżki napisów N1–N6 leżą nad wideo (dodaje się je też
+  w menu „+” nad nagłówkami ścieżek); napis przesuwa się, skraca, tnie (`S`), kopiuje i usuwa jak każdy klip.
+  Zakładka „Napisy” we Właściwościach (otwiera się po zaznaczeniu napisu albo kliknięciu nazwy ścieżki):
+  lista napisów z polem tekstu i czasami do wpisania (np. `1:02.50`), podświetlony napis pod kursorem,
+  ostrzeżenia (ponad 20 znaków na sekundę, więcej niż 2 wiersze, krócej niż 0,8 s), podział w miejscu kursora,
+  łączenie z następnym, usuwanie, `Ctrl`+`Enter` – następny napis (na końcu nowy), szukaj i zamień,
+  przesunięcie wszystkich napisów ścieżki o podaną liczbę sekund, wczytanie pliku .srt / .vtt (na nową ścieżkę
+  albo w miejsce obecnych; kodowanie UTF-8, UTF-16 albo Windows-1250) i zapis ścieżki jako .srt.
+  Wygląd ustawia się dla całej ścieżki: czcionka i styl, rozmiar, kolor, tło (obrys, cień, pole
+  z kryciem, bez tła), położenie, odstęp od krawędzi, wyrównanie, szerokość, przełączniki tekstu, odstęp liter,
+  kerning, interlinia, „Słowa”: cały
+  napis naraz, „Podświetlenie słowa” (słowo, które właśnie pada, ma „Kolor słowa”) albo „Słowo po słowie”
+  (słowa pojawiają się w chwili, gdy padają; miejsce reszty jest zostawione, tekst nie skacze). Czasy słów
+  pochodzą z rozpoznawania mowy; po poprawieniu tekstu słowa, które zostały, trzymają swój czas, a nowe
+  lub zmienione dostają czas między sąsiadami. W napisach wpisanych ręcznie albo wczytanych z pliku słowa
+  rozkładają się równo w czasie napisu. W eksporcie wszystkie napisy wtopione w obraz rysuje biblioteka libass
+  z ffmpeg, tym samym stylem czcionki co podgląd (bez libass – prostszy filtr, bez przełączników i stylu słów);
+  w pliku .srt są zwykłe napisy. Podgląd pokazuje
+  napisy tak, jak trafią do pliku (te same podziały wierszy). Oko przy nazwie ścieżki ukrywa jej napisy
+  w podglądzie i w eksporcie. W eksporcie pole „Napisy”: wtopione w obraz, osobny plik .srt (obok filmu;
+  druga i trzecia ścieżka jako `nazwa.N2.srt`), oba albo bez napisów. Zapis klatki zawiera napisy.
+- Rozpoznawanie mowy: „Rozpoznaj mowę” w zakładce „Napisy” zamienia dialog z sekwencji na napisy. Działa na
+  komputerze, bez wysyłania nagrań. Przy pierwszym użyciu program pyta o pobranie plików (silnik whisper.cpp
+  i model języka `large-v3-turbo`, razem około 0,55 GB; na komputerze z kartą NVIDIA dodatkowo wersja silnika
+  dla karty, około 0,65 GB do pobrania) do folderu `speech\` obok programów. Pobieranie można anulować
+  i dokończyć później – zaczyna od miejsca, w którym stanęło. Potem: wybór języka nagrania („Wykryj
+  automatycznie” albo konkretny – pewniejsze przy krótkich nagraniach), pasek postępu, „Anuluj”. Rozpoznawany
+  jest dźwięk całej sekwencji tak, jak go słychać (wyciszone ścieżki są pomijane). Napisy trafiają na ścieżkę
+  napisów; jeśli są już na niej napisy, program pyta: nowa ścieżka czy zastąpienie. Całość cofa jedno `Ctrl`+`Z`.
+  Gdy karta graficzna nie da się użyć, rozpoznawanie przechodzi samo na procesor (wolniej) i mówi o tym.
+  Tekst warto przejrzeć: nazwy własne bywają błędne, a przy muzyce lub ciszy zdarzają się zmyślone słowa.
+  Napisy są dopasowane do słów: każde słowo ma swój czas, napis zaczyna się tuż przed pierwszym słowem, kończy
+  chwilę po ostatnim i dzieli się na pauzach – także przy głośnym tle (silnik, muzyka), które nie ma przerw.
+  „Opcje” → „Rozpoznawanie mowy”: zajęte miejsce, folder, „Pobierz pliki” / „Usuń pliki”.
+  Opcja „Rozpoznaj mówców po głosie” w tym samym oknie oznacza, kto mówi: kolorem napisu, osobnymi ścieżkami albo
+  imieniem przed tekstem. Głosy podobne do siebie albo nakładające się rozmowy mogą zostać pomylone – wynik warto
+  sprawdzić. Rozpoznane napisy są dopasowane do chwil, w których słychać mowę.
+- Odtwarzanie: `Spacja` na końcu sekwencji zaczyna od początku. Przycisk pętli na pasku osi czasu (`L`)
+  włącza odtwarzanie w kółko.
+- Znaczniki usuwa się wszystkie naraz przyciskiem „Usuń wszystkie” we Właściwościach sekwencji albo
+  `Shift`+`Z` (da się cofnąć).
+- Przycisk z aparatem obok przycisków klatek zapisuje bieżącą klatkę jako JPG – z oryginalnych plików,
+  w pełnym rozmiarze kadru (w podglądzie „Źródło”: w rozmiarze pliku). Plik trafia do folderu ustawionego
+  na stronie „Eksport”, nazwa to nazwa sekwencji albo pliku z czasem klatki.
+  Działa w podglądzie i w eksporcie.
+
+**Kadrowanie klipu (free transform)**
+
+- Kliknij klip na osi czasu albo w podglądzie: pojawia się ramka z 8 uchwytami. Środek przesuwa obraz,
+  uchwyty skalują – domyślnie z zachowaniem proporcji, z `Shift` bez.
+- Przyciski z ikonami: Wypełnij (strzałki na zewnątrz), Zmieść (strzałki do środka), Wyśrodkuj (celownik)
+  – nazwa pojawia się po najechaniu; do tego pola Skala / Poziomo / Pionowo we Właściwościach;
+  „Resetuj” przywraca domyślne ułożenie i skalę klipu.
+- Kliknięcie obok obrazu w podglądzie (poza kadrem) odznacza klip.
+- Kadr sekwencji: gotowe rozmiary (1920×1080, 1080×1920, 1080×1080, 1080×1350, 1280×720, 2560×1440,
+  3840×2160) albo własny.
+- Klatki/s sekwencji (we „Właściwościach” sekwencji, pod „Kadrem”): „Jak w plikach” (najwięcej z plików wideo
+  sekwencji, do 60) albo 23,976 / 24 / 25 / 29,97 / 30 / 48 / 50 / 59,94 / 60. Dotyczy podglądu, cięć na granicy
+  klatek i eksportu; ustawienie „Klatki/s” na stronie eksportu może je tylko zmniejszyć.
+
+**Podgląd**
+
+- Powiększenie: lista „Dopasuj / 10%…800%” albo `Alt` + kółko myszy (do 1600%); środkowy przycisk
+  myszy przesuwa obraz.
+- Jakość: „Pełna” (oryginał – pełny rozmiar i liczba klatek; plik, którego okno nie umie odtworzyć, dostaje
+  osobną kopię do 1080p i 60 kl./s, robioną w tle przy pierwszym wyborze „Pełnej” – do tego czasu obraz jest
+  w „1/2”), „1/2” (kopia podglądu; zanim powstanie – oryginał), „1/4” (jej mniejsza wersja). Dotyczy tylko
+  podglądu, nie eksportu.
+- **Silnik podglądu (v6).** Podgląd sekwencji nie odtwarza już plików w kilku odtwarzaczach okna naraz.
+  Program sam dekoduje klatki (na karcie graficznej, jeśli się da) i rysuje każdą ścieżkę w jej miejscu kadru;
+  dźwięk wszystkich ścieżek idzie jednym zegarem, a obraz jest rysowany dla czasu tego zegara – obraz i dźwięk
+  nie rozjeżdżają się, kilka ścieżek gra naraz, a przełączenie sekwencji czy skok kursora nie otwiera plików
+  od nowa. Po zatrzymaniu widać dokładnie tę klatkę, na której stoi kursor. Gdy komputer nie nadąża (bardzo
+  wiele ścieżek w „Pełnej”), obraz przechodzi do najbliższej klatki kluczowej zamiast stawać. Dźwięk każdej
+  ścieżki składa osobny odtwarzacz w wątku dźwięku – kawałki łączą się co do próbki.
+- Głośność aplikacji u góry okna: 0–100% i przycisk wyciszenia (`M`). Nie wpływa na eksport.
+- Dźwięk przy przewijaniu: przy przeciąganiu kursora i przechodzeniu o klatkę słychać krótki fragment (80 ms)
+  z miejsca kursora. Wyłącza się w „Opcjach” → „Podgląd” → „Dźwięk przy przewijaniu”.
+- Gdy podgląd nie nadąża (przez 10 s ponad jedna trzecia klatek spóźniona), program proponuje komunikatem
+  niższą jakość; zmienia ją dopiero przycisk w komunikacie. Plik, którego karta graficzna nie dekoduje, dostaje
+  kopię podglądu od razu po dodaniu.
+
+**Oś czasu**
+
+- `Alt` (lub `Ctrl`) + kółko: powiększenie; samo kółko: przewijanie w poziomie. Oś da się oddalić tak,
+  żeby zmieściło się nawet kilka godzin (przycisk „Pokaż całą sekwencję” albo `\`).
+- „Ścieżki” (`T`): wysokość ścieżek – małe / średnie / duże. Gdy panel osi czasu jest wyższy
+  (rozciągnięty uchwytem albo przez układ), ścieżki rozciągają się, żeby go wypełnić.
+  Fale dźwięku są normalizowane do najgłośniejszego miejsca pliku.
+- Głowicę i widok można przesuwać także na pustej osi czasu.
+- Przyciąganie (`N`): kursor przyciąga najmocniej. Nożyczki blisko kursora „zatrzaskują się” na niej
+  (linia zmienia kolor i pokazuje „w miejscu kursora”); `S` tnie zawsze dokładnie w kursora.
+  Kursor i cięcia trzymają się siatki klatek.
+
+**Sekwencje i projekt**
+
+- Zakładka „Sekwencje”: lista z wyszukiwaniem, zmianą nazwy (`F2`), duplikowaniem i usuwaniem oraz
+  folderami (sekwencję przeciąga się na folder; z folderu wyjmuje się ją, upuszczając na pole „Upuść tutaj, żeby
+  wyjąć z folderu”, które pojawia się na czas przeciągania, albo na puste miejsce listy; to samo robi
+  „Folder w zakładce »Sekwencje«” we
+  Właściwościach). Foldery służą tylko do porządku na tej liście – nie dotyczą plików na dysku ani eksportu.
+  Nad osią czasu jest też szybka lista wyboru sekwencji.
+- „Projekt”: Nowy / Otwórz / Zapisz / Zapisz jako (`Ctrl+N/O/S`, `Ctrl+Shift+S`), pod spodem do pięciu
+  ostatnio używanych projektów. Eksport samego dźwięku: format MP3 albo WAV na stronie „Eksport”. Plik projektu to
+  `.csnap` (JSON) – zawiera sekwencje, ustawienia i ścieżki do plików wideo, nie same wideo.
+  Kropka przy nazwie projektu oznacza niezapisane zmiany. Program po zamknięciu nie pamięta, co było
+  otwarte – startuje pusty; wracają tylko preferencje (układ, rozmiary paneli, głośność, ustawienia
+  eksportu). Przy zamykaniu okna z niezapisanymi zmianami program pyta: Zapisz / Nie zapisuj / Anuluj.
+- „Układ”: standardowy, dwa podglądy (źródło i sekwencja obok siebie u góry, pliki i oś czasu na dole
+  – jak w Premiere), panel boczny oraz montażowy (dwa podglądy + narzędzia osi czasu jako pionowy
+  pasek między plikami a osią).
+- Panele można rozciągać: chwyć uchwyt (krótka kreska) w odstępie między panelami i przeciągnij;
+  dwuklik przywraca rozmiar domyślny, strzałki zmieniają rozmiar z klawiatury. Rozmiary są pamiętane
+  osobno dla każdego układu; „Opcje” → „Wygląd” → „Rozmiary paneli” → „Resetuj” czyści wszystkie.
+  Gdy oś czasu ma ustawioną wysokość, ścieżki, które się nie mieszczą, przewija się w pionie.
+
+**Eksport** (przełącznik „Edycja | Eksport” u góry)
+
+- „Eksportuj jako”: „Jeden plik” – cała sekwencja; „Każdy klip osobno” – każdy klip jako osobny plik o nazwie sekwencji
+  z dopiskiem `_01`, `_02`… (w sekwencji z podziałem decydują klipy pierwszego zajętego boksu).
+- Nazwę każdego pliku można zmienić na liście „Pliki do wyeksportowania”: kliknij nazwę, wpisz własną, `Enter`.
+  Pusta nazwa przywraca automatyczną.
+- „Ta sekwencja” albo „Wszystkie”.
+- Presety w grupach: Ogólne, Jakość (wysoki / średni / niski bitrate: 16 / 8 / 3 Mb/s), Sam dźwięk oraz
+  Social media i internet:
+  Discord bez Nitro (do 20 MB), Discord Nitro Basic (do 50 MB), Discord Nitro (do 500 MB), WhatsApp – wideo
+  w czacie (do 16 MB), X / Twitter (do 2:20 i 512 MB), Facebook / Instagram, YouTube. Pod listą jest krótki
+  opis limitu; przy X program ostrzega, gdy plik jest dłuższy niż 2:20. Limity sprawdzone 15.11.2026 –
+  serwisy je zmieniają, więc w razie odrzucenia pliku warto sprawdzić aktualny limit.
+- Bitrate wideo: automatyczny albo własny (suwak i pole w Mb/s). Przy własnym bitrate widać szacowany
+  rozmiar: na minutę, największego pliku i (kolumna „Rozmiar”) każdego pliku. Przy automatycznym
+  rozmiaru nie da się podać z góry – kolumna pokazuje wtedy limit, jeśli jest ustawiony. Dźwięk do 320 kb/s.
+- **Kodowanie** (MP4): „Karta graficzna, gdy jest” (domyślnie; NVIDIA NVENC, kilka razy szybciej) albo
+  „Procesor”. Z limitem rozmiaru pierwsza próba też idzie na kartę; gdy plik nie zmieści się w limicie, eksport
+  powtarza się na procesorze („Opcje” → „Eksport” → „Mały limit rozmiaru: koduj dokładniej, ale wolniej” pozwala
+  małe limity od razu kodować na procesorze). Gdy karta odmówi, ten sam plik koduje procesor (wpis w logach). Kopie podglądu („1/2”, „1/4”) też
+  powstają na karcie, jeśli się da.
+- **Limit rozmiaru pliku**: domyślnie wyłączony (bez limitu). Po włączeniu przełącznika wpisujesz rozmiar w MB
+  i żaden plik go nie przekroczy. Pliki, które
+  i tak są mniejsze, zostają bez zmian; pozostałym program obniża bitrate (w razie potrzeby kodując
+  dwuprzebiegowo, co trwa dłużej). Jeśli limit jest za mały nawet na sam dźwięk, plik dostaje błąd
+  z wyjaśnieniem zamiast przekroczyć limit.
+- Folder docelowy jest pokazany w ramce tuż nad przyciskiem „Eksportuj” („Zmień folder”). Domyślnie:
+  Pulpit; inny folder ustawia „Zmień folder” (tu albo w „Opcjach” → „Eksport”, gdzie jest też powrót do Pulpitu). Istniejące pliki nie są nadpisywane.
+- Przerwy między klipami i puste boksy wychodzą jako czarny obraz i cisza.
+
+**Dobrze wiedzieć**
+
+- Podpowiedzi przy przyciskach pojawiają się od razu; krótka instrukcja i pełna lista skrótów: przycisk „Pomoc” (`F1`).
+- Coś działa źle: `Ctrl`+`Shift`+`M` zaznacza ten moment w logu (z tym, co jest na ekranie i ostatnimi akcjami).
+- Klipy na tej samej ścieżce nie mogą na siebie nachodzić.
+- **Jeden cache.** Wszystko, co program może odtworzyć, leży w folderze `cache\` obok programów:
+  `cache\clipsnapper` (kopie wideo do podglądu, miniatury, fale) i `cache\wv\…` (dane okien wszystkich
+  trzech programów – wcześniej w `AppData\Local\…\WebView2`; stare foldery są usuwane przy starcie).
+  Okno nie robi już własnych kopii plików podglądu. Gdy folderu programów nie da się zapisać albo
+  ścieżka jest bardzo długa, dane okien zostają w `AppData`.
+- „Opcje” → „Cache”: zajęte miejsce (kopie wideo i dane okien osobno), „Rozmiar kopii podglądu” (standardowa 540p – do około 0,45 GB na godzinę nagrania, mała 360p –
+  do około 0,25 GB), limit rozmiaru (po przekroczeniu znikają najdawniej używane), „Pokaż folder” i „Wyczyść”.
+  Czyszczenie zostawia kopie plików otwartych teraz w projekcie (okno podaje, ile zajmują); dane okien
+  znikają przy następnym uruchomieniu programów. Pliki nieużywane od 14 dni znikają same.
+- Kopia podglądu nie zależy od nazwy ani folderu pliku – przeniesiony lub przemianowany plik wczytuje
+  się od razu. Usunięcie pliku z projektu i zamknięcie programu przerywają tworzenie kopii
+  (ffmpeg nie zostaje w tle), a niedokończone pliki są sprzątane.
+- Plik podmieniony na dysku, gdy jest otwarty w projekcie, jest wykrywany po powrocie do okna programu
+  i przed eksportem: podgląd, miniatury i długość odświeżają się same.
+- Jakość „1/4” powstaje w tle przy pierwszym użyciu; do tego czasu widać zwykłą kopię.
+- Okno: min. 1120 × 700.
+
+## Zmiany w beta_0.1.0
+
+07.12.2026 – nowe oznaczenie: wydanie „v9” nazywa się teraz **beta_0.1.0**, a program ma wersję **0.1.0-beta**
+(to dotychczasowy Clip Snapper 6.4.0 – działanie bez zmian). Folder programu: `mimban_process_beta_0.1.0`.
+Numery 6.x i starsze niżej to historia sprzed zmiany oznaczenia.
+
+07.12.2026: z folderu, ze źródeł i z tej instrukcji usunięte Audio Batch Processor i Video Batch Processor
+(pliki programów przeniesione do `archiwalne`).
+
+Clip Snapper 6.4.0 (uwagi z 07.12 03:25 i 14 funkcji ułatwiających pracę, w jednym wydaniu):
+- **Klatki kluczowe pokazują tę samą liczbę co „Właściwości”** (skala w procentach, pozycja w pikselach, krycie
+  i głośność w procentach). Gdy wartość ma klatki, pole we „Właściwościach” pokazuje wartość pod kursorem, a jej
+  zmiana ustawia klatkę w tym miejscu. Przy polach „Pozycja”, „Skala”, „Krycie” i „Głośność” jest romb: dodaje albo
+  usuwa klatkę pod kursorem bez otwierania panelu. Wartość bez klatek działa jak dotąd.
+- **Wiele klatek naraz:** `Ctrl` albo `Shift` + klik, albo ramka narysowana myszą na torach. Zaznaczone klatki
+  przesuwają się razem (myszą albo strzałkami, `Shift` = 10 klatek), `Delete` usuwa je, `Ctrl`+`C` / `Ctrl`+`X` /
+  `Ctrl`+`V` kopiuje, wycina i wkleja w miejscu kursora (także na inny klip), `Ctrl`+`A` zaznacza wszystkie.
+  Kursor w panelu klatek przesuwa się teraz po jego podziałce albo kliknięciem w tor.
+- **Rodzaj ruchu do następnej klatki:** lista „Równo / Łagodnie / Łagodny start / Łagodny koniec / Bez przejścia”
+  (ostatnie = wartość skacze dopiero na następnej klatce; romb jest wtedy kwadratem). `[` i `]` przenoszą kursor na
+  poprzednią i następną klatkę zaznaczonego klipu, także przy zamkniętym panelu.
+- **Rozpoznawanie mowy:** drugi język to teraz przełącznik „W nagraniu występuje drugi język”; lista języków
+  pojawia się po jego włączeniu.
+- **Zakładka „Napisy”:** bez menu z trzema kropkami. Pliki .srt mają dwa przyciski z ikoną, „Zamień” rozwija się
+  przyciskiem przy polu „Szukaj”. Kilka napisów zaznacza się `Ctrl` / `Shift` + klik (albo `Ctrl`+`A`): pojawia się
+  pasek z kolorem, przesunięciem w czasie, przeniesieniem na inną ścieżkę napisów i usuwaniem – dla wszystkich
+  zaznaczonych. Pod listą „Mówcy i długie napisy”: imię mówcy zmienia się w jednym polu we wszystkich napisach
+  zaczynających się od „Imię: ”, a „Podziel dłuższe” tnie napisy dłuższe niż podana liczba znaków (między słowami,
+  z czasem słów). W „Wyglądzie”: „Zapisany styl” – własne style napisów do ponownego użycia. Czas napisu ma czcionkę
+  programu (pola rysowały się czcionką systemową).
+- **Napisy – „Podświetlenie słowa z tłem”** (lista „Słowa” w „Wyglądzie”): wypowiadane słowo zmienia kolor
+  („Kolor wyróżnienia”) i jako jedyne dostaje tło w kolorze z pola „Tło słowa”. W eksporcie tło jest prostokątem
+  wokół liter słowa, tak jak w podglądzie.
+- **Blokada ścieżki** (menu ścieżki → „Zablokuj ścieżkę”; kłódka przy nazwie odblokowuje): klipów zablokowanej
+  ścieżki nie da się zaznaczyć, przesunąć, przeciąć ani usunąć i nic na nią nie trafia.
+- **Klip:** „Wklej właściwości” (`Ctrl`+`Alt`+`V`) przenosi ze skopiowanego klipu ułożenie, obrót, kadrowanie, krycie,
+  zanikanie, kolor, głośność i klatki kluczowe; „Podmień plik” (`Ctrl`+`Alt`+`R`) podkłada pod klip plik wybrany
+  w „Plikach roboczych” – cięcia, miejsce i wygląd zostają; „Stopklatka w miejscu kursora” (`Shift`+`F`) zapisuje
+  klatkę jako JPG w folderze eksportu i kładzie ją nad klipem na 5 s (dźwięk gra dalej).
+- **Oś czasu:** `Shift`+`\` powiększa do zaznaczonych klipów (`\` – cała sekwencja; oba też w menu „Widok”).
+- **Eksport części sekwencji:** `I` i `O` przy podglądzie sekwencji ustawiają zakres (żółty pas na podziałce), `X` go
+  usuwa. „Jeden plik” eksportuje wtedy tylko zakres; strona „Eksport” to pokazuje i ma „Usuń zakres”.
+- **Własne skróty:** „Opcje” → „Skróty” – kliknij skrót i naciśnij nowe klawisze. Skróty systemowe (`Ctrl`+`Z`,
+  `Ctrl`+`C`, `Spacja`, strzałki, `Delete`…) są stałe. Podpowiedzi i „Pomoc” pokazują nadal skróty domyślne.
+- **„Opcje” → „Wygląd” → „Pasek narzędzi osi czasu”:** lista w ramce z nazwami kolumn, wiersze przeciąga się za
+  uchwyt (strzałki zostały dla klawiatury).
+- **Ostatnie projekty** są też na pustej stronie startowej, pod „Dodaj pliki” (lista w menu „Plik” była od 2.0).
+- Ikona narzędzia „Tnij”: żyletka ze ściętymi rogami. Klip przesuwany w lewo na początku sekwencji nie zapisuje już
+  kroków „o 0 klatek”.
+- Ograniczenia: przeciąganie obrazu w podglądzie zmienia nadal położenie całego klipu (wszystkie klatki razem), nie
+  klatkę pod kursorem; własne skróty nie zmieniają tekstów podpowiedzi; stopklatka jest osobnym plikiem JPG – po
+  jego usunięciu z dysku klip zostanie bez obrazu; blokada dotyczy ścieżek wideo i audio (napisy edytuje się w panelu).
+
+Clip Snapper 6.3.0 (uwagi z 07.12 w jednym wydaniu):
+- **Klatki kluczowe:** wartość w wierszu zmienia się przeciągnięciem w lewo albo w prawo, jak inne wartości programu
+  (`Shift` szybciej, `Ctrl` dokładniej; kliknięcie bez ruchu = wpisywanie). Kosz w wierszu usuwa wszystkie klatki tej
+  wartości. Uchwyt u góry panelu zmienia wysokość wierszy, uchwyt przy kolumnie nazw – jej szerokość; oba rozmiary są
+  pamiętane. Klip, który ma klatki, ma na osi czasu mały romb przy prawej krawędzi.
+- **Przycisk „Ścieżki”** zmienia już wysokość także przy wielu ścieżkach (małe < średnie < duże; gdy się nie mieszczą,
+  oś czasu się przewija) i nie rusza ręcznie ustawionej wysokości panelu osi czasu.
+- **Postęp rozpoznawania mowy** pokazuje jedną liczbę, tę samą co pasek: „Krok 2 z 2: Rozpoznawanie mowy i mówców
+  45%” (gdy oba idą równocześnie, liczy się wolniejsze). Zanim model zacznie pracę: „Wczytywanie modelu”, pasek bez
+  wartości.
+- **Nagranie w dwóch językach:** w oknie „Rozpoznaj mowę” pole „Drugi język w nagraniu” (domyślnie „Nie ma”). Po jego
+  wybraniu program rozpoznaje mowę dwa razy i przy każdym napisie zostawia ten przebieg, którego model był pewniejszy,
+  więc komentarz po angielsku zostaje po angielsku. Trwa to około dwa razy dłużej. Bez tego pola wszystko jest
+  zapisywane w języku nagrania, jak dotąd.
+- **Słowa napisu na osi czasu:** „Słowa i czasy” przy napisie (ze strzałką zwinięte / rozwinięte) pokazuje słowa także
+  na osi czasu w miejscu napisu i powiększa oś do tego napisu. Krawędź słowa można przeciągnąć albo przesunąć
+  strzałkami o klatkę; koniec poprzedniego słowa idzie razem z nią. Zwinięcie przywraca poprzednie powiększenie.
+- **Zakładka „Napisy”:** nad listą zostały „Dodaj napis”, „Rozpoznaj mowę” i menu z trzema kropkami („Wczytaj .srt”,
+  „Zapisz .srt”, „Zamień tekst”, „Przesuń wszystkie w czasie”). Przyciski wiersza (podziel, połącz, usuń) widać
+  w zaznaczonym napisie i pod myszą. Kolor napisu to małe kółko; powrót do koloru ścieżki ma własny przycisk „Kolor
+  ścieżki”, widoczny tylko gdy napis ma własny kolor.
+- **Teksty programu** przejrzane w całości: 56 komunikatów i opisów skróconych albo napisanych prościej (bez nazw
+  technicznych, bez zdań o tym, co widać obok, jedno „Szczegóły są w logach.”).
+- Ograniczenia: próg wyboru języka przy dwóch przebiegach jest dobrany na oko – decyzje przy każdym napisie są w logu
+  (`language of …`); słowa na osi czasu pokazują jeden napis naraz.
+
+Clip Snapper 6.2.0 (klatki kluczowe):
+- **Panel „Klatki kluczowe”** pod osią czasu (przycisk z rombem na pasku osi albo `K`). Pokazuje zaznaczony klip
+  rozciągnięty na całą szerokość: wiersze „Skala %”, „Pozycja X %”, „Pozycja Y %”, „Krycie %” i – dla dźwięku albo
+  dźwięku połączonego z obrazem – „Głośność %”.
+- **Wartości działają na to, co klip ma bez klatek:** skala 100 = jego rozmiar, pozycja 0 = jego miejsce (procent
+  kadru), krycie 100 i głośność 100 = jego ustawienia. Przed pierwszą klatką obowiązuje jej wartość, po ostatniej –
+  ostatnia.
+- **Ustawianie:** wpisz wartość w polu (`Enter`) – powstaje klatka w miejscu kursora; romb w wierszu dodaje albo
+  usuwa klatkę; strzałki obok przenoszą kursor do poprzedniej i następnej. Romb na torze można przeciągnąć,
+  przesunąć strzałkami o jedną klatkę obrazu, usunąć (`Delete` albo dwuklik). „Łagodnie” daje miękki start i koniec
+  ruchu od klatki pod kursorem. Powiększenie torów: przyciski lupy albo `Alt` + kółko.
+- **Podgląd i eksport** liczą wartości tym samym wzorem. Cięcie i skracanie klipu zostawia klatki w tych samych
+  chwilach filmu.
+- **Pliki robocze:** ramka przeciągnięta od pustego miejsca listy zaznacza pliki, których dotknie (z `Ctrl` dodaje
+  do zaznaczonych).
+- Ograniczenia: zmiana prędkości klipu przesuwa jego klatki w czasie; ramka tekstowa powiększana klatkami jest
+  w podglądzie mniej ostra niż w eksporcie.
+
+Clip Snapper 6.1.0 (napisy):
+- **Rozpoznawanie mowy pokazuje, gdzie jest i ile zostało:** „Krok 2 z 2: Rozpoznawanie mowy 45%, mówców 60%”,
+  pod spodem „Trwa 2:13, zostało około 3 min”. Pasek pokazuje postęp całego zadania. Czas do końca wynika z postępu,
+  a na samym początku z szybkości poprzednich uruchomień na tym komputerze (`speech\rates.json`).
+- **Mówcy są rozpoznawani równocześnie z mową** (mowa na karcie graficznej, mówcy na procesorze), a nie po niej.
+  Bez karty NVIDIA kolejność zostaje jak dotąd (trzy kroki).
+- **Kolor mówcy to kolor jego ścieżki** („Wygląd” → „Kolor”), a nie własny kolor każdego napisu, który zasłaniał
+  kolor ścieżki. Zmiana koloru ścieżki obejmuje też napisy, które wszystkie miały ten sam własny kolor.
+- **Tło napisów ma ustawienia:** obrys (grubość, kolor), cień (krycie, rozmycie, odległość, kolor), pole (krycie,
+  margines, kolor). Wartości w procentach rozmiaru tekstu; podgląd i eksport rysują to samo.
+- **Słowa:** oprócz „Słowo po słowie” są „Słowo po słowie od środka” (widać tylko słowa już wypowiedziane, wiersz
+  rośnie wokół środka) i „Jedno słowo naraz”.
+- **„Słowa i czasy”** pod tekstem zaznaczonego napisu: początek i koniec każdego słowa można wpisać, gwiazdka wyróżnia
+  słowo kolorem wyróżnienia (także bez trybu słów), klik w słowo przenosi tam kursor, „Rozłóż równo” wraca do równych
+  czasów.
+- **Napis zaznaczony na osi czasu** jest zaznaczany na liście napisów (lista przełącza ścieżkę i przewija się do niego).
+- **Pętla jednego słowa** („zbyt zbyt zbyt zbyt…”) jest skracana do jednego słowa, tak jak wcześniej powtarzane zdanie.
+- **Klik w krawędź klipu nie przycina go** do kursora (przycięcie zaczyna się dopiero od przeciągnięcia).
+- **Log podaje sprzęt:** procesor, pamięć, karty graficzne z pamięcią i wersją sterownika, ekran, wolne miejsce na dysku.
+- Dźwięk podglądu tego samego pliku nie jest już przygotowywany dwa razy naraz (ostrzeżenie „being used by another
+  process” w logu).
+
+Clip Snapper 6.0.0 (folder `mimban_process_v9`; Audio i Video Batch Processor bez zmian względem v8):
+- **Ustawienia okna są pamiętane między uruchomieniami** (rozwinięte sekcje, pasek narzędzi, widok listy plików,
+  szybkość podpowiedzi, model i język rozpoznawania mowy, sposób oznaczania mówców). Wcześniej ginęły przy każdym
+  starcie programu. Leżą w `%LOCALAPPDATA%\ClipSnapper\ui-store.json`.
+- **Cofanie:** `Ctrl`+`Z` działa także zaraz po wyborze z listy rozwijanej i z pola wyszukiwania; do historii weszły
+  foldery plików roboczych (nowy, zmiana nazwy, usunięcie, przeniesienie pliku) i usunięcie tabeli LUT z projektu.
+- **Pliki robocze:** zaznaczanie kilku plików (`Ctrl` + klik, `Shift` + klik) – usuwanie (`Delete`, „×”, menu)
+  i przenoszenie do folderu razem; folder ma ramkę, pusty pokazuje „Pusty folder – przeciągnij tu pliki”; zmiana
+  nazwy folderu (ołówek albo menu); menu pod prawym przyciskiem także na folderze i na pustym miejscu listy
+  („Nowy folder”, „Dodaj pliki”, „Zmień nazwę folderu”, „Usuń folder”); wyszukiwanie pokazuje „Znaleziono: N z M”.
+- **Rozpoznawanie mowy:** koniec z jednym zdaniem powtarzanym do końca filmu (silnik bez przenoszenia kontekstu
+  między fragmentami + odrzucanie zdania powtórzonego trzy razy z rzędu); mówcy: domyślnie każdy na własnej ścieżce
+  napisów (do 6, z kolorem), głosy z kilkoma słowami dołączane do sąsiedniego mówcy, numeracja od najwięcej mówiącego.
+- **Eksport:** ustawienia w czterech zwijanych grupach („Co eksportować”, „Preset”, „Format, obraz i dźwięk”,
+  „Jakość i rozmiar pliku”); **własne presety** („Zapisz jako własny”, grupa „Własne” na liście, „Usuń ten preset”);
+  wszystkie podpisy pod polami w jednym rozmiarze i kolorze.
+- **Teksty:** „Utnij: Przed kursorem / Za kursorem” (zamiast „Przytnij do kursora: Początek / Koniec”),
+  „Klatki na sekundę (FPS)”.
+- Drobne: dźwięk podglądu pliku dodanego drugi raz nie kończy się ostrzeżeniem.
+- **Jeszcze nie w tej wersji:** panel klatek kluczowych (skala, pozycja, krycie, głośność w czasie) i ręczne
+  czasy słów w napisach – następne wydania v9.
+
+## Zmiany w v8
+
+Clip Snapper 5.0.10:
+- Wersja angielska: komunikaty po wyborze czcionki („Caption font: …”, „Text frame font: …”) i po włączeniu
+  przełącznika tekstu („Small caps: on.”) były po polsku. Znalazł to nowy test.
+- Testy w `src\tests\`: doszły testy silnika podglądu, ścieżek, logów i czcionek (wcześniej tylko w piaskownicy czatu 2).
+
+Clip Snapper 5.0.9:
+- **Okno nie zmienia już skali** od `Ctrl` + kółko ani `Ctrl` + plus / minus (zdarzało się przypadkiem). Podgląd
+  i oś czasu mają własne powiększenie (`Alt` + kółko).
+- **Plik projektu (`.csnap`) upuszczony na okno otwiera projekt.**
+- **„Wczytaj plik .cube…”** na liście „Tabela LUT” działa (na Windows kończyło się błędem); to samo dotyczyło
+  pozycji „Nowy folder…” na listach folderów.
+- Podgląd: po zatrzymaniu odtwarzania obraz nie zostaje pusty, gdy kursor cofnie się o klatkę.
+- Teksty: krótsze komunikaty („Brak miejsca – klip dodany na końcu.”, „Ucinanie klipów włączone / wyłączone.”),
+  „Tinta” zamiast „Odcień”, lista „Klatki/s” sekwencji: „Automatycznie (60)” bez podpisu pod spodem.
+- Usunięte pole „Nazwa pliku” z zakładki „Klip” (dodane w 5.0.8) – nazwy plików ustawia się na stronie „Eksport”.
+
+Clip Snapper 5.0.8:
+- **Zaznaczenie połączonego klipu:** po kliknięciu klipu wideo jego połączony dźwięk (i odwrotnie) dostaje białą
+  ramkę – widać, że polecenia obejmą oba. Klipy niepołączone bez zmian.
+- **Zaznaczone napisy** na osi czasu są wypełnione kolorem (wcześniej różniły się tylko obwódką).
+- **Upuszczenie pliku na zajęte miejsce:** komunikat „Brak miejsca – klip dodany na końcu.” jest teraz widoczny
+  (był cichym potwierdzeniem).
+- **Eksport nie zaśmieca folderu docelowego:** w trakcie eksportu leży tam tylko powstający plik (`….mp4.part`);
+  pliki pomocnicze (napisy, czcionki, tabele kolorów, maski) są w `cache\clipsnapper\export-tmp` i znikają po eksporcie.
+- **„Opcje”:** kategoria „Podgląd” ma własną ikonę; opcja „Ciasny limit koduj na procesorze” nazywa się teraz
+  „Mały limit rozmiaru: koduj dokładniej, ale wolniej” (działanie bez zmian; pomiar z 05.12: 2 minuty 1080p60
+  w 70 MB – karta 24 s, procesor 89 s).
+- Przełącznik „Montaż / Eksport” reaguje też na kliknięcie w jego krawędź.
+- Szybciej: miniatury plików od 16 s powstają z klatek kluczowych (było od 60 s); wynik sprawdzenia ffmpeg jest
+  pamiętany między uruchomieniami (start krótszy o ok. 1,5 s).
+- Logi: kliknięcia i przeciągnięcia na osi czasu zapisują klip, ścieżkę i czas; wpis, gdzie trafił dodany plik;
+  bez fałszywych „martwych” kliknięć po przeciągnięciu; podsumowanie sesji z czasem eksportów i koderem;
+  „czeka na obraz” liczone od chwili, gdy ten obraz był potrzebny (wcześniej bywało zawyżone).
+- Źródła: wspólny zestaw testów w `src\tests\` (opis w `tests\README.md`).
+
+Clip Snapper 5.0.7:
+- **„Opcje” → „Eksport” → „Ciasny limit koduj na procesorze”** (domyślnie wyłączone). Po włączeniu eksport MP4
+  z limitem rozmiaru idzie na procesor wtedy, gdy limit zostawia mało danych na obraz – poniżej ok. 4,4 Mb/s dla
+  1080p60, 2,2 Mb/s dla 1080p30, 1 Mb/s dla 720p30 (np. minuta 1080p60 w 20 MB). Procesor daje wtedy trochę lepszy
+  obraz, a eksport trwa kilka razy dłużej. Przy luźniejszym limicie eksport nadal idzie na kartę graficzną.
+  Wyłączone: każdy eksport z limitem zaczyna na karcie (jak w 5.0.6).
+
+Clip Snapper 5.0.6 – szybszy eksport:
+- **Eksport MP4 z limitem rozmiaru idzie najpierw na kartę graficzną** (gdy jest karta NVIDIA i w „Kodowaniu” nie
+  wybrano „Procesor”). Wcześniej limit zawsze oznaczał procesor: 59 s nagrania 1080p60 eksportowało się 74 s przy
+  procesorze zajętym w 97%. Gdy plik z karty nie zmieści się w limicie, eksport powtarza się na procesorze
+  (dwa przebiegi, jak dotąd).
+- **Jedna ścieżka wideo na cały kadr nie jest już nakładana na czarne tło** – ten krok zajmował mniej więcej tyle czasu,
+  co samo odczytanie klatek.
+- „Kodowanie” → „Procesor” działa jak dotąd: wolniej, trochę lepszy obraz przy tym samym rozmiarze.
+
+Clip Snapper 5.0.5:
+- **Podgląd nie zostaje pusty po szybkim kliknięciu w dwa miejsca osi czasu.** Gdy drugie kliknięcie trafiało
+  w chwilę, w której program kończył pokazywać klatkę z pierwszego, obraz nie pojawiał się aż do następnego ruchu
+  (w logu: 6,9 s i 10,2 s czekania).
+- **Cofnij i ponów zostawiają zaznaczenie.** Zakładka „Klip” nie przeskakuje już na „Sekwencja” po `Ctrl`+`Z`.
+- **Lista „Porównanie” pod podglądem** (wcześniej „Warstwy”): „wyłączone”, „prześwit 50%”, „różnica”. Pokazuje naraz
+  obraz z dwóch ścieżek wideo, żeby je dopasować. Jest nieaktywna, dopóki klipy nie leżą na dwóch ścieżkach wideo.
+- **`PageUp` i `PageDown`** – kursor na poprzednie albo następne cięcie (początek albo koniec klipu).
+
+Clip Snapper 5.0.4 – dopasowywanie klipów i praca na osi czasu (wnioski z logu sesji 28.11):
+- **Oko, wyciszenie i solo ścieżki nie są już krokami cofania.** `Ctrl`+`Z` cofa zmiany w projekcie, a to, co jest
+  pokazane i wyciszone, zostaje tak, jak jest. (W jednej sesji 171 z 310 kroków historii to było klikanie oka.)
+- **Lista pod podglądem (od 5.0.5 „Porównanie”)** – „prześwit 50%” (wyższe ścieżki półprzezroczyste) i „różnica” (czarne = obrazy
+  się pokrywają). Do dopasowania dwóch obrazów w czasie, pozycji i skali, bez ruszania krycia klipu. Działa tylko
+  w podglądzie – eksport się nie zmienia; włączone porównanie jest podpisane na obrazie.
+- **„Klip” → „Czas na osi”:** „Początek s” (dokładny początek klipu, wpisywany), „Przesuń o klatki” (−10, −1, +1, +10;
+  to samo co `Alt`+`←`/`→`, z `Shift` o 10) i „Przytnij do kursora” („Początek”, „Koniec”).
+- **`Q` i `W`** – przycina początek albo koniec klipu do kursora. Dotyczy zaznaczonych klipów pod kursorem, a gdy żaden
+  nie jest zaznaczony – wszystkich pod kursorem (np. obie warstwy naraz). Reszta zostaje na miejscu.
+- Po przesunięciu klipu klawiszami komunikat mówi, o ile klatek i gdzie jest teraz początek.
+- „Skala” i „Szerokość” zmieniają się strzałkami co 0,1% (było 0,5%).
+
+Clip Snapper 5.0.3 – ścieżki jak w Premiere:
+- Ścieżki wideo rosną w górę: V2 leży nad V1, V3 nad V2, a nowa ścieżka wideo pojawia się na górze. Wcześniej
+  V2 była pod V1 na osi czasu, a w obrazie nad nią (jej krycie i ułożenie zmieniały to, co widać z V1) – łatwo
+  było się pogubić. Teraz kolejność na osi czasu jest tą samą kolejnością warstw, co w obrazie.
+- Całą ścieżkę przenosi się, przeciągając jej nagłówek w górę albo w dół (z klipami i ustawieniami ścieżki).
+  „Przesuń wyżej” / „Przesuń niżej”, strzałki w szerokich nagłówkach i `Alt`+`↑` / `↓` działają tak,
+  jak widać na ekranie.
+- Menu ścieżki: „Zaznacz klipy ścieżki” – zaznacza wszystkie jej klipy, żeby przesunąć je razem w czasie.
+- Logowanie z 5.0.2 (opis niżej) jest w tej wersji.
+
+Clip Snapper 5.0.2, Audio Batch Processor 2.3.7, Video Batch Processor 1.2.7 – logi i szukanie przyczyn problemów:
+- Awaria w dowolnej części programu (np. w trakcie eksportu) zostawia w logu pełny ślad. Wcześniej program znikał,
+  a log kończył się bez słowa. Następne uruchomienie zapisuje na początku, że poprzednia sesja nie zamknęła się
+  poprawnie (awaria albo wymuszone zamknięcie) i jaki był ostatni wpis.
+- Nieoczekiwany błąd przy jednym pliku (eksport, przetwarzanie w ABP/VBP, rozpoznawanie mowy, pobieranie
+  aktualizacji) kończy tylko to zadanie z komunikatem „Nieoczekiwany błąd programu – szczegóły w logu.”;
+  reszta działa dalej.
+- „Czyść logi przy zamykaniu” zostawia 3 ostatnie sesje i każdą z błędem, ostrzeżeniem albo awarią.
+- Na początku logu jeden wiersz z czasami etapów startu (`start took … ms: settings, cache, ffmpeg, server`),
+  na końcu podsumowanie sesji (czas, ostrzeżenia, błędy; w Clip Snapperze też pliki, eksporty, oczekiwania
+  na obraz, znaczniki).
+- Clip Snapper: `Ctrl`+`Shift`+`M` zaznacza moment w logu („USER MARK”) – razem z tym, co jest na ekranie,
+  stanem dekodera widocznych klipów i ostatnimi akcjami. Gdy coś działa źle, wystarczy nacisnąć skrót
+  i napisać, co się stało.
+- Clip Snapper: wpis „waits for a picture” mówi, co się działo (odtwarzanie czy postój, ile sekund po której
+  zmianie, w którym miejscu pliku) i co robił dekoder; po nim wpis „has its picture … after N s”.
+- Clip Snapper: wpisy z okna programu mają czas, w którym zdarzenie naprawdę zaszło (wiersze trybu debugowania
+  dochodziły paczkami co 2 s); błąd strony zapisuje też ostatnie ~20 akcji, nawet bez trybu debugowania.
+- Mniej szumu: bez wierszy o rutynowych zapytaniach okna (co 5 s), bez nieszkodliwych uwag ffmpeg („UDTA parsing
+  failed” z nagrań NVIDIA, „no chroma sample location”), stan w trybie debugowania tylko wtedy, gdy się zmienił;
+  plik logu trafia na dysk od razu przy ostrzeżeniu i błędzie, a poza tym raz na sekundę.
+
+Clip Snapper 5.0.1:
+- Poziomy pasek przewijania osi czasu jest zawsze na dole panelu. Wcześniej leżał pod ostatnią ścieżką: w wysokim
+  panelu wisiał w środku, a gdy ścieżki się nie mieściły – znikał pod spodem.
+- Pusta część panelu pod ścieżkami należy do osi czasu (to samo tło, bez „dziury”).
+- Nazwa sekwencji nad podglądem to zwykły napis, nie przycisk.
+
+Clip Snapper 5.0.0 (folder `mimban_process_v8`; Audio i Video Batch Processor bez zmian względem v7). To pierwszy
+z sześciu etapów większej przebudowy – lista etapów jest niżej.
+
+- **Kolory takie same w podglądzie i w eksporcie.** Wszystkie zmiany koloru klipu (suwaki, krzywe, tabela LUT)
+  program zapisuje w jednej tabeli kolorów. Podgląd rysuje nią obraz na karcie graficznej, eksport dostaje tę samą
+  tabelę. Wcześniej podgląd i eksport liczyły kolory osobno i mogły się różnić.
+- **Tabele LUT z pliku `.cube`.** „Klip” → „Kolor” → „Tabela LUT” → „Wczytaj plik .cube…”. Tabela zapisuje się
+  w projekcie (najwyżej 12 na projekt), „Siła LUT %” miesza ją z oryginałem. Kolejność: tabela LUT, potem suwaki,
+  potem krzywe. Program wczytuje tabele 3D; tabel 1D nie.
+- **Eksport nie przyciemnia obrazu.** Zamiana kolorów w eksporcie zaokrągla teraz dokładnie; wcześniej obraz
+  wychodził o 2–3 poziomy (na 255) ciemniejszy od źródła.
+- **„Opcje” → „Podgląd” → „Rysuj kolory na karcie graficznej”.** Domyślnie włączone. Wyłącz tylko wtedy, gdy
+  podgląd pokazuje pusty obraz albo błędne kolory – podgląd wraca wtedy do poprzedniego sposobu (bez tabeli LUT
+  z pliku), eksport się nie zmienia.
+- **Aktualizacje – gotowy mechanizm, jeszcze bez adresu.** Karta „Opcje” → „Aktualizacje” działa: sprawdza opis
+  wersji, pobiera plik do `update\`, sprawdza sumę SHA-256 i podmienia program przy zamknięciu (poprzednia wersja
+  zostaje w `update\` jako `ClipSnapper-<wersja>.previous.exe`). Dopóki w programie nie ma adresu, niczego nie
+  sprawdza w sieci. Opis wersji tworzy skrypt `tools/release.sh` ze źródeł.
+- Tryb debugowania zapisuje nazwę każdej zmiany (wcześniej bywała pusta).
+
+Nie sprawdzone na Windows (program powstaje i jest testowany na Linuksie): rysowanie kolorów na karcie graficznej
+w oknie programu, tabela LUT w eksporcie dołączonym FFmpeg-iem, podmiana pliku programu przy zamknięciu, wpływ
+dokładnego zaokrąglania na czas eksportu.
+
+Plan kolejnych etapów:
+
+| Etap | Zakres |
+|---|---|
+| 1 (ta wersja) | kolory z jednej tabeli, tabele LUT, mechanizm aktualizacji |
+| 2 | klatki kluczowe: pozycja, skala, krycie, głośność |
+| 3 | przejścia między klipami (obraz i dźwięk), tryby mieszania warstw (mnożenie, ekran, nakładka) |
+| 4 | dźwięk: miernik głośności i normalizacja eksportu, autoduck, wykrywanie ciszy, usuwanie „yyy/eee”, korektor i kompresor na ścieżce, odszumianie i wyrównanie mowy |
+| 5 | zaznaczanie wielu plików w „Porządkowaniu plików”, kopiuj/wklej właściwości klipu, zamiana pliku w klipie |
+| 6 | kolejka eksportu z kilkoma presetami, rozdziały ze znaczników, animowany GIF/WebP |
+
+## Zmiany w v7
+
+Clip Snapper 4.3.1:
+- Ikona narzędzia „Tnij” to teraz żyletka w stylu pozostałych ikon (kontur).
+- „Opcje” → „Wygląd”: „Prędkość wyświetlania podpowiedzi”, domyślnie „Normalny”. „Kolory klipów” nazywają się
+  „Domyślne kolory klipów”. Przycisk „Usuń zaznaczone” jest domyślnie ukryty na pasku narzędzi (działa `Delete`;
+  włącza się go w „Pasek narzędzi osi czasu”).
+- „Nadpisywanie” nazywa się „Przeciągany klip ucina inne” (klawisz `B` bez zmian).
+- „Opcje” → „Ogólne”: „Domyślna długość obrazu”. „O programie”: przycisk przy folderze programu otwiera folder programu
+  (otwierał folder logów).
+- Pomoc: każda pozycja to wiersz „co robi” po lewej i „jak” (klawisze albo gest) po prawej, z krótkim dopiskiem pod spodem.
+
+Clip Snapper 4.3.0 (poprawki po nagraniach i logach z 27.11):
+- **Przesuwanie kursora po osi czasu** w nagraniach z rzadkimi klatkami kluczowymi (np. co 3 s): podczas ruchu podgląd
+  pokazuje kopię podglądu (klatka kluczowa co pół sekundy), a po zatrzymaniu kursora dokładną klatkę oryginału.
+  Dotąd każdy skok dekodował do 150 klatek i obraz szarpał. Kopia robi się sama w tle przy pierwszym użyciu pliku.
+- **Dźwięk przy zmianach w trakcie odtwarzania:** zmiana samego obrazu (kolor, ułożenie, kamerka) nie przerywa już
+  dźwięku; zmiana dźwięku wznawia go po 40 ms zamiast 100 ms. „Zachowaj wysokość dźwięku” dopasowuje kawałki
+  dźwięku co do próbki (było co 4 próbki).
+- **Podgląd po zmianie koloru albo krycia** jest rysowany od nowa (na Windows potrafił pokazać starszą klatkę).
+- **Ścieżki** rozciągają się najwyżej do 78 px (wideo) i 72 px (audio); większe daje tylko „Ścieżki: duże”.
+- **„Tnij”** zamiast „Cięcie kliknięciem”, z ikoną żyletki.
+- **Klatki/s:** „Automatycznie: 50 (najwyższe z plików)” zamiast „Jak w plikach (50)”.
+- **Kolor:** wartość każdego suwaka można wpisać.
+- **Pozycja obrazu w pikselach kadru** (środek obrazu) zamiast w procentach.
+- **Zakładki „Sekwencja / Klip / Napisy”** nie przesuwają się, gdy pojawia się pasek przewijania.
+- **Sekwencje:** kolejność listy (wg dodania, nazwy, długości) i licznik na dole zakładki „Sekwencje”. Nazwa i folder
+  sekwencji zniknęły z „Właściwości” – zmienia się je tylko w zakładce „Sekwencje” (kliknięcie nazwy sekwencji nad
+  podglądem otwiera tę zakładkę).
+- **„Streamer”:** kamerkę można przeciągać w podglądzie za uchwyt (przyciąga do rogów, krawędzi i środka; `Alt`
+  wyłącza przyciąganie; strzałki na uchwycie przesuwają o 1%). Nowe ustawienia: kształt (prostokąt albo koło),
+  zaokrąglenie rogów, ramka (grubość i kolor), pozycja w pikselach. Pusta kamerka jest wyraźnie widoczna.
+  Eksport rysuje ten sam kształt i ramkę.
+- „Zachowaj wysokość dźwięku”: poprawione odstępy pola wyboru.
+
+Clip Snapper 4.2.0 (poprawki po pierwszych dniach z nowym interfejsem):
+- **Spacja zawsze odtwarza albo zatrzymuje** – także gdy zaznaczony jest przycisk, lista czy suwak (dotąd spacja
+  „klikała” ostatnio użyty przycisk i podgląd nie ruszał). Wyjątek: pisanie w polu tekstowym i otwarte okna.
+- **Oś czasu:** podziałka z czasem i uchwyt kursora zostają na górze, gdy ścieżki są przewinięte w dół.
+  **Wysokość ścieżek:** `T` ma czwarty stopień „zwarte”; każdą ścieżkę można zwinąć osobno (`Alt+T` – ścieżki
+  zaznaczonych klipów albo wszystkie, dwuklik na nazwie ścieżki, menu ścieżki). Zwinięta ścieżka ma 22 px:
+  same nazwy i kolory klipów, bez miniatur i wykresu dźwięku. **Nagłówki ścieżek** można poszerzyć (przeciągnij
+  ich prawą krawędź; dwuklik przywraca szerokość) – szerokie pokazują przyciski „zwiń”, „wyżej”, „niżej”
+  zamiast menu z trzema kropkami. Kosz usuwania ścieżki jest znowu widoczny zawsze.
+- **Podpowiedzi** pojawiają się po krótkiej chwili, są ciemnoszare zamiast białych i krótsze. „Opcje” → „Wygląd” →
+  „Podpowiedzi”: Wyłączone / Natychmiastowy / Szybki / Normalny / Wolny.
+- **Górne menu:** „Edycja” ma cofanie, wycinanie, kopiowanie, wklejanie, usuwanie i zaznaczanie wszystkiego;
+  historia zmian ma własne menu „Historia”. Polecenia mieszczą się w jednym wierszu. Nazwa projektu ma kolor nazw menu.
+- **Układy:** przełącznik „Montaż / Eksport” stoi w tym samym miejscu na obu stronach w każdym układzie (dotąd
+  przeskakiwał) i ma tę samą szerokość. „Dwa podglądy”: zawartość lewego panelu nie zmienia już wysokości dolnego
+  rzędu. „Montażowy”: narzędzia są jedną wąską kolumną. Nowy układ **„Porządkowanie plików”**: duża siatka
+  plików roboczych z folderami i podgląd wybranego pliku obok.
+- **Pliki robocze:** „Dodaj pliki” i „Nowy folder” to ikony przy szerokiej wyszukiwarce; licznik, kolejność
+  (wg dodania, nazwy, rodzaju, długości) i przełącznik widoku są na dole panelu.
+- **Zakładka „Klip”:** sekcje są wyraźnie oddzielone; „Krycie i zanikanie”, „Prędkość” i „Kolor” są domyślnie
+  zwinięte; „Dźwięk” zajmuje dwa wiersze. Zakładkę można otworzyć bez zaznaczonego klipu – wybiera wtedy klip pod
+  kursorem albo mówi, co zaznaczyć (w logach trybu debugowania było to sześć kliknięć w nieaktywną zakładkę).
+- **Kanały dźwięku** mają pełne nazwy i dwie nowe pozycje: „Oba kanały”, „Lewy kanał w obu głośnikach”, „Prawy
+  kanał w obu głośnikach”, „Tylko lewy głośnik”, „Tylko prawy głośnik” (dotąd „L” i „R” znaczyły „ten kanał na
+  oba głośniki”, co wyglądało na błąd). Głośność się przy tym nie zmienia.
+- **Prędkość:** „Zachowaj wysokość dźwięku” (domyślnie włączone) działa tak samo w podglądzie i w eksporcie;
+  wyłączone – dźwięk jest wyższy przy przyspieszeniu i niższy przy zwolnieniu, też w obu miejscach.
+- **Kolor:** oprócz jasności, kontrastu, nasycenia i temperatury są odcień, ekspozycja, światła, cienie, biele,
+  czernie i **krzywe** (wszystkie kolory albo czerwony, zielony, niebieski osobno; kliknięcie dodaje punkt,
+  dwuklik usuwa). Podgląd i eksport liczą je z tej samej tabeli wartości.
+- **Podział kadru „Streamer”:** V1 to duży obraz, V2 to kamerka w rogu. Proporcje kamerki (16:9, 4:3, 1:1, 3:4,
+  9:16), rozmiar, róg i odstęp od krawędzi ustawia się w zakładce „Sekwencja”; obok widać wymiary w pikselach.
+- **Pomoc** ma działy po lewej stronie jak „Opcje”; wyszukiwarka przeszukuje wszystkie naraz.
+- **„Opcje” → „Aktualizacje”:** zainstalowana wersja, przycisk „Szukaj aktualizacji”, „Aktualizuj automatycznie”,
+  „Powiadamiaj o nowej wersji”, rodzaj wersji. To przygotowany front: ustawienia są zapamiętywane, ale program
+  jeszcze niczego nie sprawdza ani nie pobiera (karta mówi to wprost).
+- Drobne: narzędzie cięcia ma ikonę ostrza („Tnij tutaj” zostaje z nożyczkami); przyciski liter tekstu (wersaliki,
+  indeksy, podkreślenie) wyglądają jak przyciski; lista czcionek zamyka się drugim kliknięciem i ma węższą
+  wyszukiwarkę; strzałki w ustawieniach paska narzędzi są okrągłe, a przełączniki mniejsze; zaproszenie pustej
+  osi czasu nie nachodzi na ścieżkę napisów; historia nie pokazuje podpowiedzi z tym samym tekstem co wiersz.
+
+Clip Snapper 4.1.0 (poprawka w ramach v7):
+- **Kolory eksportu zgodne z podglądem.** Eksport jest robiony w standardzie BT.709 i ma to zapisane w pliku
+  (dotąd plik nie mówił nic – programy, które wtedy zakładają starszy standard, pokazywały czerwienie i zielenie
+  trochę inaczej). Źródła w innym standardzie (małe albo stare filmy) i obrazy są przeliczane przy skalowaniu.
+  **Zapisana klatka (JPG)** jest przeliczana poprawnie – dotąd różniła się od podglądu o 2–3 poziomy na 255
+  w czerwieni i niebieskim, teraz o ułamek poziomu. Napisy rysowane przez libass używają tego samego standardu.
+  „Opcje” → „Eksport” → „Kolory zgodne z podglądem” pozwala to wyłączyć.
+- **Menu pliku roboczego** (prawy przycisk albo klawisz menu): „Dodaj do sekwencji”, „Pokaż w podglądzie „Źródło””,
+  „Pokaż plik w folderze”, „Usuń z plików roboczych”.
+- **Historia zmian** nazywa krok po tym, co zmieniono (ułożenie obrazu, kadrowanie, obrót, głośność, kanały, wygląd
+  tekstu, kolor klipu, połączenie obrazu z dźwiękiem…) zamiast „Zmieniono właściwości klipu”.
+
+Clip Snapper 4.0.0 (folder `mimban_process_v7`; Audio i Video Batch Processor bez zmian względem v6).
+
+**Interfejs**
+- Górny pasek: menu **Plik** (projekt, „Dodaj pliki…”, przejście do eksportu, ostatnie projekty), **Edycja** („Cofnij”,
+  „Ponów”, historia zmian) i **Widok** (układ paneli) przy logo; po prawej głośność, okrągłe przyciski pomocy i opcji.
+  Nazwa projektu jest na środku paska. Przełącznik **Montaż / Eksport** stoi nad lewym panelem (w układach, w których
+  lewy panel nie jest u góry – w górnym pasku).
+- „Pliki robocze”: pole **Szukaj** i trzy widoki listy – miniatury, lista, lista zwarta (wybór jest pamiętany).
+- „Właściwości”: sekcje z ikoną, które się zwijają (stan jest pamiętany), z resetem przy sekcji. Zakładka „Sekwencja”:
+  „Kadr”, „Nazwa i folder”, „Znaczniki”; „Klip”: „Tekst”, „Dźwięk”, „Ułożenie obrazu”, „Krycie i zanikanie”,
+  „Prędkość”, „Kolor”.
+- Ikony zamiast krótkich list: podział kadru, wyrównanie i pozycja napisów, kanały dźwięku (L+R / L / R).
+- Tekst: zniknęły przełączniki pogrubienia i kursywy (dorabiane sztucznie) – grubość i pochylenie wybiera się stylem
+  rodziny czcionki. Stare projekty tracą dorobione pogrubienie i kursywę.
+- Historia zmian: najnowsza zmiana na górze, znaczniki „teraz” i „cofnięte”, podpowiedź przy każdym kroku, nazwy
+  kroków mówią, co zmieniono (np. „Krycie: 60%.”).
+- Ścieżki: przyciski wszystkich ścieżek stoją w tych samych kolumnach; przycisk z trzema kropkami otwiera menu
+  ścieżki – **Przesuń wyżej**, **Przesuń niżej**, „Usuń ścieżkę” (usuwanie nie leży już obok często klikanych przycisków).
+- Menu klipu (prawy przycisk): jedna kolumna ikon, równe skróty.
+- Kadrowanie w podglądzie: przeciągana krawędź przyciąga się do krawędzi kadru (10 px).
+- Pomoc (F1) ma pole wyszukiwania.
+
+**Nowe właściwości klipu** (zakładka „Klip”; działają w podglądzie i w eksporcie)
+- **Krycie** obrazu 0–100% (wideo, obrazy, ramki tekstowe). Na ścieżce bez niczego pod spodem mniej krycia = ciemniej.
+- **Zanikanie**: „Wejście” i „Wyjście” w sekundach – obraz z przezroczystości, dźwięk z ciszy. Po przecięciu klipu
+  zanikanie zostaje przy zewnętrznym brzegu, do którego należało.
+- **Prędkość** 25–400% (filmy i dźwięk): klip skraca się albo wydłuża na osi czasu; gdy dalej stoi następny klip,
+  wydłużany klip jest przycinany do niego. Obraz i połączony z nim dźwięk zmieniają się razem. W podglądzie dźwięk
+  zmienia wysokość razem z prędkością, w eksporcie zachowuje naturalną wysokość.
+- **Kolor**: jasność, kontrast, nasycenie, temperatura (dwuklik na suwaku = zero). Podgląd i eksport liczą to tak samo;
+  drobne różnice wynikają z odczytu kolorów samego nagrania.
+
+**Opcje**
+- „O programie”: wersja, folder programu, przycisk do folderu logów.
+- „Wygląd” → „Pasek narzędzi osi czasu”: które przyciski widać i w jakiej kolejności (ukryte działają skrótami).
+- „Ogólne” → „Praca”: **Przywracanie sesji po awarii** (stan pracy zapisywany co kilka sekund; po nieprawidłowym
+  zamknięciu program pyta przy starcie, czy przywrócić sesję; poprawne zamknięcie niczego nie zostawia) oraz
+  „Długość nowego obrazu” (1–60 s).
+- „Logi” → **Tryb debugowania**: zapisuje w logu wiersze `act …` – kliknięcia (z nazwą elementu, także w nieaktywne
+  przyciski i w puste miejsca), przeciągnięcia, skróty, zmiany pól, komunikaty programu, czas otwarcia okien i menu
+  (z oznaczeniem szybkiego zamknięcia), cofnięcie zaraz po zmianie. Nie zapisuje treści napisów ani wpisywanego
+  tekstu. W górnym pasku widać wtedy znacznik „Debug”.
+- Nowy projekt ma jakość podglądu „Pełna”.
+
+## Zmiany w v6
+
+- Clip Snapper 3.3.0 – **pliki graficzne** i przegląd wydajności:
+  - **Obrazy jako pliki robocze:** JPG, JPEG, PNG, WebP, BMP, TIF/TIFF (przycisk „Dodaj pliki”, przeciąganie na okno).
+    Obraz trafia na ścieżkę wideo jako klip 5-sekundowy; oba jego brzegi można rozciągać (do godziny). Układa się go
+    jak wideo: pozycja, rozmiar, kadrowanie, obrót, dopasowanie. Przezroczystość PNG działa na ścieżkach nad pierwszą
+    (np. logo na V2 nad filmem); na ścieżce bez niczego pod spodem przezroczyste miejsca są czarne – tak samo
+    w podglądzie i w eksporcie. Zdjęcia z telefonu są obracane według znacznika orientacji. Obraz nie ustawia kadru
+    sekwencji (robi to pierwszy film). Podgląd pokazuje kopię do 2560 px na dłuższym boku, eksport bierze oryginał.
+    W podglądzie „Źródło” obraz nie ma zakresu ani odtwarzania – przycisk nazywa się „Dodaj obraz (0:05)”.
+  - **GIF** jest przyjmowany jako krótki film bez dźwięku (animacja); przezroczystość GIF-a nie jest zachowana.
+  - **Skok w nagraniu z rzadkimi klatkami kluczowymi** (nagrania ekranu, pliki z sieci – klatka kluczowa co kilka
+    sekund): stojąc, obraz od razu „dobiega” do wybranego miejsca, zamiast stać albo być pusty do końca dekodowania
+    (w logach były wpisy „waits for a picture … for over 1.5 s”). W logu przy pliku jest teraz odstęp klatek kluczowych.
+  - **Eksport napisów:** libass dostaje folder tylko z użytymi czcionkami (dotąd czytał cały folder czcionek Windows
+    przy każdym eksporcie i wpisywał do logu ostrzeżenie o każdej starej czcionce .fon – kilkadziesiąt wierszy na eksport).
+    Z logu eksportu zniknęły też ostrzeżenia bez znaczenia dla wyniku.
+- Clip Snapper 3.2.0 – **czcionki jak w Premiere Pro** (napisy i ramki tekstowe): lista wszystkich rodzin z próbką
+  w każdej czcionce, rozwijana do stylów, z szukaniem i ulubionymi; w napisach nowe pole „Styl” (dotąd tylko
+  pogrubienie); przełączniki tekstu (pogrubienie, kursywa, wersaliki, kapitaliki, indeks górny i dolny,
+  podkreślenie), odstęp liter, kerning, interlinia napisów. Wszystkie napisy w eksporcie rysuje teraz libass –
+  tym samym stylem rodziny co podgląd. Projekty z wcześniejszych wersji wyglądają tak samo („Pogrubienie”
+  napisów = styl Bold, „Wielkie litery” = wersaliki).
+- Clip Snapper 3.1.1 – **rozpoznawanie mowy: napisy we właściwym czasie, także po pauzach.** Wykrywanie mowy
+  wycina ciszę i skleja wypowiedzi; silnik przeliczał na prawdziwy czas tylko początek i koniec swojego kawałka,
+  a czasy słów zostawały na sklejonej osi. Gdy kawałek obejmował kilka wypowiedzi z ciszą między nimi, późniejsze
+  słowa trafiały za wcześnie, pauzy znikały i napisy zlewały się w jeden (część wypowiedzi bez własnego napisu).
+  Teraz każde słowo jest przeliczane na czas nagrania osobno (tą samą tabelą co w silniku), a w logach widać,
+  gdzie wykryto mowę. Przy przewijaniu za końcem dźwięku (obraz dłuższy niż dźwięk) nie ma już błędu w logach.
+- Clip Snapper 3.1.0:
+  - **Kodowanie na karcie graficznej (NVIDIA NVENC):** eksport MP4 bez limitu rozmiaru i kopie podglądu. Program
+    sprawdza kartę przy starcie (próbne kodowanie, wpis w logach); gdy karta odmówi, ten sam plik koduje procesor.
+    W eksporcie nowe pole „Kodowanie”. Z limitem rozmiaru zostaje procesor (lepszy obraz przy tym samym rozmiarze).
+  - **Słabszy komputer:** plik, którego karta nie dekoduje, dostaje kopię podglądu od razu; gdy podgląd nie
+    nadąża, komunikat proponuje niższą jakość (zmienia ją dopiero przycisk).
+  - **Dźwięk przy przewijaniu** (domyślnie włączony; „Opcje” → „Podgląd”).
+  - **Napisy słowo po słowie:** w wyglądzie ścieżki napisów pole „Słowa” – „Podświetlenie słowa” albo „Słowo po
+    słowie”; czasy słów z rozpoznawania mowy, zachowane po poprawkach tekstu.
+- Clip Snapper 3.0.2 – po przeglądzie logów i testach 3.0.1:
+  - **Równe tempo obrazu.** Zegar dźwięku, według którego rysowany jest obraz, przesuwa się skokami po 10 ms i więcej,
+    a klatka ekranu trwa 16,7 ms. Czytany wprost dawał raz 10, raz 20 ms na klatkę ekranu: z 60 klatek na sekundę
+    część była pokazywana dwa razy, a część pomijana (w logu „frames shown late”, ok. 48 różnych klatek na sekundę).
+    Teraz czas między skokami dopełnia zegar strony – każda klatka ekranu dostaje kolejną klatkę nagrania.
+  - **Start i skok razem z obrazem.** Po „Odtwórz”, po kliknięciu w oś czasu w trakcie odtwarzania i przy pętli dźwięk
+    rusza dopiero, gdy obraz jest gotowy w tym miejscu (zwykle ułamek sekundy, najwyżej 1,2 s). Dotąd dźwięk szedł
+    od razu, a obraz stał, dopóki dekoder nie doszedł od poprzedniej klatki kluczowej.
+  - **Kopie podglądu tylko wtedy, gdy są potrzebne.** Pliki MP4/MOV z H.264 okno dekoduje samo, więc ich kopia
+    powstaje dopiero po wybraniu jakości „1/2” lub „1/4” (do tego czasu gra oryginał). Dotąd każdy plik dostawał
+    kopię od razu: przy 20-minutowym nagraniu minuta pełnej pracy procesora i 200 MB na dysku, także przy „Pełnej”.
+    Pozostałe pliki (HEVC, AV1, MKV…) dostają kopię od razu, jak dotąd.
+  - Kopia „Pełna” zrobiona przez 3.0.0 (1–2 GB na plik) jest usuwana, gdy okno odtworzy oryginał tego pliku.
+- Clip Snapper 3.0.1 – poprawki po pierwszym teście:
+  - **Oryginały w podglądzie sekwencji.** Pliki MP4/MOV (H.264, HEVC, AV1) okno dekoduje samo, prosto
+    z oryginału (na karcie graficznej): po dodaniu pliku sekwencja gra od razu, bez czekania na kopię, a „Pełna”
+    to oryginał – bez osobnej kopii (w 3.0.0 dla 20-minutowego nagrania powstawała prawie 6 minut i zajmowała
+    procesor). Obsługa klatek B, zmiennej liczby klatek (Xbox Game Bar) i indeksu na końcu pliku; czas klatki
+    liczony tak jak w ffmpeg (eksport). Pliki, których okno nie odtworzy (np. MKV, HEVC bez obsługi w systemie),
+    dalej grają z kopii.
+  - **Trzaski w dźwięku podglądu usunięte.** 3.0.0 cięło dźwięk na kawałki co 40 ms i łączyło je w miejscach
+    między próbkami – stąd „skwierczenie” (pomiar: 96 skoków sygnału w 5 s; teraz 0). Eksport nie był dotknięty.
+  - „Ładowanie pliku…” nie miga już przy każdej spóźnionej klatce w trakcie odtwarzania.
+  - Rozpoznawanie mowy: „Pobierz pliki” w „Opcjach” najpierw pokazuje wybór modelu (dotąd od razu pobierał
+    „Szybki”, a „Dokładniejszy” wymagał drugiego pobierania); okno zaczyna od pobranego modelu, a przy każdym
+    modelu widać „(pobrany)” albo jego rozmiar.
+- Clip Snapper 3.0.0 – **nowy silnik podglądu sekwencji** (opis w „Podglądzie” wyżej). Każda ścieżka wideo ma
+  w kadrze własną powierzchnię, na którą program rysuje zdekodowane klatki (WebCodecs, dekodowanie na karcie
+  graficznej, gdy się da); dźwięk wszystkich ścieżek gra przez Web Audio z jednym zegarem. Kopie podglądu są
+  zapisywane tak, żeby dało się je szybko dekodować od dowolnego miejsca (bez klatek B, klatka kluczowa co pół
+  sekundy) – stare kopie z v5 nie są używane, w nowym folderze powstają od nowa. Nowe: kopia „Pełna” (do 1080p,
+  do 60 kl./s) i plik dźwięku do podglądu (`…_pcm.raw`, 48 kHz, ok. 11 MB na minutę). Każdy plik dostaje kopię
+  podglądu (wybór „Kopie podglądu” w „Opcjach” zniknął). Bez zmian: oś czasu, edycja, napisy, ramki tekstowe,
+  rozpoznawanie mowy, eksport. ABP i VBP – jak w v5. Folder `mimban_process_v5` zostaje bez zmian.
+
+## Zmiany w v5
+
+- Clip Snapper 2.14.0 (poprawka w ramach v5): **podgląd**. (1) Kopie podglądu mają lepszy obraz: jakość 24 zamiast 29
+  i limit 2500 kb/s zamiast 900 kb/s dla 540p (1200 kb/s dla 360p) – dotąd szybki obraz (gry) rozpadał się na bloki.
+  Stare kopie są usuwane i powstają na nowo przy pierwszym otwarciu pliku; 20 minut nagrania to teraz do około 300 MB.
+  (2) Gdy przy jakości „Pełna” oryginalne pliki nie nadążają, program przełącza **samo pole jakości** na „1/2”
+  i mówi o tym – dotąd po cichu podmieniał plik, a pole dalej pokazywało „Pełna”. „Pełna” wybrana ręcznie zostaje.
+  (3) Czas odtwarzania czeka (najwyżej 2,5 s) na obraz, który ma być widoczny, a jeszcze się ładuje lub przeskakuje –
+  razem z dźwiękiem; dotąd czas biegł dalej, a element gonił go kolejnymi skokami. (4) Zamiast czarnego pola
+  jest komunikat „Ładowanie pliku…”. **Rozpoznawanie mowy**: model wybiera się już przed pierwszym pobraniem
+  i pobierany jest tylko wybrany; gdy później wybierzesz drugi, przycisk nazywa się „Pobierz i rozpoznaj mowę”.
+- Clip Snapper 2.13.1 (poprawka w ramach v5): **czcionki systemowe także w napisach** – lista „Czcionka” w zakładce
+  „Napisy” → „Wygląd” pokazuje wszystkie rodziny zainstalowane w systemie (dotąd sześć stałych; ramki tekstowe miały
+  pełną listę od 2.6.0). Napisy mają odmianę zwykłą i pogrubioną; eksport bierze plik tej rodziny z systemu. Rodzina,
+  której plik jest zbiorem kilku krojów (.ttc) bez kroju na pierwszym miejscu, eksportuje się czcionką zastępczą.
+- Clip Snapper 2.13.0 (poprawka w ramach v5): w oknie „Rozpoznawanie mowy” pole **„Model”** – „Szybki” (jak dotąd,
+  large-v3-turbo) albo „Dokładniejszy” (large-v3, około 1,1 GB; pobierany przed pierwszym użyciem do `speech\models\`).
+  Dokładniejszy lepiej radzi sobie z niewyraźną mową i hałasem w tle, ale liczy kilka razy dłużej. Wybór jest pamiętany.
+- Clip Snapper 2.12.0 (poprawka w ramach v5):
+  - **Pliki dźwiękowe jako pliki robocze:** mp3, wav, m4a, aac, ogg, opus, flac (przycisk „Dodaj pliki”, przeciąganie
+    z Eksploratora, foldery). Na liście mają ikonę nuty i opis „dźwięk”; trafiają tylko na ścieżki audio – także gdy
+    upuści się je na ścieżkę wideo albo na podgląd. Okładka wewnątrz mp3 nie jest traktowana jak obraz.
+  - **Jakość „Pełna” a duże nagrania:** gdy oryginał każe podglądowi czekać dłużej niż sekundę, podgląd tego pliku
+    przechodzi na lżejszą kopię i mówi o tym; eksport nadal bierze oryginał. Ponowny wybór jakości przywraca oryginały.
+  - **Dodawanie plików:** kopie podglądu, miniatury i wykresy dźwięku powstają z niższym priorytetem, żeby program
+    nie zacinał się, gdy przygotowuje kilka plików naraz.
+  - Do logu trafia treść i czasy rozpoznanych napisów (pierwsze 40), żeby dało się ocenić rozpoznawanie.
+- Clip Snapper 2.11.1 (poprawka w ramach v5, przegląd zmian z 2.11.0): rozpoznane napisy nie nachodzą już na siebie
+  na styku dwóch kawałków silnika (krótki napis wydłużany do czytelnej długości wchodził na następny); słowa z dziwnym
+  czasem od modelu nie giną, tylko trafiają na swoje miejsce w kolejności; 23,976 / 29,97 / 59,94 kl./s eksportują się
+  jako dokładne 24000/1001, 30000/1001 i 60000/1001.
+- Clip Snapper 2.11.0 (poprawka w ramach v5): napisy z rozpoznawania mowy dopasowane do słów (czas każdego słowa
+  z silnika zamiast całych kawałków, które sięgały do następnej kwestii albo do końca nagrania); lista „Klatki/s”
+  we „Właściwościach” sekwencji; eksport z limitem rozmiaru, który potrzebował drugiego przebiegu, kończył się
+  błędem – naprawione; podgląd: każda ścieżka pobiera swój obraz i dźwięk przez osobny port, więc przy kilku
+  ścieżkach naraz żaden odtwarzacz nie czeka na wolne połączenie (wcześniej jedno wideo bywało długo czarne
+  albo bez dźwięku); do logu trafia wpis, gdy odtwarzacz czeka na plik dłużej niż sekundę.
+
+- Clip Snapper 2.10.1 (poprawka w ramach v5): po usunięciu ścieżki napisów (albo ostatniego napisu) napis nie zostaje
+  już w podglądzie; przy odtwarzaniu sekwencji tempo wyznacza dźwięk, a obraz za nim podąża (mniej przeskoków
+  i przerw w dźwięku, gdy kilka ścieżek wideo gra naraz); do logu trafia podsumowanie odtwarzania, gdy coś się zacina.
+- Clip Snapper 2.10.0 (poprawka w ramach v5):
+  - **Rozpoznawanie mówców po głosie** (pole w oknie „Rozpoznawanie mowy”): liczba mówców („Wykryj automatycznie”
+    albo 2–6) i sposób oznaczenia – „Kolor napisu”, „Osobne ścieżki napisów” (najwyżej 6; domyślne od 6.0) albo „Imię przed tekstem”
+    („Mówca 1:”…; imiona wpisuje się potem przez „Szukaj” i „Zamień”). Potrzebne pliki (program sherpa-onnx i dwa
+    modele, około 60 MB) program dobiera sam do `speech\diar\` i `speech\models\`; działa na procesorze.
+  - **Kolor pojedynczego napisu:** kółko przy napisie na liście (dwuklik wraca do koloru ścieżki); kolor widać
+    w podglądzie i w eksporcie z wtopionymi napisami.
+  - **Napisy dopasowane do dźwięku:** rozpoznany napis zaczyna się tuż przed pierwszym słowem i kończy chwilę po
+    ostatnim, zamiast wypełniać ciszę do sąsiedniego napisu. Przy nagraniu z ciągłą muzyką lub szumem czasy zostają
+    takie, jak podał silnik.
+  - „Historia”: bez poziomego suwaka; kolumny „Zmiana” i „Godzina” (godzina wykonania, nie czas na osi czasu);
+    zamiast „krok 9 z 9” liczba zmian albo „cofnięto 2 z 9”.
+- Clip Snapper 2.9.2, Audio Batch Processor 2.3.6, Video Batch Processor 1.2.6 (poprawka w ramach v5): przycisk „Logi”
+  zniknął z górnego paska także w Audio Batch Processor i Video Batch Processor (logi są w „Opcjach” → „Logi”);
+  nazwa ścieżki w zakładce „Napisy” Clip Snappera nie jest już żółta.
+- Clip Snapper 2.9.1, Audio Batch Processor 2.3.5, Video Batch Processor 1.2.5 (poprawka w ramach v5):
+  - Clip Snapper: **„Historia”** na górnym pasku (w miejscu przycisku „Logi”; logi są w „Opcjach” → „Logi”) – lista
+    kroków z nazwą i godziną, najnowszy na górze. Kliknięcie kroku wraca do stanu po nim, wyszarzone kroki można
+    przywrócić; nowa zmiana po cofnięciu usuwa wyszarzone. Pamiętane jest 200 ostatnich kroków, do zamknięcia projektu.
+  - Clip Snapper: zaznaczanie ramką – przeciągnięcie po pustym miejscu ścieżek zaznacza klipy (z `Shift` dodaje);
+    samo kliknięcie nadal przenosi kursor, a przewijanie podglądu przeciąganiem zostało na podziałce.
+  - Clip Snapper: cofnięcie (`Ctrl`+`Z`) po usunięciu pliku z listy przywraca także plik, nie same puste klipy.
+  - Clip Snapper: rozpoznawanie mowy nie pokazuje już mylnie „na procesorze”, gdy pracuje karta graficzna;
+    równe przyciski w zakładce „Napisy”; włączone przyciski (np. przyciąganie) nie ciemnieją pod kursorem.
+  - Clip Snapper: zakładka „Napisy” ma dwa widoki – „Lista” (napisy, szukanie, przesuwanie) i „Wygląd” (wygląd ścieżki).
+  - Wszystkie programy: szersza lista kategorii w „Opcjach” (długie nazwy mieszczą się w jednym wierszu).
+- Clip Snapper 2.8.0 (poprawka w ramach v5): **rozpoznawanie mowy** – „Rozpoznaj mowę” w zakładce „Napisy” zamienia
+  dialog z sekwencji na napisy (opis w części o Clip Snapperze). Pliki (silnik whisper.cpp i model języka) program
+  pobiera przy pierwszym użyciu do folderu `speech\`; usuwa się je w „Opcjach” → „Rozpoznawanie mowy”.
+- Clip Snapper 2.7.0, Audio Batch Processor 2.3.4, Video Batch Processor 1.2.4 (poprawka w ramach v5): okno „Opcje”
+  przebudowane – lista kategorii po lewej, zawartość wybranej po prawej (zamiast jednej długiej listy kart).
+  Kategorie: „Ogólne” (język), w Clip Snapperze „Wygląd” (panele, kolory klipów), „Eksport”, „Cache”, na końcu „Logi”.
+  Same ustawienia i ich działanie bez zmian.
+- Clip Snapper 2.6.1 (poprawka w ramach v5): „Kanały audio” w menu klipu i we „Właściwościach” – lewy albo prawy
+  kanał na oba (dźwięk nagrany tylko z jednej strony).
+
+- Clip Snapper 2.6.0 (poprawka w ramach v5): ramka tekstowa – obraz przesuwa się razem z ramką już w trakcie
+  przeciągania, uchwyty zmieniają kształt ramki (tekst się zawija; skalowanie z `Shift`), tekst pisze się wprost
+  na podglądzie, czcionki i ich style są czytane z systemu; „głowica” nazywa się teraz „kursor” (pionowa linia
+  na osi czasu); eksport trafia domyślnie na Pulpit (zmiana i powrót w „Opcjach” → „Eksport”).
+
+- Clip Snapper 2.5.1 (poprawka w ramach v5, przegląd jakości po 2.3.2–2.5.0): ramkę tekstową da się wydłużyć
+  w lewo; „Zamień wszystkie” w napisach nie pomija już sąsiednich napisów; odmowy i wyniki operacji na napisach
+  są widoczne jako powiadomienie; cięcia ramki tekstowej o innym tekście nie da się „skleić” ze stratą tekstu;
+  eksport z bardzo wieloma napisami nie przekracza limitu długości polecenia Windows; ścieżka folderu z apostrofem
+  nie psuje wtapiania napisów; zakładki „Sekwencja / Klip / Napisy” zostają widoczne przy przewijaniu;
+  wartości liczbowe tekstu, napisów i głośności klipu przeciąga się jak pozostałe; ujednolicone nazwy
+  („Resetuj”, „Pozycja”, „Zawijanie %”, „Wczytaj .srt”, „w zakładce „Napisy””).
+
+- Clip Snapper 2.5.0 (poprawka w ramach v5): ramki tekstowe na ścieżkach wideo (`Ctrl`+`T`), z tekstem i wyglądem
+  w zakładce „Klip” oraz położeniem, skalą i obrotem jak u klipów wideo.
+
+- Clip Snapper 2.4.0 (poprawka w ramach v5): napisy – ścieżki napisów, dodawanie (`Shift`+`T`), zakładka „Napisy”
+  do edycji (tekst, czasy, ostrzeżenia, dzielenie, łączenie, szukaj i zamień, przesunięcie, wygląd ścieżki),
+  wczytywanie i zapis .srt, w eksporcie napisy wtopione albo jako plik .srt.
+
+- Clip Snapper 2.3.3, Audio Batch Processor 2.3.3, Video Batch Processor 1.2.3 (poprawka w ramach v5): zaokrąglenie
+  głównych paneli i okien 8 px (elementy w środku paneli 6 px). Clip Snapper: nadpisywanie przy przeciąganiu klipów
+  (przycisk, `B`), osobne kolory klipów wideo i audio, kolor klipu tylko w menu klipu (usunięty z „Właściwości”),
+  „Resetuj” we „Właściwościach” jako sam tekst, „Obcięte %” bez wcięcia.
+
+- Wszystkie programy (Clip Snapper 2.3.2, Audio Batch Processor 2.3.2, Video Batch Processor 1.2.2, poprawka
+  w ramach v5): zaokrąglenie głównych paneli 16 px (było 20 px), okna dialogowe też 16 px; tło bez ziarna (szumu);
+  krótsze opisy w „Opcjach”. Clip Snapper: menu klipu pod prawym przyciskiem (z kolorem klipu), podpis pod polem
+  „Folder w zakładce „Sekwencje”” oddzielony od listy i mniejszy od etykiety.
+
+- Clip Snapper 2.3.1 (poprawka w ramach v5): „Głośność klipu” ma pole do wpisania wartości (0–400%) i przycisk „Resetuj”.
+
+- Clip Snapper 2.3.0 (poprawka w ramach v5): zakładki „Sekwencja” / „Klip” we Właściwościach, kolory klipów,
+  usuwanie dowolnej ścieżki, własne nazwy plików eksportu, limit rozmiaru jako przełącznik, odtwarzanie w pętli,
+  „Pomoc” zamiast „Skróty”, komunikaty jako krótkie powiadomienia zamiast wiersza pod listą plików,
+  ujednolicone nazwy w interfejsie (m.in. „Rozdzielczość” w eksporcie, „Każdy klip osobno”, „Dodaj pliki”,
+  „Resetuj”, „kopie podglądu”, „program”).
+
+- Clip Snapper 2.2.0 (poprawka w ramach v5): kadrowanie ramką na podglądzie, zwarte wartości ułożenia
+  obrazu zamiast pól, zmiana kadru bez przeskalowania obrazu, foldery plików roboczych.
+
+- Clip Snapper 2.1.0 (poprawka w ramach v5): wartości ułożenia obrazu przeciągane w lewo i w prawo,
+  obrót o dowolny kąt, osobna szerokość po wyłączeniu „Proporcje”, usuwanie wszystkich znaczników naraz.
+
+- Clip Snapper 2.0.0, Audio Batch Processor 2.3.1, Video Batch Processor 1.2.1 (poprawka w ramach v5):
+  przenoszenie klipów między ścieżkami, znaczniki, wyrównywanie głośności, kadrowanie i obrót klipu,
+  eksport samego dźwięku (formaty MP3 i WAV oraz presety „Sam dźwięk”), lista ostatnich projektów
+  w menu „Projekt”, przełącznik „Czyść cache przy zamykaniu” (Clip Snapper) i „Czyść logi przy
+  zamykaniu” (wszystkie programy; po awarii log zostaje).
+
+- Clip Snapper 1.9.0, Audio Batch Processor 2.3.0, Video Batch Processor 1.2.0.
+- Okno „Opcje” (wszystkie programy): trzy wyraźne poziomy – duży tytuł kategorii z opisem, pod nim
+  obramowana grupa ustawień, w niej mniejsze nazwy ustawień i szare objaśnienia.
+- Clip Snapper: kopie podglądu są o około 30% mniejsze przy porównywalnym obrazie (kodowanie bez
+  uproszczeń „fastdecode”, limit 900 kb/s dla 540p i 450 kb/s dla 360p, dźwięk 64 kb/s); podgląd wideo
+  nie ma już własnego płaskiego tła – obraz leży bezpośrednio na panelu; krótsza podpowiedź przy
+  przycisku zapisu klatki.
+- Wersja 4 została przeniesiona do `archiwalne\mimban_process_v4`. Cache i logi v5 zaczynają od zera.
+
+## Zmiany w v4
+
+- Clip Snapper 1.8.0, Audio Batch Processor 2.2.5, Video Batch Processor 1.1.5 (poprawka w ramach v4):
+  we wszystkich programach okno „Opcje” w stylu reszty interfejsu (nagłówki sekcji jak w panelu bocznym,
+  bez kafelków z ikonami) i zaokrąglone listy rozwijane. W Clip Snapperze: głośność ścieżki w nagłówku
+  ścieżki audio, zapis bieżącej klatki do JPG, tryb kopii podglądu „Tylko gdy to konieczne”, wyraźne
+  miejsce do wyjmowania sekwencji z folderu, napis na pustej osi czasu nie przesuwa się przy zmianie skali.
+- Clip Snapper 1.7.1 (poprawka w ramach v4): miniatury dużych plików (ponad 1,5 GB) powstają ze skoków
+  po pliku zamiast czytania całości, kopia podglądu powstaje równocześnie z miniaturami, a nie po nich;
+  kopie mają ograniczoną przepływność (mniej więcej połowa dotychczasowego rozmiaru dla szybkiego obrazu,
+  np. gier) i nową opcję „Rozmiar kopii podglądu” (540p albo 360p). Kopie w poprzednim formacie
+  program usuwa przy starcie.
+- Clip Snapper 1.7.0, Audio Batch Processor 2.2.4, Video Batch Processor 1.1.4 (poprawka w ramach v4):
+  jeden cache w folderze programów (dane okien przeniesione z `AppData`), przerywanie tworzenia kopii
+  podglądu, sprzątanie niedokończonych plików, wykrywanie podmienionego pliku źródłowego, tryb „kopie tylko
+  dla dłuższych plików”, jakość 1/4 w tle, cache niezależny od nazwy pliku.
+
+- Wszystkie programy (Clip Snapper 1.6.1, Audio Batch Processor 2.2.3, Video Batch Processor 1.1.3,
+  poprawka w ramach v4): nowe okno „Opcje” – szersze, z krzyżykiem zamiast przycisku „Zamknij”,
+  sekcje jako karty z ikoną i opisem, zajęte miejsce widoczne od razu przy nagłówku, ustawienia
+  w wierszach (opis po lewej, przycisk po prawej), wynik akcji przy karcie, której dotyczy.
+
+- Clip Snapper 1.6.0 (poprawka w ramach v4): oś czasu oddala się do kilku godzin; szybsze wczytywanie
+  długich nagrań (miniatury i fala od razu z oryginału, podgląd z oryginału do czasu przygotowania kopii,
+  dekodowanie na karcie graficznej) i kilka razy mniejszy cache podglądu (kopie w starym formacie są
+  usuwane przy starcie); ikony przy ułożeniu obrazu; jaśniejsze pole folderu sekwencji; „Eksportuj jako”
+  zamiast „Co powstanie”; poprawka czarnej klatki na końcu eksportu (ostatnia klatka jest teraz
+  przytrzymywana, gdy źródło kończy się o ułamek klatki wcześniej).
+
+- Clip Snapper 1.5.0 (poprawka w ramach v4): usuwanie cięcia, które niczego nie przesunęło (znacznik
+  + `Delete`, klip znowu w całości – jak „Join Through Edits” w Premiere); ścieżki wideo i audio
+  dodawane osobno („+” → Wideo + audio / Tylko wideo / Tylko audio), do 4 każdego rodzaju.
+
+- Wszystkie programy: panel „Opcje” z wyborem języka (Polski / English).
+- Clip Snapper 1.2.0: rozciągane panele, układ „montażowy” z pionowym paskiem narzędzi, „Resetuj”
+  przy ułożeniu obrazu, odznaczanie klipu kliknięciem poza kadrem. Hierarchia przełączników:
+  wypełniony jest tylko główny przełącznik „Edycja | Eksport”, zakładki paneli są podkreślane,
+  a wybory w formularzach neutralne.
+- Clip Snapper 1.4.0 (poprawka w ramach v4): pytanie o niezapisane zmiany przy zamykaniu, presety
+  platform i jakości, szacowany rozmiar pliku, wyróżniony folder docelowy, teksty bez kropek-separatorów.
+- Audio Batch Processor, Video Batch Processor: tylko panel „Opcje” i język.
+- Clip Snapper 1.3.0 (poprawka w ramach v4): dodatkowe ścieżki i warstwy, tworzenie ścieżki przez
+  upuszczenie pliku, ukrywanie / wyciszanie / solo ścieżek, podgląd zgodny z kursorem podczas
+  skracania, cache obok programu z czyszczeniem i limitem, start bez przywracania sesji,
+  ścieżki wypełniające rozciągniętą oś czasu, narzędzia w układzie montażowym zawijane do kolejnej
+  kolumny, przewijanie pustej osi czasu, flagi przy językach, jedna nazwa „wysokość ścieżek”.
+
+## Zmiany w v3
+
+- Clip Snapper 1.1.0: split 2–3 wideo, free transform, panel sekwencji z folderami, zapis projektu
+  (`.csnap`), układy paneli, powiększenie i jakość podglądu, większe fale dźwięku, kopiuj/wklej
+  i duplikowanie klipów, natychmiastowe podpowiedzi, wyciszenie, własny bitrate, limit rozmiaru pliku,
+  dźwięk 320 kb/s. Poprawki: usunięta ramka („kreski”) wokół kadru w podglądzie; linia nożyczek nie
+  zostaje na osi po zmianie narzędzia ani po cofnięciu.
+- Video Batch Processor 1.0.1: dźwięk 320 kb/s.
+
+## Zawartość folderu
+
+| Element | Opis |
+|---|---|
+| `ClipSnapper.exe` | program |
+| `bin\ffmpeg.exe` | silnik audio/wideo – FFmpeg, build GPL z github.com/BtbN/FFmpeg-Builds (zawiera koder H.264) |
+| `cache\` | jedyny cache: `clipsnapper\` (podgląd Clip Snappera) i `wv\` (dane okna programu); można usunąć przy zamkniętym programie – odtworzy się |
+| `speech\` | tylko po pobraniu plików rozpoznawania mowy w Clip Snapperze: silnik whisper.cpp (`cpu\`, na komputerze z kartą NVIDIA także `cuda\`) i model języka (`models\`); usuwa się w „Opcjach” → „Rozpoznawanie mowy” |
+| `update\` | tylko po pobraniu aktualizacji Clip Snappera: pobrany plik i poprzednia wersja programu; można usunąć przy zamkniętym programie |
+| `logs\` | logi `clip_…log`, 30 ostatnich |
+| `docs\README.md` | ten plik |
+| `src\src.zip` | kod źródłowy (Go) w `clipsnapper\`; `build.sh` buduje program |
+
+## Logi (debug)
+
+Każdy log zawiera: wersję aplikacji i systemu, wersję i możliwości ffmpeg, akcje interfejsu, parametry
+każdego pliku, pełne polecenie ffmpeg, czas, wynik weryfikacji pliku wynikowego, ostrzeżenia i pełny
+komunikat błędu, podsumowanie każdej konwersji, błędy interfejsu oraz ślad stosu przy awarii (także w wątkach
+pobocznych). Na początku: czasy etapów startu i uwaga, gdy poprzednia sesja nie zamknęła się poprawnie; na końcu:
+podsumowanie sesji. Szybkie szukanie problemów: wyszukaj `ERROR`, `WARN`, `FAILED`, `USER MARK` (znacznik
+z `Ctrl`+`Shift`+`M` w Clip Snapperze) albo `previous session`.
+
+## Wymagania
+
+Windows 10/11 x64, Microsoft Edge WebView2 Runtime (wbudowany w Windows 11).
+
+## Licencje składników
+
+- FFmpeg: GPL v3 (`bin\FFMPEG_LICENSE.txt`) – osobny program uruchamiany przez Clip Snappera.
+- sherpa-onnx (github.com/k2-fsa/sherpa-onnx), Apache 2.0, z modelami pyannote segmentation 3.0 (MIT) i 3D-Speaker CAM++ (Apache 2.0) – pobierane osobno na życzenie.
+- whisper.cpp (github.com/ggml-org/whisper.cpp), MIT, i modele Whisper (OpenAI), MIT – pobierane osobno na życzenie, nie są częścią paczki.
+- Ikony: Lucide (lucide.dev), ISC. Krój pisma: Plus Jakarta Sans, SIL OFL.
+- go-webview2 (github.com/jchv/go-webview2), MIT – z dopisaną obsługą przeciągania plików.
+
+## Budowanie ze źródeł
+
+Wymagany Go ≥ 1.24: rozpakuj `src\src.zip`, potem `cd src && ./build.sh`.
+Testy (Linux, Chrome, Playwright): `src/tests/README.md`.

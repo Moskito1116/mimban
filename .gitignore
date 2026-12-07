@@ -1,0 +1,6 @@
+# dane robocze i duże pliki – nie trafiają do repozytorium
+cache/
+logs/
+speech/
+update/
+bin/ffmpeg.exe
