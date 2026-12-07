@@ -2,24 +2,24 @@
   "app": "clipsnapper",
   "channels": {
     "stable": {
-      "version": "0.1.1-beta",
+      "version": "0.1.2-beta",
       "date": "2026-12-07",
       "notes": [
-        "Program sam sprawdza i pobiera nowe wersje."
+        "Program sam pobiera ffmpeg, gdy go brakuje."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "99388086d9caf6a2838ecd4e83b6628d218c310d78b53cc650491d7f9fd24e0e",
-      "size": 10408448
+      "sha256": "4455e6cbcb32df4337fb90a6e9332b490b17438d8524ffa1a127daeea8cbde94",
+      "size": 10434048
     },
     "beta": {
-      "version": "0.1.1-beta",
+      "version": "0.1.2-beta",
       "date": "2026-12-07",
       "notes": [
-        "Program sam sprawdza i pobiera nowe wersje."
+        "Program sam pobiera ffmpeg, gdy go brakuje."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "99388086d9caf6a2838ecd4e83b6628d218c310d78b53cc650491d7f9fd24e0e",
-      "size": 10408448
+      "sha256": "4455e6cbcb32df4337fb90a6e9332b490b17438d8524ffa1a127daeea8cbde94",
+      "size": 10434048
     }
   }
 }
