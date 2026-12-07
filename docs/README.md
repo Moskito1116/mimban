@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.1-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.2-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -11,7 +11,7 @@
   przerwana konwersja nie zostawia uszkodzonych plików.
 - „Preset” to rozwijana lista gotowych zestawów ustawień; „Brak (własne ustawienia)” niczego nie zmienia.
   Gdy ręcznie ustawisz to samo co w presecie, lista pokaże jego nazwę.
-- Program potrzebuje `bin\ffmpeg.exe` obok siebie.
+- Program potrzebuje `bin\ffmpeg.exe` obok siebie. Gdy go nie ma, proponuje pobranie (ok. 114 MB) i instaluje go sam.
 - „Opcje” (u góry okna) otwierają okno ustawień: po lewej lista kategorii, po prawej zawartość wybranej
   kategorii. Kategorię wybiera kliknięcie albo strzałki góra/dół (`Home`/`End` – pierwsza/ostatnia).
   Okno zamyka krzyżyk w prawym górnym rogu, `Esc` albo kliknięcie obok okna. Kategorie to między innymi
@@ -321,6 +321,13 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.2-beta – program sam pobiera ffmpeg:
+- Gdy obok programu nie ma `bin\ffmpeg.exe` (ani ffmpeg w systemie), u góry okna pojawia się pasek z przyciskiem
+  „Pobierz (114 MB)”. Program pobiera FFmpeg 9.1 (wydanie „essentials” z gyan.dev, kopia na GitHubie), sprawdza
+  sumę SHA-256 i rozpakowuje do `bin\` tylko `ffmpeg.exe` i licencję. Pobieranie można anulować i wznowić.
+  Nic nie pobiera się bez kliknięcia. Gdy ffmpeg już jest, nic się nie zmienia.
+- Do uruchomienia wystarcza więc sam `ClipSnapper.exe`.
 
 Clip Snapper 0.1.1-beta – aktualizacje z sieci:
 - Program zna adres nowych wersji (repozytorium `github.com/Moskito1116/mimban`). Kilka sekund po uruchomieniu
@@ -1020,7 +1027,7 @@ Clip Snapper 4.0.0 (folder `mimban_process_v7`; Audio i Video Batch Processor be
 | Element | Opis |
 |---|---|
 | `ClipSnapper.exe` | program |
-| `bin\ffmpeg.exe` | silnik audio/wideo – FFmpeg, build GPL z github.com/BtbN/FFmpeg-Builds (zawiera koder H.264) |
+| `bin\ffmpeg.exe` | silnik audio/wideo – FFmpeg w wersji GPL (z koderem H.264); gdy go brakuje, program pobiera wydanie „essentials” z gyan.dev |
 | `cache\` | jedyny cache: `clipsnapper\` (podgląd Clip Snappera) i `wv\` (dane okna programu); można usunąć przy zamkniętym programie – odtworzy się |
 | `speech\` | tylko po pobraniu plików rozpoznawania mowy w Clip Snapperze: silnik whisper.cpp (`cpu\`, na komputerze z kartą NVIDIA także `cuda\`) i model języka (`models\`); usuwa się w „Opcjach” → „Rozpoznawanie mowy” |
 | `update\` | tylko po pobraniu aktualizacji Clip Snappera: pobrany plik i poprzednia wersja programu; można usunąć przy zamkniętym programie |
