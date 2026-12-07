@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.0-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.1-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -321,6 +321,15 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.1-beta – aktualizacje z sieci:
+- Program zna adres nowych wersji (repozytorium `github.com/Moskito1116/mimban`). Kilka sekund po uruchomieniu
+  sprawdza, czy jest nowsza wersja, i pokazuje powiadomienie. Pobranie: „Opcje” → „Aktualizacje” → „Pobierz”
+  albo samo, gdy włączysz „Aktualizuj automatycznie”. Nowy plik zastępuje program przy zamknięciu, poprzedni
+  zostaje w `update\`. Sprawdzanie wyłączysz, wyłączając „Powiadamiaj o nowej wersji” i „Aktualizuj automatycznie”.
+- Nowa wersja trafia do repozytorium jako `ClipSnapper.exe` i `update.json` (tworzy je `tools/release.sh`).
+  Po publikacji program może ją zobaczyć z kilkuminutowym opóźnieniem.
+- „Stabilne” i „Testowe” wskazują na razie tę samą wersję.
 
 07.12.2026 – nowe oznaczenie: wydanie „v9” nazywa się teraz **beta_0.1.0**, a program ma wersję **0.1.0-beta**
 (to dotychczasowy Clip Snapper 6.4.0 – działanie bez zmian). Folder programu: `mimban_process_beta_0.1.0`.

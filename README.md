@@ -10,8 +10,24 @@ A small video editor for Windows. Cut clips, add captions, and export.
 - Turn speech into captions on your own computer. Edit the text, timing, and look.
 - Export video. You can set a maximum file size.
 - Work in English or Polish.
+- Update itself when a new version is here.
 
 Clip Snapper never changes your original files.
+
+## Light and portable
+
+- The program is one file of about 10 MB. There is no installer.
+- To move it, copy its folder. To remove it, delete the folder.
+- It keeps its cache, logs, and downloads in that folder.
+- It keeps one small settings file in `%LOCALAPPDATA%\Mimban`.
+
+## How it is built
+
+- The program is written in Go.
+- The window shows a web page made with plain HTML, CSS, and JavaScript. Windows draws it with WebView2.
+- The page talks to the program over a private connection on your computer.
+- FFmpeg reads, previews, and exports video.
+- Speech recognition uses whisper.cpp and sherpa-onnx. The program downloads them the first time you use captions.
 
 ## What you need
 
@@ -21,5 +37,6 @@ Clip Snapper never changes your original files.
 ## In this repository
 
 - `ClipSnapper.exe` is the program.
+- `update.json` tells the program which version is the newest.
 - `src/src.zip` is the source code.
 - `docs/README.md` is the full manual, in Polish.
