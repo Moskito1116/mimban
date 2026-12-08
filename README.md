@@ -39,5 +39,6 @@ Clip Snapper never changes your original files.
 
 - `ClipSnapper.exe` is the program.
 - `update.json` tells the program which version is the newest.
+- `CHANGELOG.md` lists what changed in each version.
 - `src/src.zip` is the source code.
 - `docs/README.md` is the full manual, in Polish.
