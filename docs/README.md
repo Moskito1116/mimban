@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.2-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.3-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -321,6 +321,15 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.3-beta – lista zmian i pytanie o ponowne uruchomienie:
+- Gdy nowa wersja się pobierze, program pyta: „Uruchom ponownie” albo „Później”. Ponowne uruchomienie zamyka
+  program tak jak zwykle (pyta o niezapisane zmiany), podmienia plik i uruchamia nową wersję. Po „Później”
+  wersja instaluje się przy zamknięciu, a w „Opcje” → „Aktualizacje” jest przycisk „Uruchom ponownie”.
+- „Opcje” → „Aktualizacje” ma kartę „Lista zmian”: na górze wersje, których jeszcze nie masz (oznaczone „Nowa”),
+  niżej historia zainstalowanego programu. Opisy są w języku programu.
+- Lista ma jedno źródło, `clipsnapper/changelog.json`. Z niego powstają też `CHANGELOG.md` w repozytorium
+  i opis nowej wersji w `update.json` (`tools/release.sh`). Nowa wersja = nowa pozycja na górze tego pliku.
 
 Clip Snapper 0.1.2-beta – program sam pobiera ffmpeg:
 - Gdy obok programu nie ma `bin\ffmpeg.exe` (ani ffmpeg w systemie), u góry okna pojawia się pasek z przyciskiem

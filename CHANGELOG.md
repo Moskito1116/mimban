@@ -1,0 +1,21 @@
+# Changelog
+
+## 0.1.3-beta (2026-12-08)
+
+- A list of changes in “Options” → “Updates”.
+- After it downloads a new version, the program asks to restart.
+
+## 0.1.2-beta (2026-12-07)
+
+- The program downloads FFmpeg by itself when it is missing.
+
+## 0.1.1-beta (2026-12-07)
+
+- The program checks for new versions and can update itself.
+
+## 0.1.0-beta (2026-12-07)
+
+- First beta version.
+- Keyframes: select several at once, copy, and paste.
+- Captions: a background behind the spoken word.
+- Track lock, freeze frame, and your own keyboard shortcuts.

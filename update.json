@@ -1,25 +1,135 @@
 {
   "app": "clipsnapper",
   "channels": {
-    "stable": {
-      "version": "0.1.2-beta",
-      "date": "2026-12-07",
-      "notes": [
-        "Program sam pobiera ffmpeg, gdy go brakuje."
-      ],
-      "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "4455e6cbcb32df4337fb90a6e9332b490b17438d8524ffa1a127daeea8cbde94",
-      "size": 10434048
-    },
     "beta": {
-      "version": "0.1.2-beta",
-      "date": "2026-12-07",
+      "version": "0.1.3-beta",
+      "date": "2026-12-08",
       "notes": [
-        "Program sam pobiera ffmpeg, gdy go brakuje."
+        "Lista zmian w „Opcje” → „Aktualizacje”.",
+        "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
+      ],
+      "notes_en": [
+        "A list of changes in “Options” → “Updates”.",
+        "After it downloads a new version, the program asks to restart."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "4455e6cbcb32df4337fb90a6e9332b490b17438d8524ffa1a127daeea8cbde94",
-      "size": 10434048
+      "sha256": "3e462a28eca108e9ca4ecd7422672a450d4ab561adf6c24a0aa85a08e66f7fab",
+      "size": 10447872,
+      "changes": [
+        {
+          "version": "0.1.3-beta",
+          "date": "2026-12-08",
+          "pl": [
+            "Lista zmian w „Opcje” → „Aktualizacje”.",
+            "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
+          ],
+          "en": [
+            "A list of changes in “Options” → “Updates”.",
+            "After it downloads a new version, the program asks to restart."
+          ]
+        },
+        {
+          "version": "0.1.2-beta",
+          "date": "2026-12-07",
+          "pl": [
+            "Program sam pobiera ffmpeg, gdy go brakuje."
+          ],
+          "en": [
+            "The program downloads FFmpeg by itself when it is missing."
+          ]
+        },
+        {
+          "version": "0.1.1-beta",
+          "date": "2026-12-07",
+          "pl": [
+            "Program sprawdza, czy jest nowa wersja, i potrafi sam się zaktualizować."
+          ],
+          "en": [
+            "The program checks for new versions and can update itself."
+          ]
+        },
+        {
+          "version": "0.1.0-beta",
+          "date": "2026-12-07",
+          "pl": [
+            "Pierwsza wersja beta.",
+            "Klatki kluczowe: zaznaczanie kilku naraz, kopiowanie i wklejanie.",
+            "Napisy: tło pod wypowiadanym słowem.",
+            "Blokada ścieżek, stopklatka i własne skróty klawiszowe."
+          ],
+          "en": [
+            "First beta version.",
+            "Keyframes: select several at once, copy, and paste.",
+            "Captions: a background behind the spoken word.",
+            "Track lock, freeze frame, and your own keyboard shortcuts."
+          ]
+        }
+      ]
+    },
+    "stable": {
+      "version": "0.1.3-beta",
+      "date": "2026-12-08",
+      "notes": [
+        "Lista zmian w „Opcje” → „Aktualizacje”.",
+        "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
+      ],
+      "notes_en": [
+        "A list of changes in “Options” → “Updates”.",
+        "After it downloads a new version, the program asks to restart."
+      ],
+      "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
+      "sha256": "3e462a28eca108e9ca4ecd7422672a450d4ab561adf6c24a0aa85a08e66f7fab",
+      "size": 10447872,
+      "changes": [
+        {
+          "version": "0.1.3-beta",
+          "date": "2026-12-08",
+          "pl": [
+            "Lista zmian w „Opcje” → „Aktualizacje”.",
+            "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
+          ],
+          "en": [
+            "A list of changes in “Options” → “Updates”.",
+            "After it downloads a new version, the program asks to restart."
+          ]
+        },
+        {
+          "version": "0.1.2-beta",
+          "date": "2026-12-07",
+          "pl": [
+            "Program sam pobiera ffmpeg, gdy go brakuje."
+          ],
+          "en": [
+            "The program downloads FFmpeg by itself when it is missing."
+          ]
+        },
+        {
+          "version": "0.1.1-beta",
+          "date": "2026-12-07",
+          "pl": [
+            "Program sprawdza, czy jest nowa wersja, i potrafi sam się zaktualizować."
+          ],
+          "en": [
+            "The program checks for new versions and can update itself."
+          ]
+        },
+        {
+          "version": "0.1.0-beta",
+          "date": "2026-12-07",
+          "pl": [
+            "Pierwsza wersja beta.",
+            "Klatki kluczowe: zaznaczanie kilku naraz, kopiowanie i wklejanie.",
+            "Napisy: tło pod wypowiadanym słowem.",
+            "Blokada ścieżek, stopklatka i własne skróty klawiszowe."
+          ],
+          "en": [
+            "First beta version.",
+            "Keyframes: select several at once, copy, and paste.",
+            "Captions: a background behind the spoken word.",
+            "Track lock, freeze frame, and your own keyboard shortcuts."
+          ]
+        }
+      ]
     }
   }
 }
