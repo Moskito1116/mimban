@@ -2,20 +2,32 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.4-beta",
+      "version": "0.1.5-beta",
       "date": "2026-12-09",
       "notes": [
-        "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
-        "„Szukaj aktualizacji” zawsze pokazuje wynik."
+        "Cache w wybranym folderze: „Opcje” → „Cache” → „Zmień folder” przenosi go w całości.",
+        "Lista zmian zmienia język razem z programem."
       ],
       "notes_en": [
-        "After it starts, the program asks whether to download a new version and shows what changed.",
-        "“Look for updates” always shows the result."
+        "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
+        "The list of changes follows the language of the program."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "ae21f7fc80b3e4989e0083cdbba1197151db48befad7e60446f7249c75b0f30e",
-      "size": 10450432,
+      "sha256": "f20c882bb94557ca4db9dec78861899b93892cef36244b60e7f851169bdee157",
+      "size": 10487296,
       "changes": [
+        {
+          "version": "0.1.5-beta",
+          "date": "2026-12-09",
+          "pl": [
+            "Cache w wybranym folderze: „Opcje” → „Cache” → „Zmień folder” przenosi go w całości.",
+            "Lista zmian zmienia język razem z programem."
+          ],
+          "en": [
+            "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
+            "The list of changes follows the language of the program."
+          ]
+        },
         {
           "version": "0.1.4-beta",
           "date": "2026-12-09",
@@ -79,20 +91,32 @@
       ]
     },
     "stable": {
-      "version": "0.1.4-beta",
+      "version": "0.1.5-beta",
       "date": "2026-12-09",
       "notes": [
-        "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
-        "„Szukaj aktualizacji” zawsze pokazuje wynik."
+        "Cache w wybranym folderze: „Opcje” → „Cache” → „Zmień folder” przenosi go w całości.",
+        "Lista zmian zmienia język razem z programem."
       ],
       "notes_en": [
-        "After it starts, the program asks whether to download a new version and shows what changed.",
-        "“Look for updates” always shows the result."
+        "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
+        "The list of changes follows the language of the program."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "ae21f7fc80b3e4989e0083cdbba1197151db48befad7e60446f7249c75b0f30e",
-      "size": 10450432,
+      "sha256": "f20c882bb94557ca4db9dec78861899b93892cef36244b60e7f851169bdee157",
+      "size": 10487296,
       "changes": [
+        {
+          "version": "0.1.5-beta",
+          "date": "2026-12-09",
+          "pl": [
+            "Cache w wybranym folderze: „Opcje” → „Cache” → „Zmień folder” przenosi go w całości.",
+            "Lista zmian zmienia język razem z programem."
+          ],
+          "en": [
+            "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
+            "The list of changes follows the language of the program."
+          ]
+        },
         {
           "version": "0.1.4-beta",
           "date": "2026-12-09",

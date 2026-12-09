@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.4-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.5-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -303,7 +303,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Podpowiedzi przy przyciskach pojawiają się od razu; krótka instrukcja i pełna lista skrótów: przycisk „Pomoc” (`F1`).
 - Coś działa źle: `Ctrl`+`Shift`+`M` zaznacza ten moment w logu (z tym, co jest na ekranie i ostatnimi akcjami).
 - Klipy na tej samej ścieżce nie mogą na siebie nachodzić.
-- **Jeden cache.** Wszystko, co program może odtworzyć, leży w folderze `cache\` obok programów:
+- **Jeden cache.** Wszystko, co program może odtworzyć, leży w folderze `cache\` obok programów
+  (albo w folderze wybranym w „Opcje” → „Cache” → „Zmień folder”):
   `cache\clipsnapper` (kopie wideo do podglądu, miniatury, fale) i `cache\wv\…` (dane okien wszystkich
   trzech programów – wcześniej w `AppData\Local\…\WebView2`; stare foldery są usuwane przy starcie).
   Okno nie robi już własnych kopii plików podglądu. Gdy folderu programów nie da się zapisać albo
@@ -321,6 +322,13 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.5-beta – cache w wybranym folderze:
+- „Opcje” → „Cache” → „Zmień folder”: wybierasz folder (na przykład na innym dysku), program pyta i przenosi tam cały cache. Zakłada w nim własny folder `ClipSnapper-cache`, więc „Wyczyść” nigdy nie rusza Twoich plików. „Folder domyślny” przenosi cache z powrotem obok programu.
+- Przenoszenie pokazuje postęp. Nie zaczyna się w czasie eksportu, rozpoznawania mowy ani przygotowania plików. Gdy się nie uda, cache zostaje w starym miejscu.
+- Dane okna przechodzą do nowego folderu przy następnym uruchomieniu, wtedy też znika stary folder.
+- Gdy wybrany folder jest niedostępny (odłączony dysk), program pracuje w folderze domyślnym i mówi o tym; wybór zostaje.
+- Lista zmian w „Opcje” → „Aktualizacje” zmienia język od razu po zmianie języka programu (zostawała w języku, w którym program się uruchomił).
 
 Clip Snapper 0.1.4-beta – aktualizacje mówią, co się dzieje:
 - Gdy po uruchomieniu jest nowsza wersja, program pyta „Pobrać ją teraz?” i pokazuje listę zmian. „Pobierz” pobiera

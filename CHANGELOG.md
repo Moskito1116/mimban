@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5-beta (2026-12-09)
+
+- The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.
+- The list of changes follows the language of the program.
+
 ## 0.1.4-beta (2026-12-09)
 
 - After it starts, the program asks whether to download a new version and shows what changed.
