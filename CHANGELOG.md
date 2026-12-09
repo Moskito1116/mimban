@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4-beta (2026-12-09)
+
+- After it starts, the program asks whether to download a new version and shows what changed.
+- “Look for updates” always shows the result.
+
 ## 0.1.3-beta (2026-12-08)
 
 - A list of changes in “Options” → “Updates”.

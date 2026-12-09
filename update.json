@@ -2,20 +2,32 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.3-beta",
-      "date": "2026-12-08",
+      "version": "0.1.4-beta",
+      "date": "2026-12-09",
       "notes": [
-        "Lista zmian w „Opcje” → „Aktualizacje”.",
-        "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
+        "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
+        "„Szukaj aktualizacji” zawsze pokazuje wynik."
       ],
       "notes_en": [
-        "A list of changes in “Options” → “Updates”.",
-        "After it downloads a new version, the program asks to restart."
+        "After it starts, the program asks whether to download a new version and shows what changed.",
+        "“Look for updates” always shows the result."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "3e462a28eca108e9ca4ecd7422672a450d4ab561adf6c24a0aa85a08e66f7fab",
-      "size": 10447872,
+      "sha256": "ae21f7fc80b3e4989e0083cdbba1197151db48befad7e60446f7249c75b0f30e",
+      "size": 10450432,
       "changes": [
+        {
+          "version": "0.1.4-beta",
+          "date": "2026-12-09",
+          "pl": [
+            "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
+            "„Szukaj aktualizacji” zawsze pokazuje wynik."
+          ],
+          "en": [
+            "After it starts, the program asks whether to download a new version and shows what changed.",
+            "“Look for updates” always shows the result."
+          ]
+        },
         {
           "version": "0.1.3-beta",
           "date": "2026-12-08",
@@ -67,20 +79,32 @@
       ]
     },
     "stable": {
-      "version": "0.1.3-beta",
-      "date": "2026-12-08",
+      "version": "0.1.4-beta",
+      "date": "2026-12-09",
       "notes": [
-        "Lista zmian w „Opcje” → „Aktualizacje”.",
-        "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
+        "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
+        "„Szukaj aktualizacji” zawsze pokazuje wynik."
       ],
       "notes_en": [
-        "A list of changes in “Options” → “Updates”.",
-        "After it downloads a new version, the program asks to restart."
+        "After it starts, the program asks whether to download a new version and shows what changed.",
+        "“Look for updates” always shows the result."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "3e462a28eca108e9ca4ecd7422672a450d4ab561adf6c24a0aa85a08e66f7fab",
-      "size": 10447872,
+      "sha256": "ae21f7fc80b3e4989e0083cdbba1197151db48befad7e60446f7249c75b0f30e",
+      "size": 10450432,
       "changes": [
+        {
+          "version": "0.1.4-beta",
+          "date": "2026-12-09",
+          "pl": [
+            "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
+            "„Szukaj aktualizacji” zawsze pokazuje wynik."
+          ],
+          "en": [
+            "After it starts, the program asks whether to download a new version and shows what changed.",
+            "“Look for updates” always shows the result."
+          ]
+        },
         {
           "version": "0.1.3-beta",
           "date": "2026-12-08",

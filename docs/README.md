@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.3-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.4-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -321,6 +321,13 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.4-beta – aktualizacje mówią, co się dzieje:
+- Gdy po uruchomieniu jest nowsza wersja, program pyta „Pobrać ją teraz?” i pokazuje listę zmian. „Pobierz” pobiera
+  ją od razu, „Później” pyta ponownie przy następnym uruchomieniu, „Pomiń tę wersję” nie pyta już o tę wersję
+  (nadal jest w „Opcje” → „Aktualizacje”). Pytanie wyłącza „Powiadamiaj o nowej wersji”.
+- „Szukaj aktualizacji” zawsze odpowiada – w karcie i w powiadomieniu: „Masz najnowszą wersję.”, „Jest nowa wersja X.”
+  albo opis błędu.
 
 Clip Snapper 0.1.3-beta – lista zmian i pytanie o ponowne uruchomienie:
 - Gdy nowa wersja się pobierze, program pyta: „Uruchom ponownie” albo „Później”. Ponowne uruchomienie zamyka
