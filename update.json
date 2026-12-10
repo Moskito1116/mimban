@@ -2,20 +2,56 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.5-beta",
+      "version": "0.1.6-beta",
       "date": "2026-12-09",
       "notes": [
-        "Cache w wybranym folderze: „Opcje” → „Cache” → „Zmień folder” przenosi go w całości.",
-        "Lista zmian zmienia język razem z programem."
+        "Prędkość klipu zmienna w czasie: wiersz „Prędkość %” w panelu klatek kluczowych.",
+        "Mieszanie warstw: mnożenie, ekran, nakładka.",
+        "„Usuń ciszę” i „Usuń »yyy« i »eee«” w menu „Edycja” – program proponuje, Ty zatwierdzasz.",
+        "Znaczniki z nazwami i „Kopiuj rozdziały” do opisu filmu.",
+        "Bezpieczne strefy TikToka, Reels i Shorts w podglądzie.",
+        "Okno pamięta rozmiar, położenie i to, czy było zmaksymalizowane.",
+        "Przed przeniesieniem cache program sprawdza wolne miejsce.",
+        "„Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”; z „Aktualizacji” zniknął wybór „Wersje”."
       ],
       "notes_en": [
-        "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
-        "The list of changes follows the language of the program."
+        "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
+        "Blending of layers: multiply, screen, overlay.",
+        "“Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.",
+        "Markers with names and “Copy chapters” for the description of a film.",
+        "Safe zones of TikTok, Reels and Shorts in the preview.",
+        "The window remembers its size, its place and whether it was maximised.",
+        "The program checks the free room before it moves the cache.",
+        "“Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "f20c882bb94557ca4db9dec78861899b93892cef36244b60e7f851169bdee157",
-      "size": 10487296,
+      "sha256": "45e662ed13e113e0aa072c537af8bee12f705bb155884d19dc4ada78967a5ada",
+      "size": 10579456,
       "changes": [
+        {
+          "version": "0.1.6-beta",
+          "date": "2026-12-09",
+          "pl": [
+            "Prędkość klipu zmienna w czasie: wiersz „Prędkość %” w panelu klatek kluczowych.",
+            "Mieszanie warstw: mnożenie, ekran, nakładka.",
+            "„Usuń ciszę” i „Usuń »yyy« i »eee«” w menu „Edycja” – program proponuje, Ty zatwierdzasz.",
+            "Znaczniki z nazwami i „Kopiuj rozdziały” do opisu filmu.",
+            "Bezpieczne strefy TikToka, Reels i Shorts w podglądzie.",
+            "Okno pamięta rozmiar, położenie i to, czy było zmaksymalizowane.",
+            "Przed przeniesieniem cache program sprawdza wolne miejsce.",
+            "„Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”; z „Aktualizacji” zniknął wybór „Wersje”."
+          ],
+          "en": [
+            "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
+            "Blending of layers: multiply, screen, overlay.",
+            "“Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.",
+            "Markers with names and “Copy chapters” for the description of a film.",
+            "Safe zones of TikTok, Reels and Shorts in the preview.",
+            "The window remembers its size, its place and whether it was maximised.",
+            "The program checks the free room before it moves the cache.",
+            "“Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”."
+          ]
+        },
         {
           "version": "0.1.5-beta",
           "date": "2026-12-09",
@@ -91,20 +127,56 @@
       ]
     },
     "stable": {
-      "version": "0.1.5-beta",
+      "version": "0.1.6-beta",
       "date": "2026-12-09",
       "notes": [
-        "Cache w wybranym folderze: „Opcje” → „Cache” → „Zmień folder” przenosi go w całości.",
-        "Lista zmian zmienia język razem z programem."
+        "Prędkość klipu zmienna w czasie: wiersz „Prędkość %” w panelu klatek kluczowych.",
+        "Mieszanie warstw: mnożenie, ekran, nakładka.",
+        "„Usuń ciszę” i „Usuń »yyy« i »eee«” w menu „Edycja” – program proponuje, Ty zatwierdzasz.",
+        "Znaczniki z nazwami i „Kopiuj rozdziały” do opisu filmu.",
+        "Bezpieczne strefy TikToka, Reels i Shorts w podglądzie.",
+        "Okno pamięta rozmiar, położenie i to, czy było zmaksymalizowane.",
+        "Przed przeniesieniem cache program sprawdza wolne miejsce.",
+        "„Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”; z „Aktualizacji” zniknął wybór „Wersje”."
       ],
       "notes_en": [
-        "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
-        "The list of changes follows the language of the program."
+        "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
+        "Blending of layers: multiply, screen, overlay.",
+        "“Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.",
+        "Markers with names and “Copy chapters” for the description of a film.",
+        "Safe zones of TikTok, Reels and Shorts in the preview.",
+        "The window remembers its size, its place and whether it was maximised.",
+        "The program checks the free room before it moves the cache.",
+        "“Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "f20c882bb94557ca4db9dec78861899b93892cef36244b60e7f851169bdee157",
-      "size": 10487296,
+      "sha256": "45e662ed13e113e0aa072c537af8bee12f705bb155884d19dc4ada78967a5ada",
+      "size": 10579456,
       "changes": [
+        {
+          "version": "0.1.6-beta",
+          "date": "2026-12-09",
+          "pl": [
+            "Prędkość klipu zmienna w czasie: wiersz „Prędkość %” w panelu klatek kluczowych.",
+            "Mieszanie warstw: mnożenie, ekran, nakładka.",
+            "„Usuń ciszę” i „Usuń »yyy« i »eee«” w menu „Edycja” – program proponuje, Ty zatwierdzasz.",
+            "Znaczniki z nazwami i „Kopiuj rozdziały” do opisu filmu.",
+            "Bezpieczne strefy TikToka, Reels i Shorts w podglądzie.",
+            "Okno pamięta rozmiar, położenie i to, czy było zmaksymalizowane.",
+            "Przed przeniesieniem cache program sprawdza wolne miejsce.",
+            "„Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”; z „Aktualizacji” zniknął wybór „Wersje”."
+          ],
+          "en": [
+            "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
+            "Blending of layers: multiply, screen, overlay.",
+            "“Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.",
+            "Markers with names and “Copy chapters” for the description of a film.",
+            "Safe zones of TikTok, Reels and Shorts in the preview.",
+            "The window remembers its size, its place and whether it was maximised.",
+            "The program checks the free room before it moves the cache.",
+            "“Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”."
+          ]
+        },
         {
           "version": "0.1.5-beta",
           "date": "2026-12-09",

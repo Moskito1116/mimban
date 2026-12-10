@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.5-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.6-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -323,6 +323,19 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 
 ## Zmiany w beta_0.1.0
 
+Clip Snapper 0.1.6-beta – prędkość w czasie, mieszanie warstw, cięcie ciszy i „yyy”, rozdziały, bezpieczne strefy:
+- **Prędkość zmienna w czasie.** W panelu klatek kluczowych (`K`) jest wiersz „Prędkość %” (25–400). Klatki ustawiają prędkość w danej chwili, między nimi zmienia się płynnie; długość klipu na osi czasu idzie za prędkością, a połączony dźwięk razem z obrazem. Dźwięk zmienia przy tym wysokość jak przewijana taśma – w podglądzie i w eksporcie tak samo. Pole „Prędkość” we „Właściwościach” pokazuje wtedy średnią i jest nieaktywne; „Resetuj” usuwa klatki prędkości.
+- **Mieszanie warstw.** „Klip” → „Krycie i zanikanie” → „Mieszanie”: Zwykłe, Mnożenie, Ekran, Nakładka – jak obraz klipu łączy się z tym, co leży pod nim. Krycie i zanikanie działają razem z mieszaniem.
+- **Usuń ciszę** („Edycja”): program szuka cichych miejsc w dźwięku sekwencji (próg w dB, najkrótsza przerwa, margines na brzegach), pokazuje listę z czasami, a Ty wybierasz, które przerwy znikną. Reszta się dosuwa; jedno cofnięcie przywraca wszystko.
+- **Usuń „yyy” i „eee”** („Edycja”): po rozpoznaniu mowy program znajduje w napisach wypełniacze (yyy, eee, mmm, hm, um, uh…), pokazuje je w kontekście i po zatwierdzeniu wycina słowo z napisu razem z tym kawałkiem nagrania. Silnik rozpoznawania mowy sam pomija większość takich dźwięków, więc lista bywa krótka.
+- **Znaczniki z nazwami i rozdziały.** „Sekwencja” → „Znaczniki”: lista znaczników z polem nazwy; „Kopiuj rozdziały” kopiuje do schowka listę „czas nazwa” do opisu filmu (z wierszem 0:00, gdy go brakuje). YouTube chce co najmniej 3 rozdziałów, każdy od 10 s – program o tym przypomina.
+- **Bezpieczne strefy.** „Sekwencja” → „Kadr” → „Bezpieczne strefy” (przy kadrze pionowym 9:16): TikTok, Instagram Reels, YouTube Shorts albo wszystkie naraz – czerwone pola pokazują w podglądzie, co zasłoni interfejs aplikacji. Wartości są przybliżone (aplikacje zmieniają interfejs); nie trafiają do eksportu.
+- Przed przeniesieniem cache na inny dysk program sprawdza, czy jest tam dość miejsca.
+- Opis przy wyborze języka nie mówi już o „wszystkich programach Mimban”.
+- Okno programu otwiera się tam, gdzie je zostawiono: ten sam rozmiar, to samo miejsce, zmaksymalizowane, jeśli takie było. Gdy ekranu, na którym stało, już nie ma, otwiera się na środku.
+- „Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”, a przycisk czeka na odpowiedź.
+- Z „Opcje” → „Aktualizacje” zniknął wybór „Wersje” (Stabilne / Testowe) – na razie jest jedna linia wersji.
+
 Clip Snapper 0.1.5-beta – cache w wybranym folderze:
 - „Opcje” → „Cache” → „Zmień folder”: wybierasz folder (na przykład na innym dysku), program pyta i przenosi tam cały cache. Zakłada w nim własny folder `ClipSnapper-cache`, więc „Wyczyść” nigdy nie rusza Twoich plików. „Folder domyślny” przenosi cache z powrotem obok programu.
 - Przenoszenie pokazuje postęp. Nie zaczyna się w czasie eksportu, rozpoznawania mowy ani przygotowania plików. Gdy się nie uda, cache zostaje w starym miejscu.
@@ -360,7 +373,6 @@ Clip Snapper 0.1.1-beta – aktualizacje z sieci:
   zostaje w `update\`. Sprawdzanie wyłączysz, wyłączając „Powiadamiaj o nowej wersji” i „Aktualizuj automatycznie”.
 - Nowa wersja trafia do repozytorium jako `ClipSnapper.exe` i `update.json` (tworzy je `tools/release.sh`).
   Po publikacji program może ją zobaczyć z kilkuminutowym opóźnieniem.
-- „Stabilne” i „Testowe” wskazują na razie tę samą wersję.
 
 07.12.2026 – nowe oznaczenie: wydanie „v9” nazywa się teraz **beta_0.1.0**, a program ma wersję **0.1.0-beta**
 (to dotychczasowy Clip Snapper 6.4.0 – działanie bez zmian). Folder programu: `mimban_process_beta_0.1.0`.

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.6-beta (2026-12-09)
+
+- Speed that changes within a clip: the “Speed %” row of the keyframe panel.
+- Blending of layers: multiply, screen, overlay.
+- “Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.
+- Markers with names and “Copy chapters” for the description of a film.
+- Safe zones of TikTok, Reels and Shorts in the preview.
+- The window remembers its size, its place and whether it was maximised.
+- The program checks the free room before it moves the cache.
+- “Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”.
+
 ## 0.1.5-beta (2026-12-09)
 
 - The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.
