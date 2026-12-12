@@ -2,49 +2,61 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.6-beta",
-      "date": "2026-12-09",
+      "version": "0.1.7-beta",
+      "date": "2026-12-10",
       "notes": [
-        "Prędkość klipu zmienna w czasie: wiersz „Prędkość %” w panelu klatek kluczowych.",
-        "Mieszanie warstw: mnożenie, ekran, nakładka.",
-        "„Usuń ciszę” i „Usuń »yyy« i »eee«” w menu „Edycja” – program proponuje, Ty zatwierdzasz.",
-        "Znaczniki z nazwami i „Kopiuj rozdziały” do opisu filmu.",
-        "Bezpieczne strefy TikToka, Reels i Shorts w podglądzie.",
-        "Okno pamięta rozmiar, położenie i to, czy było zmaksymalizowane.",
-        "Przed przeniesieniem cache program sprawdza wolne miejsce.",
-        "„Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”; z „Aktualizacji” zniknął wybór „Wersje”."
+        "Poprawiono ostrość podglądu, gdy obraz jest wyświetlany w mniejszym rozmiarze niż w pliku.",
+        "Poprawiono kolor tła pola „Upuść, żeby dodać” – było zielone, jest w kolorach programu.",
+        "Lista „Mieszanie” jest nieaktywna dla klipu na najniższej ścieżce wideo, ponieważ nie ma pod nim obrazu.",
+        "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” jest ukryte, dopóki nie zaznaczono „W nagraniu występuje drugi język”.",
+        "Opisy na liście zmian napisano od nowa."
       ],
       "notes_en": [
-        "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
-        "Blending of layers: multiply, screen, overlay.",
-        "“Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.",
-        "Markers with names and “Copy chapters” for the description of a film.",
-        "Safe zones of TikTok, Reels and Shorts in the preview.",
-        "The window remembers its size, its place and whether it was maximised.",
-        "The program checks the free room before it moves the cache.",
-        "“Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”."
+        "The preview is sharper when the picture is shown smaller than it is in the file.",
+        "The “Drop to add” field has the colours of the program, not a green background.",
+        "The “Blending” list is off on the lowest video track, because there is no picture under the clip there.",
+        "Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.",
+        "The Polish texts of the list of changes are written in plainer language."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "45e662ed13e113e0aa072c537af8bee12f705bb155884d19dc4ada78967a5ada",
+      "sha256": "5d11b39e0d012bae88677c328c40cfea82c4c2dae9f878e8ddc4bbc7a5736321",
       "size": 10579456,
       "changes": [
+        {
+          "version": "0.1.7-beta",
+          "date": "2026-12-10",
+          "pl": [
+            "Poprawiono ostrość podglądu, gdy obraz jest wyświetlany w mniejszym rozmiarze niż w pliku.",
+            "Poprawiono kolor tła pola „Upuść, żeby dodać” – było zielone, jest w kolorach programu.",
+            "Lista „Mieszanie” jest nieaktywna dla klipu na najniższej ścieżce wideo, ponieważ nie ma pod nim obrazu.",
+            "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” jest ukryte, dopóki nie zaznaczono „W nagraniu występuje drugi język”.",
+            "Opisy na liście zmian napisano od nowa."
+          ],
+          "en": [
+            "The preview is sharper when the picture is shown smaller than it is in the file.",
+            "The “Drop to add” field has the colours of the program, not a green background.",
+            "The “Blending” list is off on the lowest video track, because there is no picture under the clip there.",
+            "Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.",
+            "The Polish texts of the list of changes are written in plainer language."
+          ]
+        },
         {
           "version": "0.1.6-beta",
           "date": "2026-12-09",
           "pl": [
-            "Prędkość klipu zmienna w czasie: wiersz „Prędkość %” w panelu klatek kluczowych.",
-            "Mieszanie warstw: mnożenie, ekran, nakładka.",
-            "„Usuń ciszę” i „Usuń »yyy« i »eee«” w menu „Edycja” – program proponuje, Ty zatwierdzasz.",
-            "Znaczniki z nazwami i „Kopiuj rozdziały” do opisu filmu.",
-            "Bezpieczne strefy TikToka, Reels i Shorts w podglądzie.",
-            "Okno pamięta rozmiar, położenie i to, czy było zmaksymalizowane.",
-            "Przed przeniesieniem cache program sprawdza wolne miejsce.",
-            "„Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”; z „Aktualizacji” zniknął wybór „Wersje”."
+            "Dodano zmienną prędkość klipu: klip może przyspieszać i zwalniać w trakcie. Ustawia się ją klatkami kluczowymi w wierszu „Prędkość %” panelu klatek kluczowych (klawisz K).",
+            "Dodano tryby mieszania klipu z obrazem na niższych ścieżkach: Mnożenie, Ekran i Nakładka. Zakładka „Klip” → „Krycie i zanikanie” → „Mieszanie”.",
+            "Dodano polecenie „Usuń ciszę…” w menu „Edycja”. Program wyszukuje ciche fragmenty nagrania, pokazuje ich listę i usuwa z filmu tylko zaznaczone.",
+            "Dodano nazwy znaczników i przycisk „Kopiuj rozdziały”, który kopiuje listę rozdziałów do opisu filmu. Zakładka „Sekwencja” → „Znaczniki”.",
+            "Dodano bezpieczne strefy TikToka, Instagram Reels i YouTube Shorts: podgląd pokazuje obszary zasłaniane przez interfejs tych aplikacji. Zakładka „Sekwencja” → „Kadr”, tylko dla kadru 9:16.",
+            "Okno programu zapamiętuje rozmiar, położenie i maksymalizację.",
+            "Przed przeniesieniem cache na inny dysk program sprawdza, czy jest na nim dość wolnego miejsca.",
+            "Przycisk „Szukaj aktualizacji” od razu pokazuje stan „Sprawdzam…”. Usunięto wybór „Wersje” z karty „Aktualizacje”."
           ],
           "en": [
             "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
             "Blending of layers: multiply, screen, overlay.",
-            "“Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.",
+            "“Remove silence…” in the “Edit” menu: the program finds the silent stretches, shows a list and removes only the ones you check.",
             "Markers with names and “Copy chapters” for the description of a film.",
             "Safe zones of TikTok, Reels and Shorts in the preview.",
             "The window remembers its size, its place and whether it was maximised.",
@@ -56,8 +68,8 @@
           "version": "0.1.5-beta",
           "date": "2026-12-09",
           "pl": [
-            "Cache w wybranym folderze: „Opcje” → „Cache” → „Zmień folder” przenosi go w całości.",
-            "Lista zmian zmienia język razem z programem."
+            "Dodano wybór folderu cache. „Opcje” → „Cache” → „Zmień folder” przenosi cały cache do wskazanego folderu.",
+            "Poprawiono listę zmian: zmienia język razem z programem."
           ],
           "en": [
             "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
@@ -69,7 +81,7 @@
           "date": "2026-12-09",
           "pl": [
             "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
-            "„Szukaj aktualizacji” zawsze pokazuje wynik."
+            "Przycisk „Szukaj aktualizacji” zawsze pokazuje wynik sprawdzenia."
           ],
           "en": [
             "After it starts, the program asks whether to download a new version and shows what changed.",
@@ -80,7 +92,7 @@
           "version": "0.1.3-beta",
           "date": "2026-12-08",
           "pl": [
-            "Lista zmian w „Opcje” → „Aktualizacje”.",
+            "Dodano listę zmian w kolejnych wersjach. „Opcje” → „Aktualizacje” → „Lista zmian”.",
             "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
           ],
           "en": [
@@ -92,7 +104,7 @@
           "version": "0.1.2-beta",
           "date": "2026-12-07",
           "pl": [
-            "Program sam pobiera ffmpeg, gdy go brakuje."
+            "Program sam pobiera FFmpeg, gdy go brakuje."
           ],
           "en": [
             "The program downloads FFmpeg by itself when it is missing."
@@ -102,7 +114,7 @@
           "version": "0.1.1-beta",
           "date": "2026-12-07",
           "pl": [
-            "Program sprawdza, czy jest nowa wersja, i potrafi sam się zaktualizować."
+            "Dodano aktualizacje: program sprawdza, czy jest nowa wersja, i potrafi sam się zaktualizować."
           ],
           "en": [
             "The program checks for new versions and can update itself."
@@ -113,9 +125,9 @@
           "date": "2026-12-07",
           "pl": [
             "Pierwsza wersja beta.",
-            "Klatki kluczowe: zaznaczanie kilku naraz, kopiowanie i wklejanie.",
-            "Napisy: tło pod wypowiadanym słowem.",
-            "Blokada ścieżek, stopklatka i własne skróty klawiszowe."
+            "Klatki kluczowe: dodano zaznaczanie kilku naraz, kopiowanie i wklejanie.",
+            "Napisy: dodano tryb, w którym wypowiadane słowo ma własne tło.",
+            "Dodano blokadę ścieżek, stopklatkę i własne skróty klawiszowe."
           ],
           "en": [
             "First beta version.",
@@ -127,49 +139,61 @@
       ]
     },
     "stable": {
-      "version": "0.1.6-beta",
-      "date": "2026-12-09",
+      "version": "0.1.7-beta",
+      "date": "2026-12-10",
       "notes": [
-        "Prędkość klipu zmienna w czasie: wiersz „Prędkość %” w panelu klatek kluczowych.",
-        "Mieszanie warstw: mnożenie, ekran, nakładka.",
-        "„Usuń ciszę” i „Usuń »yyy« i »eee«” w menu „Edycja” – program proponuje, Ty zatwierdzasz.",
-        "Znaczniki z nazwami i „Kopiuj rozdziały” do opisu filmu.",
-        "Bezpieczne strefy TikToka, Reels i Shorts w podglądzie.",
-        "Okno pamięta rozmiar, położenie i to, czy było zmaksymalizowane.",
-        "Przed przeniesieniem cache program sprawdza wolne miejsce.",
-        "„Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”; z „Aktualizacji” zniknął wybór „Wersje”."
+        "Poprawiono ostrość podglądu, gdy obraz jest wyświetlany w mniejszym rozmiarze niż w pliku.",
+        "Poprawiono kolor tła pola „Upuść, żeby dodać” – było zielone, jest w kolorach programu.",
+        "Lista „Mieszanie” jest nieaktywna dla klipu na najniższej ścieżce wideo, ponieważ nie ma pod nim obrazu.",
+        "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” jest ukryte, dopóki nie zaznaczono „W nagraniu występuje drugi język”.",
+        "Opisy na liście zmian napisano od nowa."
       ],
       "notes_en": [
-        "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
-        "Blending of layers: multiply, screen, overlay.",
-        "“Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.",
-        "Markers with names and “Copy chapters” for the description of a film.",
-        "Safe zones of TikTok, Reels and Shorts in the preview.",
-        "The window remembers its size, its place and whether it was maximised.",
-        "The program checks the free room before it moves the cache.",
-        "“Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”."
+        "The preview is sharper when the picture is shown smaller than it is in the file.",
+        "The “Drop to add” field has the colours of the program, not a green background.",
+        "The “Blending” list is off on the lowest video track, because there is no picture under the clip there.",
+        "Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.",
+        "The Polish texts of the list of changes are written in plainer language."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "45e662ed13e113e0aa072c537af8bee12f705bb155884d19dc4ada78967a5ada",
+      "sha256": "5d11b39e0d012bae88677c328c40cfea82c4c2dae9f878e8ddc4bbc7a5736321",
       "size": 10579456,
       "changes": [
+        {
+          "version": "0.1.7-beta",
+          "date": "2026-12-10",
+          "pl": [
+            "Poprawiono ostrość podglądu, gdy obraz jest wyświetlany w mniejszym rozmiarze niż w pliku.",
+            "Poprawiono kolor tła pola „Upuść, żeby dodać” – było zielone, jest w kolorach programu.",
+            "Lista „Mieszanie” jest nieaktywna dla klipu na najniższej ścieżce wideo, ponieważ nie ma pod nim obrazu.",
+            "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” jest ukryte, dopóki nie zaznaczono „W nagraniu występuje drugi język”.",
+            "Opisy na liście zmian napisano od nowa."
+          ],
+          "en": [
+            "The preview is sharper when the picture is shown smaller than it is in the file.",
+            "The “Drop to add” field has the colours of the program, not a green background.",
+            "The “Blending” list is off on the lowest video track, because there is no picture under the clip there.",
+            "Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.",
+            "The Polish texts of the list of changes are written in plainer language."
+          ]
+        },
         {
           "version": "0.1.6-beta",
           "date": "2026-12-09",
           "pl": [
-            "Prędkość klipu zmienna w czasie: wiersz „Prędkość %” w panelu klatek kluczowych.",
-            "Mieszanie warstw: mnożenie, ekran, nakładka.",
-            "„Usuń ciszę” i „Usuń »yyy« i »eee«” w menu „Edycja” – program proponuje, Ty zatwierdzasz.",
-            "Znaczniki z nazwami i „Kopiuj rozdziały” do opisu filmu.",
-            "Bezpieczne strefy TikToka, Reels i Shorts w podglądzie.",
-            "Okno pamięta rozmiar, położenie i to, czy było zmaksymalizowane.",
-            "Przed przeniesieniem cache program sprawdza wolne miejsce.",
-            "„Szukaj aktualizacji” od razu pokazuje „Sprawdzam…”; z „Aktualizacji” zniknął wybór „Wersje”."
+            "Dodano zmienną prędkość klipu: klip może przyspieszać i zwalniać w trakcie. Ustawia się ją klatkami kluczowymi w wierszu „Prędkość %” panelu klatek kluczowych (klawisz K).",
+            "Dodano tryby mieszania klipu z obrazem na niższych ścieżkach: Mnożenie, Ekran i Nakładka. Zakładka „Klip” → „Krycie i zanikanie” → „Mieszanie”.",
+            "Dodano polecenie „Usuń ciszę…” w menu „Edycja”. Program wyszukuje ciche fragmenty nagrania, pokazuje ich listę i usuwa z filmu tylko zaznaczone.",
+            "Dodano nazwy znaczników i przycisk „Kopiuj rozdziały”, który kopiuje listę rozdziałów do opisu filmu. Zakładka „Sekwencja” → „Znaczniki”.",
+            "Dodano bezpieczne strefy TikToka, Instagram Reels i YouTube Shorts: podgląd pokazuje obszary zasłaniane przez interfejs tych aplikacji. Zakładka „Sekwencja” → „Kadr”, tylko dla kadru 9:16.",
+            "Okno programu zapamiętuje rozmiar, położenie i maksymalizację.",
+            "Przed przeniesieniem cache na inny dysk program sprawdza, czy jest na nim dość wolnego miejsca.",
+            "Przycisk „Szukaj aktualizacji” od razu pokazuje stan „Sprawdzam…”. Usunięto wybór „Wersje” z karty „Aktualizacje”."
           ],
           "en": [
             "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
             "Blending of layers: multiply, screen, overlay.",
-            "“Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.",
+            "“Remove silence…” in the “Edit” menu: the program finds the silent stretches, shows a list and removes only the ones you check.",
             "Markers with names and “Copy chapters” for the description of a film.",
             "Safe zones of TikTok, Reels and Shorts in the preview.",
             "The window remembers its size, its place and whether it was maximised.",
@@ -181,8 +205,8 @@
           "version": "0.1.5-beta",
           "date": "2026-12-09",
           "pl": [
-            "Cache w wybranym folderze: „Opcje” → „Cache” → „Zmień folder” przenosi go w całości.",
-            "Lista zmian zmienia język razem z programem."
+            "Dodano wybór folderu cache. „Opcje” → „Cache” → „Zmień folder” przenosi cały cache do wskazanego folderu.",
+            "Poprawiono listę zmian: zmienia język razem z programem."
           ],
           "en": [
             "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
@@ -194,7 +218,7 @@
           "date": "2026-12-09",
           "pl": [
             "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
-            "„Szukaj aktualizacji” zawsze pokazuje wynik."
+            "Przycisk „Szukaj aktualizacji” zawsze pokazuje wynik sprawdzenia."
           ],
           "en": [
             "After it starts, the program asks whether to download a new version and shows what changed.",
@@ -205,7 +229,7 @@
           "version": "0.1.3-beta",
           "date": "2026-12-08",
           "pl": [
-            "Lista zmian w „Opcje” → „Aktualizacje”.",
+            "Dodano listę zmian w kolejnych wersjach. „Opcje” → „Aktualizacje” → „Lista zmian”.",
             "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
           ],
           "en": [
@@ -217,7 +241,7 @@
           "version": "0.1.2-beta",
           "date": "2026-12-07",
           "pl": [
-            "Program sam pobiera ffmpeg, gdy go brakuje."
+            "Program sam pobiera FFmpeg, gdy go brakuje."
           ],
           "en": [
             "The program downloads FFmpeg by itself when it is missing."
@@ -227,7 +251,7 @@
           "version": "0.1.1-beta",
           "date": "2026-12-07",
           "pl": [
-            "Program sprawdza, czy jest nowa wersja, i potrafi sam się zaktualizować."
+            "Dodano aktualizacje: program sprawdza, czy jest nowa wersja, i potrafi sam się zaktualizować."
           ],
           "en": [
             "The program checks for new versions and can update itself."
@@ -238,9 +262,9 @@
           "date": "2026-12-07",
           "pl": [
             "Pierwsza wersja beta.",
-            "Klatki kluczowe: zaznaczanie kilku naraz, kopiowanie i wklejanie.",
-            "Napisy: tło pod wypowiadanym słowem.",
-            "Blokada ścieżek, stopklatka i własne skróty klawiszowe."
+            "Klatki kluczowe: dodano zaznaczanie kilku naraz, kopiowanie i wklejanie.",
+            "Napisy: dodano tryb, w którym wypowiadane słowo ma własne tło.",
+            "Dodano blokadę ścieżek, stopklatkę i własne skróty klawiszowe."
           ],
           "en": [
             "First beta version.",
