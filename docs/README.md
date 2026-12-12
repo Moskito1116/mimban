@@ -323,11 +323,17 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 
 ## Zmiany w beta_0.1.0
 
-Clip Snapper 0.1.6-beta – prędkość w czasie, mieszanie warstw, cięcie ciszy i „yyy”, rozdziały, bezpieczne strefy:
+Clip Snapper 0.1.7-beta – ostrzejszy podgląd:
+- Podgląd jest ostrzejszy, gdy obraz widać mniejszy niż w pliku (na przykład film 1920 px w podglądzie o szerokości 1100 px). Wcześniej program brał wtedy głównie pomniejszoną o połowę kopię klatki i ją rozciągał. Eksportu to nie dotyczyło.
+- Pole „Upuść, żeby dodać” ma kolory programu zamiast zielonego tła.
+- Lista „Mieszanie” jest nieczynna, gdy klip leży na najniższej ścieżce wideo – pod nim nie ma obrazu, z którym mógłby się zmieszać.
+- W oknie „Rozpoznawanie mowy” pole „Drugi język” jest ukryte, dopóki nie zaznaczysz „W nagraniu występuje drugi język”.
+- Opisy na liście zmian są napisane od nowa.
+
+Clip Snapper 0.1.6-beta – prędkość w czasie, mieszanie warstw, usuwanie ciszy, rozdziały, bezpieczne strefy:
 - **Prędkość zmienna w czasie.** W panelu klatek kluczowych (`K`) jest wiersz „Prędkość %” (25–400). Klatki ustawiają prędkość w danej chwili, między nimi zmienia się płynnie; długość klipu na osi czasu idzie za prędkością, a połączony dźwięk razem z obrazem. Dźwięk zmienia przy tym wysokość jak przewijana taśma – w podglądzie i w eksporcie tak samo. Pole „Prędkość” we „Właściwościach” pokazuje wtedy średnią i jest nieaktywne; „Resetuj” usuwa klatki prędkości.
 - **Mieszanie warstw.** „Klip” → „Krycie i zanikanie” → „Mieszanie”: Zwykłe, Mnożenie, Ekran, Nakładka – jak obraz klipu łączy się z tym, co leży pod nim. Krycie i zanikanie działają razem z mieszaniem.
 - **Usuń ciszę** („Edycja”): program szuka cichych miejsc w dźwięku sekwencji (próg w dB, najkrótsza przerwa, margines na brzegach), pokazuje listę z czasami, a Ty wybierasz, które przerwy znikną. Reszta się dosuwa; jedno cofnięcie przywraca wszystko.
-- **Usuń „yyy” i „eee”** („Edycja”): po rozpoznaniu mowy program znajduje w napisach wypełniacze (yyy, eee, mmm, hm, um, uh…), pokazuje je w kontekście i po zatwierdzeniu wycina słowo z napisu razem z tym kawałkiem nagrania. Silnik rozpoznawania mowy sam pomija większość takich dźwięków, więc lista bywa krótka.
 - **Znaczniki z nazwami i rozdziały.** „Sekwencja” → „Znaczniki”: lista znaczników z polem nazwy; „Kopiuj rozdziały” kopiuje do schowka listę „czas nazwa” do opisu filmu (z wierszem 0:00, gdy go brakuje). YouTube chce co najmniej 3 rozdziałów, każdy od 10 s – program o tym przypomina.
 - **Bezpieczne strefy.** „Sekwencja” → „Kadr” → „Bezpieczne strefy” (przy kadrze pionowym 9:16): TikTok, Instagram Reels, YouTube Shorts albo wszystkie naraz – czerwone pola pokazują w podglądzie, co zasłoni interfejs aplikacji. Wartości są przybliżone (aplikacje zmieniają interfejs); nie trafiają do eksportu.
 - Przed przeniesieniem cache na inny dysk program sprawdza, czy jest tam dość miejsca.

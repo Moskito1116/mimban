@@ -1,10 +1,18 @@
 # Changelog
 
+## 0.1.7-beta (2026-12-10)
+
+- The preview is sharper when the picture is shown smaller than it is in the file.
+- The “Drop to add” field has the colours of the program, not a green background.
+- The “Blending” list is off on the lowest video track, because there is no picture under the clip there.
+- Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.
+- The Polish texts of the list of changes are written in plainer language.
+
 ## 0.1.6-beta (2026-12-09)
 
 - Speed that changes within a clip: the “Speed %” row of the keyframe panel.
 - Blending of layers: multiply, screen, overlay.
-- “Remove silence” and “Remove »um« and »uh«” in the “Edit” menu – the program proposes, you approve.
+- “Remove silence…” in the “Edit” menu: the program finds the silent stretches, shows a list and removes only the ones you check.
 - Markers with names and “Copy chapters” for the description of a film.
 - Safe zones of TikTok, Reels and Shorts in the preview.
 - The window remembers its size, its place and whether it was maximised.
