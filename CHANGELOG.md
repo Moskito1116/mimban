@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.8-beta (2026-12-13)
+
+- Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.
+- MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.
+- The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.
+- Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.
+- The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.
+- “Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.
+- Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.
+- Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.
+- The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.
+- Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.
+- Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality.
+
 ## 0.1.7-beta (2026-12-10)
 
 - The preview is sharper when the picture is shown smaller than it is in the file.
