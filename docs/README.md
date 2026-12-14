@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.6-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.8-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -15,8 +15,8 @@
 - „Opcje” (u góry okna) otwierają okno ustawień: po lewej lista kategorii, po prawej zawartość wybranej
   kategorii. Kategorię wybiera kliknięcie albo strzałki góra/dół (`Home`/`End` – pierwsza/ostatnia).
   Okno zamyka krzyżyk w prawym górnym rogu, `Esc` albo kliknięcie obok okna. Kategorie to między innymi
-  „Ogólne”, „Logi”, „Wygląd” (rozmiary paneli, kolory klipów), „Eksport”,
-  „Rozpoznawanie mowy” i „Cache”.
+  „Ogólne”, „Logi”, „Wygląd” (rozmiary paneli, kolory klipów, pasek narzędzi osi czasu), „Podgląd”, „Eksport”,
+  „Skróty”, „Rozpoznawanie mowy”, „Cache” i „Aktualizacje”.
   W kategorii wiersze: opis po lewej, przycisk, lista lub przełącznik po prawej. Wynik akcji
   (np. ile plików usunięto) pokazuje się pod nagłówkiem.
 - „Opcje” → „Ogólne” → „Język programu”: Polski / English. Zmiana działa od razu
@@ -37,6 +37,10 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
    pliku: „Podgląd …%”; powstaje równocześnie z miniaturami) i dźwięk do podglądu. Pliki MP4 i MOV (H.264,
    HEVC, AV1 – np. nagrania NVIDIA i Xbox Game Bar) podgląd sekwencji odtwarza od razu z oryginału; inne
    pliki – z kopii, do tego czasu „Przygotowuję płynny podgląd… N%”. Podgląd „Źródło” odtwarza plik od razu.
+   Plik MP4 z uszkodzoną strukturą (na przykład z danymi dopisanymi za końcem filmu) też jest odtwarzany
+   z oryginału, o ile ma cały spis klatek. Plik, którego okno nie potrafi odczytać samo, dostaje kopię podglądu
+   od razu po dodaniu; dźwięk, miniatury i fala są gotowe wcześniej niż obraz, bo kopia długiego filmu powstaje
+   kilka minut (dwugodzinny film 1080p: około 4 minut na karcie graficznej).
 2. Kliknij plik, żeby zobaczyć go w podglądzie „Źródło”. Zaznacz fragment uchwytami na pasku albo
    klawiszami `I` / `O` – albo zostaw cały.
 3. Przeciągnij plik (z listy lub z podglądu źródła) na oś czasu albo prosto na podgląd sekwencji.
@@ -87,7 +91,10 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   niższymi – klip można zmniejszyć uchwytami (obraz w obrazie).
 - Nagłówek ścieżki: oko ukrywa obraz, `M` wycisza dźwięk, `S` to solo (słychać tylko ścieżki z `S`).
   Pod `M` i `S` jest suwak głośności ścieżki (0–200%, dwuklik przywraca 100%); mnoży się z głośnością
-  klipu ustawianą we Właściwościach i działa także w eksporcie.
+  klipu ustawianą we Właściwościach i działa także w eksporcie. Suwak przeciągany myszą zatrzymuje się
+  na 100% w zakresie od 93% do 107%; klawisze strzałek zmieniają głośność co 1%.
+- Dźwięk wielokanałowy (na przykład 5.1) jest sprowadzany do stereo tak samo w podglądzie i w eksporcie,
+  więc głośność podglądu odpowiada wyeksportowanemu filmowi i odtwarzaczom.
 - Klip można przenieść na inną ścieżkę: przeciągnij go w górę albo w dół (obraz między ścieżkami V, dźwięk
   między A) albo zaznacz i naciśnij `Alt`+`↑` / `Alt`+`↓` (w górę i w dół tak, jak widać na ekranie:
   `Alt`+`↑` na V1 daje V2). Połączony dźwięk zostaje na swojej ścieżce.
@@ -158,8 +165,14 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   lista napisów z polem tekstu i czasami do wpisania (np. `1:02.50`), podświetlony napis pod kursorem,
   ostrzeżenia (ponad 20 znaków na sekundę, więcej niż 2 wiersze, krócej niż 0,8 s), podział w miejscu kursora,
   łączenie z następnym, usuwanie, `Ctrl`+`Enter` – następny napis (na końcu nowy), szukaj i zamień,
-  przesunięcie wszystkich napisów ścieżki o podaną liczbę sekund, wczytanie pliku .srt / .vtt (na nową ścieżkę
+  przesunięcie wszystkich napisów ścieżki o podaną liczbę sekund, „Wczytaj napisy z pliku” (na nową ścieżkę
   albo w miejsce obecnych; kodowanie UTF-8, UTF-16 albo Windows-1250) i zapis ścieżki jako .srt.
+  „Wczytaj napisy z pliku” przyjmuje pliki .srt i .vtt oraz pliki tekstowe .txt i .sub w formatach MicroDVD
+  (`{klatka}{klatka}tekst`), MPL2 (`[czas][czas]tekst`, w dziesiątych częściach sekundy) i TMPlayer
+  (`0:00:12:tekst`), a także plik .txt z zapisem SRT. Znak `|` oznacza nowy wiersz, znaczniki stylu są pomijane.
+  Czasy zapisane numerami klatek program przelicza według liczby klatek na sekundę podanej w pierwszym wierszu
+  pliku, a gdy jej nie ma – według filmu na osi czasu, i podaje tę liczbę w komunikacie. Napis bez czasu końca
+  trwa tyle, ile potrzeba na przeczytanie (1,2–6 s), najdłużej do następnego. Plik bez czasów jest odrzucany.
   Wygląd ustawia się dla całej ścieżki: czcionka i styl, rozmiar, kolor, tło (obrys, cień, pole
   z kryciem, bez tła), położenie, odstęp od krawędzi, wyrównanie, szerokość, przełączniki tekstu, odstęp liter,
   kerning, interlinia, „Słowa”: cały
@@ -178,7 +191,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   i model języka `large-v3-turbo`, razem około 0,55 GB; na komputerze z kartą NVIDIA dodatkowo wersja silnika
   dla karty, około 0,65 GB do pobrania) do folderu `speech\` obok programów. Pobieranie można anulować
   i dokończyć później – zaczyna od miejsca, w którym stanęło. Potem: wybór języka nagrania („Wykryj
-  automatycznie” albo konkretny – pewniejsze przy krótkich nagraniach), pasek postępu, „Anuluj”. Rozpoznawany
+  automatycznie” albo konkretny – pewniejsze przy krótkich nagraniach), przełącznik „W nagraniu występuje drugi język”
+  (po zaznaczeniu pojawia się lista „Drugi język”; mowa w tym języku zostaje w oryginale, a rozpoznawanie trwa około
+  dwa razy dłużej), model („Szybki” albo „Dokładniejszy”), pasek postępu z krokiem i czasem do końca, „Anuluj”. Rozpoznawany
   jest dźwięk całej sekwencji tak, jak go słychać (wyciszone ścieżki są pomijane). Napisy trafiają na ścieżkę
   napisów; jeśli są już na niej napisy, program pyta: nowa ścieżka czy zastąpienie. Całość cofa jedno `Ctrl`+`Z`.
   Gdy karta graficzna nie da się użyć, rozpoznawanie przechodzi samo na procesor (wolniej) i mówi o tym.
@@ -218,7 +233,7 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   myszy przesuwa obraz.
 - Jakość: „Pełna” (oryginał – pełny rozmiar i liczba klatek; plik, którego okno nie umie odtworzyć, dostaje
   osobną kopię do 1080p i 60 kl./s, robioną w tle przy pierwszym wyborze „Pełnej” – do tego czasu obraz jest
-  w „1/2”), „1/2” (kopia podglądu; zanim powstanie – oryginał), „1/4” (jej mniejsza wersja). Dotyczy tylko
+  w „1/2”, a obok listy stoi informacja „Na razie 1/2, kopia pełna N%”), „1/2” (kopia podglądu; zanim powstanie – oryginał), „1/4” (jej mniejsza wersja). Dotyczy tylko
   podglądu, nie eksportu.
 - **Silnik podglądu (v6).** Podgląd sekwencji nie odtwarza już plików w kilku odtwarzaczach okna naraz.
   Program sam dekoduje klatki (na karcie graficznej, jeśli się da) i rysuje każdą ścieżkę w jej miejscu kadru;
@@ -230,9 +245,25 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Głośność aplikacji u góry okna: 0–100% i przycisk wyciszenia (`M`). Nie wpływa na eksport.
 - Dźwięk przy przewijaniu: przy przeciąganiu kursora i przechodzeniu o klatkę słychać krótki fragment (80 ms)
   z miejsca kursora. Wyłącza się w „Opcjach” → „Podgląd” → „Dźwięk przy przewijaniu”.
-- Gdy podgląd nie nadąża (przez 10 s ponad jedna trzecia klatek spóźniona), program proponuje komunikatem
+- Gdy podgląd nie nadąża (przez 10 s odtwarzania ponad jedna trzecia klatek spóźniona; pauzy i pierwsze 2 s po
+  starcie albo po przejściu w inne miejsce się nie liczą), program proponuje komunikatem
   niższą jakość; zmienia ją dopiero przycisk w komunikacie. Plik, którego karta graficzna nie dekoduje, dostaje
   kopię podglądu od razu po dodaniu.
+- **Cięcia w trakcie odtwarzania.** Obraz klipu, który zaczyna się w ciągu najbliższej sekundy, jest dekodowany
+  z wyprzedzeniem, więc na cięciu pojawia się bez przestoju – także wtedy, gdy kolejne klipy pochodzą z różnych
+  miejsc tego samego pliku (na przykład po „Usuń ciszę…”). Klipy z różnych miejsc jednego pliku korzystają na
+  zmianę z dwóch dekoderów, a przy klipach krótszych niż sekunda – z trzech. Zwykłe cięcie (`S`), po którym
+  druga część zaczyna się tam, gdzie skończyła pierwsza, zostaje przy jednym dekoderze. W pliku z klatką
+  kluczową co kilka sekund (filmy, nagrania ekranu) przygotowanie obrazu trwa dłużej i przy bardzo krótkich
+  klipach obraz może się spóźnić o ułamek sekundy; log podaje wtedy liczbę takich cięć.
+- **Start po przejściu w inne miejsce filmu.** W pliku z klatką kluczową co kilka sekund oryginał musi przed
+  pokazaniem obrazu zdekodować klatki od poprzedniej klatki kluczowej – nawet kilka sekund filmu. Przy jakości
+  „Pełna” odtwarzanie rusza wtedy od razu z kopii podglądu (klatka kluczowa co 0,6 s), a oryginał przejmuje obraz,
+  gdy jego dekoder dojdzie do bieżącego miejsca – zwykle po ułamku sekundy do kilku sekund. Przez ten czas obraz
+  jest mniej ostry, ale się nie zacina. To samo po cięciu, którego następny klip nie zdążył się przygotować.
+  Dopóki kopia podglądu nie powstała, start działa jak dotąd (z oryginału).
+- Kopia w pełnej jakości (dla pliku, którego okno nie odtwarza samo) zaczyna powstawać po kopii podglądu,
+  nie równocześnie z nią.
 
 **Oś czasu**
 
@@ -245,6 +276,109 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Przyciąganie (`N`): kursor przyciąga najmocniej. Nożyczki blisko kursora „zatrzaskują się” na niej
   (linia zmienia kolor i pokazuje „w miejscu kursora”); `S` tnie zawsze dokładnie w kursora.
   Kursor i cięcia trzymają się siatki klatek.
+
+**Krycie, zanikanie i mieszanie** (zakładka „Klip” → „Krycie i zanikanie”)
+
+- „Krycie %”: 100 = klip w pełni widoczny, 0 = niewidoczny.
+- „Wejście s” i „Wyjście s”: czas, w którym klip pojawia się na początku i znika na końcu.
+- „Mieszanie”: sposób łączenia obrazu klipu z obrazem na niższych ścieżkach – „Zwykłe”, „Mnożenie” (przyciemnia),
+  „Ekran” (rozjaśnia), „Nakładka” (zwiększa kontrast). Działa na klipie, który leży na ścieżce nad innym obrazem;
+  na najniższej ścieżce wideo lista jest nieaktywna. Krycie i zanikanie działają razem z mieszaniem. Podgląd
+  i eksport dają ten sam wynik.
+- „Resetuj” przywraca krycie 100, brak zanikania i mieszanie „Zwykłe”.
+
+**Prędkość** (zakładka „Klip” → „Prędkość”)
+
+- „Prędkość %”: od 25 do 400, przyciski 50 / 100 / 200. Długość klipu na osi czasu zmienia się razem z prędkością;
+  połączony dźwięk dostaje tę samą prędkość.
+- „Zachowaj wysokość dźwięku”: dźwięk przyspieszonego albo zwolnionego klipu brzmi na tej samej wysokości.
+- **Prędkość zmienna w czasie:** panel klatek kluczowych (`K`), wiersz „Prędkość %”. Każda klatka ustawia prędkość
+  w swojej chwili, między klatkami prędkość zmienia się płynnie, a długość klipu przelicza się sama. Dźwięk zmienia
+  wtedy wysokość razem z prędkością (jak przewijana taśma), w podglądzie i w eksporcie. Pole „Prędkość %”
+  w zakładce „Klip” pokazuje średnią i jest nieaktywne; „Resetuj” usuwa klatki prędkości.
+- Ograniczenie: eksport dźwięku klipu ze zmienną prędkością korzysta z dźwięku podglądu w cache; gdy go tam nie ma,
+  dźwięk tego klipu dostaje średnią prędkość.
+
+**Klatki kluczowe** (przycisk z rombem na pasku osi czasu albo `K`)
+
+- Panel pod osią czasu pokazuje zaznaczony klip rozciągnięty na całą szerokość. Wiersze: „Skala %”, „Pozycja X”,
+  „Pozycja Y”, „Krycie %”, „Prędkość %” oraz – dla dźwięku – „Głośność %”. Liczby są te same co w zakładce „Klip”.
+- Dodanie klatki: ustaw kursor, kliknij romb w wierszu albo zmień wartość w polu. Strzałki przy rombie przenoszą
+  kursor na poprzednią i następną klatkę (`[` i `]` także przy zamkniętym panelu). Przed pierwszą klatką obowiązuje
+  jej wartość, po ostatniej – wartość ostatniej.
+- Gdy wartość ma klatki, pole w zakładce „Klip” pokazuje wartość pod kursorem, a jego zmiana ustawia klatkę w tym
+  miejscu. Romb przy polach „Pozycja”, „Skala”, „Krycie” i „Głośność” dodaje albo usuwa klatkę bez otwierania panelu.
+- Klatki na torze: przeciąganie, strzałki (o jedną klatkę obrazu, z `Shift` o 10), `Delete`, zaznaczanie kilku
+  (`Ctrl` / `Shift` + klik, ramka, `Ctrl`+`A`), `Ctrl`+`C` / `Ctrl`+`X` / `Ctrl`+`V` (także na inny klip).
+- „Rodzaj ruchu do następnej klatki”: Równo, Łagodnie, Łagodny start, Łagodny koniec, Bez przejścia.
+- Kosz w wierszu usuwa wszystkie klatki tej wartości. Klip z klatkami ma na osi czasu mały romb przy prawej krawędzi.
+- Cięcie i skracanie klipu zostawia klatki w tych samych chwilach filmu.
+- Ograniczenie: przeciąganie obrazu w podglądzie zmienia położenie całego klipu (wszystkie klatki razem),
+  a nie klatkę pod kursorem.
+
+**Kolor** (zakładka „Klip” → „Kolor”)
+
+- Suwaki i krzywe zmieniają kolory klipu; „Tabela LUT” → „Wczytaj plik .cube…” nakłada tabelę kolorów z pliku
+  (zapisuje się w projekcie, najwyżej 12 na projekt), „Siła LUT %” miesza ją z oryginałem. Kolejność: tabela LUT,
+  potem suwaki i krzywe. Podgląd i eksport liczą kolory tak samo.
+
+**Polecenia klipu i ścieżki**
+
+- „Wklej właściwości” (`Ctrl`+`Alt`+`V`): przenosi ze skopiowanego klipu ułożenie, obrót, kadrowanie, krycie,
+  zanikanie, kolor, głośność i klatki kluczowe.
+- „Podmień plik” (`Ctrl`+`Alt`+`R`): podkłada pod klip plik wybrany w „Plikach roboczych”; cięcia, miejsce
+  i wygląd zostają.
+- „Stopklatka w miejscu kursora” (`Shift`+`F`): zapisuje klatkę jako JPG w folderze eksportu i kładzie ją nad
+  klipem na 5 s (dźwięk gra dalej). Po usunięciu tego pliku z dysku klip zostaje bez obrazu.
+- „Zablokuj ścieżkę” (menu ścieżki; kłódka przy nazwie odblokowuje): klipów zablokowanej ścieżki nie da się
+  zaznaczyć, przesunąć, przeciąć ani usunąć i nic na nią nie trafia. Dotyczy ścieżek wideo i audio.
+- „Porównanie” (lista pod podglądem): „wyłączone”, „prześwit 50%” (wyższe ścieżki półprzezroczyste), „różnica”.
+  Nieaktywne przy jednej ścieżce wideo. Dotyczy tylko podglądu.
+
+**Usuwanie ciszy** (menu „Edycja” → „Usuń ciszę…”)
+
+- Program pyta o trzy wartości: „Cisza poniżej (dB)” (domyślnie −40), „Najkrótsza przerwa (s)” (0,7) i margines
+  zostawiany na brzegach przerwy (0,15 s).
+- Potem szuka cichych fragmentów w dźwięku całej sekwencji (tak, jak ją słychać) i pokazuje ich listę z czasami.
+  Zaznaczone fragmenty usuwa przycisk „Usuń z filmu”; reszta sekwencji dosuwa się, a napisy i znaczniki przesuwają
+  się razem z nią.
+- Wynik: „Cisza usunięta: N, film krótszy o X s.” Całość cofa jedno `Ctrl`+`Z`.
+- Ograniczenia: zablokowane ścieżki są pomijane; napis przechodzący przez usunięty fragment jest skracany,
+  nie dzielony.
+
+**Znaczniki i rozdziały** (zakładka „Sekwencja” → „Znaczniki”)
+
+- Lista znaczników sekwencji z czasem i polem nazwy. Nazwy zapisują się z projektem.
+- „Kopiuj rozdziały” kopiuje do schowka listę „czas nazwa” (po jednym znaczniku w wierszu) do wklejenia w opis filmu;
+  gdy brakuje znacznika na początku, dopisuje wiersz 0:00. YouTube wymaga co najmniej 3 rozdziałów, każdy od 10 s –
+  program o tym przypomina.
+- „Usuń wszystkie” (albo `Shift`+`Z`) usuwa znaczniki; da się to cofnąć.
+
+**Bezpieczne strefy** (zakładka „Sekwencja” → „Kadr” → „Bezpieczne strefy”)
+
+- Dla kadru pionowego 9:16. Lista: TikTok, Instagram Reels, YouTube Shorts albo wszystkie naraz. Podgląd pokazuje
+  czerwone pola w miejscach, które zasłania interfejs aplikacji, i ramkę obszaru bezpiecznego dla napisów i tekstu.
+- Strefy widać tylko w podglądzie – nie trafiają do eksportu ani do zapisanej klatki.
+- Wartości są przybliżone: aplikacje zmieniają interfejs, a ich wytyczne różnią się między sobą.
+
+**Zakres eksportu i własne skróty**
+
+- `I` i `O` przy podglądzie sekwencji ustawiają zakres (żółty pas na podziałce), `X` go usuwa. „Jeden plik” eksportuje
+  wtedy tylko zakres; strona „Eksport” to pokazuje i ma przycisk „Usuń zakres”.
+- „Opcje” → „Skróty”: kliknij skrót i naciśnij nowe klawisze. Skróty systemowe (`Ctrl`+`Z`, `Ctrl`+`C`, `Spacja`,
+  strzałki, `Delete`…) są stałe. Podpowiedzi i „Pomoc” pokazują skróty domyślne.
+
+**Aktualizacje i okno programu**
+
+- Kilka sekund po uruchomieniu program sprawdza, czy w repozytorium `github.com/Moskito1116/mimban` jest nowsza
+  wersja. Gdy jest, pyta „Pobrać ją teraz?” i pokazuje listę zmian: „Pobierz”, „Później” (zapyta przy następnym
+  uruchomieniu) albo „Pomiń tę wersję”. Po pobraniu pyta „Uruchom ponownie” / „Później”; po „Później” nowa wersja
+  instaluje się przy zamknięciu programu. Poprzedni plik programu zostaje w `update\`.
+- „Opcje” → „Aktualizacje”: „Szukaj aktualizacji” (zawsze pokazuje wynik), „Aktualizuj automatycznie”,
+  „Powiadamiaj o nowej wersji” (wyłączenie obu wyłącza sprawdzanie) i „Lista zmian” w języku programu.
+- Okno programu zapamiętuje rozmiar, położenie i maksymalizację. Gdy ekranu, na którym stało, już nie ma,
+  otwiera się na środku.
+- Gdy brakuje `bin\ffmpeg.exe`, u góry okna jest pasek z przyciskiem „Pobierz”; program pobiera FFmpeg sam.
 
 **Sekwencje i projekt**
 
@@ -281,9 +415,13 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   w czacie (do 16 MB), X / Twitter (do 2:20 i 512 MB), Facebook / Instagram, YouTube. Pod listą jest krótki
   opis limitu; przy X program ostrzega, gdy plik jest dłuższy niż 2:20. Limity sprawdzone 15.11.2026 –
   serwisy je zmieniają, więc w razie odrzucenia pliku warto sprawdzić aktualny limit.
-- Bitrate wideo: automatyczny albo własny (suwak i pole w Mb/s). Przy własnym bitrate widać szacowany
-  rozmiar: na minutę, największego pliku i (kolumna „Rozmiar”) każdego pliku. Przy automatycznym
-  rozmiaru nie da się podać z góry – kolumna pokazuje wtedy limit, jeśli jest ustawiony. Dźwięk do 320 kb/s.
+- Bitrate wideo: automatyczny albo własny (suwak i pole w Mb/s). W obu przypadkach widać szacowany rozmiar:
+  na minutę (pod polem „Bitrate wideo”), każdego pliku (kolumna „Rozmiar”) i łączny (nad przyciskiem
+  „Eksportuj”). Przy własnym bitrate rozmiar wynika z ustawienia. Przy automatycznym jest to szacunek:
+  rozmiar zależy od obrazu (ruch, szczegóły), więc program liczy go z tego, ile bitów na piksel klatki zajęły
+  poprzednie eksporty z automatycznym bitrate, i poprawia tę liczbę po każdym takim eksporcie (przed pierwszym
+  eksportem: 0,1 bita na piksel dla MP4). Rzeczywisty plik może się różnić o kilkadziesiąt procent, zwłaszcza
+  gdy film jest inny niż poprzednie. Dźwięk do 320 kb/s.
 - **Kodowanie** (MP4): „Karta graficzna, gdy jest” (domyślnie; NVIDIA NVENC, kilka razy szybciej) albo
   „Procesor”. Z limitem rozmiaru pierwsza próba też idzie na kartę; gdy plik nie zmieści się w limicie, eksport
   powtarza się na procesorze („Opcje” → „Eksport” → „Mały limit rozmiaru: koduj dokładniej, ale wolniej” pozwala
@@ -305,10 +443,10 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Klipy na tej samej ścieżce nie mogą na siebie nachodzić.
 - **Jeden cache.** Wszystko, co program może odtworzyć, leży w folderze `cache\` obok programów
   (albo w folderze wybranym w „Opcje” → „Cache” → „Zmień folder”):
-  `cache\clipsnapper` (kopie wideo do podglądu, miniatury, fale) i `cache\wv\…` (dane okien wszystkich
-  trzech programów – wcześniej w `AppData\Local\…\WebView2`; stare foldery są usuwane przy starcie).
-  Okno nie robi już własnych kopii plików podglądu. Gdy folderu programów nie da się zapisać albo
-  ścieżka jest bardzo długa, dane okien zostają w `AppData`.
+  `cache\clipsnapper` (kopie wideo do podglądu, miniatury, fale, dźwięk podglądu) i `cache\wv\…` (dane okna
+  programu). Gdy folderu programu nie da się zapisać albo ścieżka jest bardzo długa, dane okna zostają w `AppData`.
+  „Zmień folder” przenosi cały cache do wskazanego folderu (program zakłada w nim własny folder `ClipSnapper-cache`
+  i przed przeniesieniem na inny dysk sprawdza, czy jest tam dość miejsca); „Folder domyślny” przenosi go z powrotem.
 - „Opcje” → „Cache”: zajęte miejsce (kopie wideo i dane okien osobno), „Rozmiar kopii podglądu” (standardowa 540p – do około 0,45 GB na godzinę nagrania, mała 360p –
   do około 0,25 GB), limit rozmiaru (po przekroczeniu znikają najdawniej używane), „Pokaż folder” i „Wyczyść”.
   Czyszczenie zostawia kopie plików otwartych teraz w projekcie (okno podaje, ile zajmują); dane okien
@@ -322,6 +460,29 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.8-beta – płynne cięcia w podglądzie, napisy z plików .txt, szacowany rozmiar, głośność podglądu 5.1:
+- **Podgląd na cięciach.** Obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Wcześniej po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s (program uznawał skok w pliku za opóźnienie dekodera i czekał na następną klatkę kluczową); przez te przestoje pojawiał się też komunikat „Podgląd nie nadąża”.
+- **Pliki MP4 z uszkodzoną strukturą** (na przykład z danymi dopisanymi za końcem filmu) są odtwarzane z oryginału od razu po dodaniu. Wcześniej taki plik czekał na kopię podglądu – dwugodzinny film ponad 4 minuty.
+- **Kopie.** Kopia w pełnej jakości zaczyna powstawać po kopii podglądu, a nie równocześnie z nią. Plik, którego okno nie odczyta samo, dostaje kopię podglądu od razu po dodaniu. Miniatury i fala dźwięku tego samego pliku nie powstają już dwa razy naraz.
+- **Napisy z plików tekstowych.** „Wczytaj napisy z pliku” (dawniej „Wczytaj .srt”) przyjmuje też pliki .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz plik .txt z zapisem SRT.
+- **Szacowany rozmiar przy automatycznym bitrate.** Strona „Eksport” podaje szacunek na minutę, dla każdego pliku i łączny; szacunek poprawia się po każdym eksporcie z automatycznym bitrate.
+- **„Napisy” → „Wygląd”.** Etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru (kolumna etykiet rozszerza się do najdłuższej etykiety w wierszu), a nazwa wybranej pozycji listy kończy się przed strzałką.
+- **Głośność podglądu plików 5.1.** Dźwięk wielokanałowy jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Wcześniej podgląd takiego pliku był o 7,7 dB cichszy (ffmpeg przy zapisie wprost do liczb 16-bitowych skaluje miks w dół). Plik dźwięku podglądu ma nową nazwę `…_pcm2.raw` i powstaje od nowa przy pierwszym otwarciu projektu (kilka sekund na plik); stary plik `…_pcm.raw` program wtedy usuwa. Ta sama poprawka obejmuje eksport klipów ze zmienną prędkością, który korzysta z tego pliku.
+- **Obraz z pliku graficznego idzie za ramką** w trakcie przeciągania na podglądzie. Wcześniej przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy.
+- **Suwak głośności ścieżki** przeciągany myszą zatrzymuje się na 100% (od 93% do 107%). Wcześniej jeden piksel suwaka odpowiadał około 2% i trafienie w 100% było trudne.
+- **„Na razie 1/2, kopia pełna N%”** obok listy „Jakość podglądu”: widać, że przy jakości „Pełna” obraz pochodzi jeszcze z kopii o połowie wysokości, i ile brakuje do kopii w pełnej jakości. Wcześniej mówił o tym tylko jednorazowy komunikat.
+- Log: przy odtwarzaniu wpis „playback, last 5 s” podaje liczbę cięć i to, po ilu z nich obraz się spóźnił.
+- **Start po przejściu w inne miejsce filmu z rzadkimi klatkami kluczowymi** (jakość „Pełna”): odtwarzanie rusza od
+  razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Wcześniej przez pierwsze sekundy po
+  kliknięciu na osi czasu i starcie obraz się zacinał (log z 14.12: film z klatką kluczową średnio co 4,6 s).
+- **Log odtwarzania** (czat 2): wpis „playback” obejmuje 5 s odtwarzania – wcześniej 5 s zegara, razem z pauzami,
+  więc liczba narysowanych obrazów wyglądała na zacinanie. Spóźnienia w pierwszych 2 s po starcie albo po przejściu
+  w inne miejsce są podane osobno i nie wywołują komunikatu „Podgląd nie nadąża”. Nowe informacje we wpisie: start
+  z kopii i czas przejęcia przez oryginał, dźwięk pominięty, gdy strona była zbyt zajęta, żeby go podać na czas.
+  Czas, gdy okno programu jest w tle, nie liczy się już jako czekanie na obraz (log z 13.12: „57.0 s”); przejście
+  okna w tło i z powrotem jest w logu. W trybie debugowania przejazd myszą po pasku menu to jeden wiersz `act menus`
+  zamiast pary wierszy na każde menu.
 
 Clip Snapper 0.1.7-beta – ostrzejszy podgląd:
 - Podgląd jest ostrzejszy, gdy obraz widać mniejszy niż w pliku (na przykład film 1920 px w podglądzie o szerokości 1100 px). Wcześniej program brał wtedy głównie pomniejszoną o połowę kopię klatki i ją rozciągał. Eksportu to nie dotyczyło.

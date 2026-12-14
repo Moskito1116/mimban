@@ -2,26 +2,68 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.7-beta",
-      "date": "2026-12-10",
+      "version": "0.1.8-beta",
+      "date": "2026-12-13",
       "notes": [
-        "Poprawiono ostrość podglądu, gdy obraz jest wyświetlany w mniejszym rozmiarze niż w pliku.",
-        "Poprawiono kolor tła pola „Upuść, żeby dodać” – było zielone, jest w kolorach programu.",
-        "Lista „Mieszanie” jest nieaktywna dla klipu na najniższej ścieżce wideo, ponieważ nie ma pod nim obrazu.",
-        "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” jest ukryte, dopóki nie zaznaczono „W nagraniu występuje drugi język”.",
-        "Opisy na liście zmian napisano od nowa."
+        "Poprawiono odtwarzanie podglądu na cięciach: obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Dotąd po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s. Podgląd sekwencji.",
+        "Poprawiono odczyt plików MP4 z uszkodzoną strukturą, na przykład z danymi dopisanymi na końcu: podgląd korzysta z oryginalnego pliku od razu po dodaniu, bez czekania na kopię podglądu.",
+        "Kopia w pełnej jakości zaczyna powstawać dopiero po kopii podglądu. Dotąd obie powstawały naraz i obraz długiego pliku pojawiał się później.",
+        "Dodano wczytywanie napisów z plików tekstowych .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz z plików .txt z zapisem SRT. Zakładka „Napisy” → „Wczytaj napisy z pliku”.",
+        "Dodano szacowany rozmiar pliku przy automatycznym bitrate. Szacunek poprawia się po każdym eksporcie z automatycznym bitrate. Strona „Eksport” → pole „Bitrate wideo” i kolumna „Rozmiar”.",
+        "Poprawiono zakładkę „Napisy” → „Wygląd”: etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru, a nazwa wybranej pozycji listy nie wchodzi pod strzałkę.",
+        "Poprawiono głośność podglądu plików z dźwiękiem wielokanałowym, na przykład 5.1: dźwięk jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Dotąd podgląd takiego pliku był o około 8 dB cichszy niż wyeksportowany film. Podgląd sekwencji i podgląd źródła.",
+        "Poprawiono przesuwanie obrazu z pliku graficznego: obraz idzie za ramką w trakcie przeciągania. Dotąd przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy. Podgląd sekwencji → ramka zaznaczonego klipu.",
+        "Suwak głośności ścieżki przeciągany myszą zatrzymuje się na 100% w zakresie od 93% do 107%, co ułatwia powrót do głośności wyjściowej. Klawisze strzałek zmieniają głośność co 1%. Oś czasu → nagłówek ścieżki.",
+        "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu. Jest widoczna, dopóki przy jakości „Pełna” podgląd korzysta z kopii o połowie wysokości, bo kopia w pełnej jakości jeszcze powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
+        "Poprawiono start odtwarzania po przejściu w inne miejsce filmu, w którym klatki kluczowe są rzadkie: podgląd rusza od razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Dotąd przez pierwsze sekundy obraz się zacinał. Podgląd sekwencji, jakość „Pełna”."
       ],
       "notes_en": [
-        "The preview is sharper when the picture is shown smaller than it is in the file.",
-        "The “Drop to add” field has the colours of the program, not a green background.",
-        "The “Blending” list is off on the lowest video track, because there is no picture under the clip there.",
-        "Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.",
-        "The Polish texts of the list of changes are written in plainer language."
+        "Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.",
+        "MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.",
+        "The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.",
+        "Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.",
+        "The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.",
+        "“Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.",
+        "Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.",
+        "Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.",
+        "The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.",
+        "Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.",
+        "Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "5d11b39e0d012bae88677c328c40cfea82c4c2dae9f878e8ddc4bbc7a5736321",
-      "size": 10579456,
+      "sha256": "51edf01343b28379de7cccf59a6a3e5bc3ca095551f6e5c7f96ff1d6f09de00a",
+      "size": 10609664,
       "changes": [
+        {
+          "version": "0.1.8-beta",
+          "date": "2026-12-13",
+          "pl": [
+            "Poprawiono odtwarzanie podglądu na cięciach: obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Dotąd po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s. Podgląd sekwencji.",
+            "Poprawiono odczyt plików MP4 z uszkodzoną strukturą, na przykład z danymi dopisanymi na końcu: podgląd korzysta z oryginalnego pliku od razu po dodaniu, bez czekania na kopię podglądu.",
+            "Kopia w pełnej jakości zaczyna powstawać dopiero po kopii podglądu. Dotąd obie powstawały naraz i obraz długiego pliku pojawiał się później.",
+            "Dodano wczytywanie napisów z plików tekstowych .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz z plików .txt z zapisem SRT. Zakładka „Napisy” → „Wczytaj napisy z pliku”.",
+            "Dodano szacowany rozmiar pliku przy automatycznym bitrate. Szacunek poprawia się po każdym eksporcie z automatycznym bitrate. Strona „Eksport” → pole „Bitrate wideo” i kolumna „Rozmiar”.",
+            "Poprawiono zakładkę „Napisy” → „Wygląd”: etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru, a nazwa wybranej pozycji listy nie wchodzi pod strzałkę.",
+            "Poprawiono głośność podglądu plików z dźwiękiem wielokanałowym, na przykład 5.1: dźwięk jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Dotąd podgląd takiego pliku był o około 8 dB cichszy niż wyeksportowany film. Podgląd sekwencji i podgląd źródła.",
+            "Poprawiono przesuwanie obrazu z pliku graficznego: obraz idzie za ramką w trakcie przeciągania. Dotąd przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy. Podgląd sekwencji → ramka zaznaczonego klipu.",
+            "Suwak głośności ścieżki przeciągany myszą zatrzymuje się na 100% w zakresie od 93% do 107%, co ułatwia powrót do głośności wyjściowej. Klawisze strzałek zmieniają głośność co 1%. Oś czasu → nagłówek ścieżki.",
+            "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu. Jest widoczna, dopóki przy jakości „Pełna” podgląd korzysta z kopii o połowie wysokości, bo kopia w pełnej jakości jeszcze powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
+            "Poprawiono start odtwarzania po przejściu w inne miejsce filmu, w którym klatki kluczowe są rzadkie: podgląd rusza od razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Dotąd przez pierwsze sekundy obraz się zacinał. Podgląd sekwencji, jakość „Pełna”."
+          ],
+          "en": [
+            "Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.",
+            "MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.",
+            "The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.",
+            "Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.",
+            "The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.",
+            "“Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.",
+            "Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.",
+            "Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.",
+            "The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.",
+            "Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.",
+            "Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality."
+          ]
+        },
         {
           "version": "0.1.7-beta",
           "date": "2026-12-10",
@@ -139,26 +181,68 @@
       ]
     },
     "stable": {
-      "version": "0.1.7-beta",
-      "date": "2026-12-10",
+      "version": "0.1.8-beta",
+      "date": "2026-12-13",
       "notes": [
-        "Poprawiono ostrość podglądu, gdy obraz jest wyświetlany w mniejszym rozmiarze niż w pliku.",
-        "Poprawiono kolor tła pola „Upuść, żeby dodać” – było zielone, jest w kolorach programu.",
-        "Lista „Mieszanie” jest nieaktywna dla klipu na najniższej ścieżce wideo, ponieważ nie ma pod nim obrazu.",
-        "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” jest ukryte, dopóki nie zaznaczono „W nagraniu występuje drugi język”.",
-        "Opisy na liście zmian napisano od nowa."
+        "Poprawiono odtwarzanie podglądu na cięciach: obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Dotąd po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s. Podgląd sekwencji.",
+        "Poprawiono odczyt plików MP4 z uszkodzoną strukturą, na przykład z danymi dopisanymi na końcu: podgląd korzysta z oryginalnego pliku od razu po dodaniu, bez czekania na kopię podglądu.",
+        "Kopia w pełnej jakości zaczyna powstawać dopiero po kopii podglądu. Dotąd obie powstawały naraz i obraz długiego pliku pojawiał się później.",
+        "Dodano wczytywanie napisów z plików tekstowych .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz z plików .txt z zapisem SRT. Zakładka „Napisy” → „Wczytaj napisy z pliku”.",
+        "Dodano szacowany rozmiar pliku przy automatycznym bitrate. Szacunek poprawia się po każdym eksporcie z automatycznym bitrate. Strona „Eksport” → pole „Bitrate wideo” i kolumna „Rozmiar”.",
+        "Poprawiono zakładkę „Napisy” → „Wygląd”: etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru, a nazwa wybranej pozycji listy nie wchodzi pod strzałkę.",
+        "Poprawiono głośność podglądu plików z dźwiękiem wielokanałowym, na przykład 5.1: dźwięk jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Dotąd podgląd takiego pliku był o około 8 dB cichszy niż wyeksportowany film. Podgląd sekwencji i podgląd źródła.",
+        "Poprawiono przesuwanie obrazu z pliku graficznego: obraz idzie za ramką w trakcie przeciągania. Dotąd przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy. Podgląd sekwencji → ramka zaznaczonego klipu.",
+        "Suwak głośności ścieżki przeciągany myszą zatrzymuje się na 100% w zakresie od 93% do 107%, co ułatwia powrót do głośności wyjściowej. Klawisze strzałek zmieniają głośność co 1%. Oś czasu → nagłówek ścieżki.",
+        "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu. Jest widoczna, dopóki przy jakości „Pełna” podgląd korzysta z kopii o połowie wysokości, bo kopia w pełnej jakości jeszcze powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
+        "Poprawiono start odtwarzania po przejściu w inne miejsce filmu, w którym klatki kluczowe są rzadkie: podgląd rusza od razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Dotąd przez pierwsze sekundy obraz się zacinał. Podgląd sekwencji, jakość „Pełna”."
       ],
       "notes_en": [
-        "The preview is sharper when the picture is shown smaller than it is in the file.",
-        "The “Drop to add” field has the colours of the program, not a green background.",
-        "The “Blending” list is off on the lowest video track, because there is no picture under the clip there.",
-        "Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.",
-        "The Polish texts of the list of changes are written in plainer language."
+        "Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.",
+        "MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.",
+        "The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.",
+        "Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.",
+        "The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.",
+        "“Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.",
+        "Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.",
+        "Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.",
+        "The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.",
+        "Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.",
+        "Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "5d11b39e0d012bae88677c328c40cfea82c4c2dae9f878e8ddc4bbc7a5736321",
-      "size": 10579456,
+      "sha256": "51edf01343b28379de7cccf59a6a3e5bc3ca095551f6e5c7f96ff1d6f09de00a",
+      "size": 10609664,
       "changes": [
+        {
+          "version": "0.1.8-beta",
+          "date": "2026-12-13",
+          "pl": [
+            "Poprawiono odtwarzanie podglądu na cięciach: obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Dotąd po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s. Podgląd sekwencji.",
+            "Poprawiono odczyt plików MP4 z uszkodzoną strukturą, na przykład z danymi dopisanymi na końcu: podgląd korzysta z oryginalnego pliku od razu po dodaniu, bez czekania na kopię podglądu.",
+            "Kopia w pełnej jakości zaczyna powstawać dopiero po kopii podglądu. Dotąd obie powstawały naraz i obraz długiego pliku pojawiał się później.",
+            "Dodano wczytywanie napisów z plików tekstowych .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz z plików .txt z zapisem SRT. Zakładka „Napisy” → „Wczytaj napisy z pliku”.",
+            "Dodano szacowany rozmiar pliku przy automatycznym bitrate. Szacunek poprawia się po każdym eksporcie z automatycznym bitrate. Strona „Eksport” → pole „Bitrate wideo” i kolumna „Rozmiar”.",
+            "Poprawiono zakładkę „Napisy” → „Wygląd”: etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru, a nazwa wybranej pozycji listy nie wchodzi pod strzałkę.",
+            "Poprawiono głośność podglądu plików z dźwiękiem wielokanałowym, na przykład 5.1: dźwięk jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Dotąd podgląd takiego pliku był o około 8 dB cichszy niż wyeksportowany film. Podgląd sekwencji i podgląd źródła.",
+            "Poprawiono przesuwanie obrazu z pliku graficznego: obraz idzie za ramką w trakcie przeciągania. Dotąd przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy. Podgląd sekwencji → ramka zaznaczonego klipu.",
+            "Suwak głośności ścieżki przeciągany myszą zatrzymuje się na 100% w zakresie od 93% do 107%, co ułatwia powrót do głośności wyjściowej. Klawisze strzałek zmieniają głośność co 1%. Oś czasu → nagłówek ścieżki.",
+            "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu. Jest widoczna, dopóki przy jakości „Pełna” podgląd korzysta z kopii o połowie wysokości, bo kopia w pełnej jakości jeszcze powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
+            "Poprawiono start odtwarzania po przejściu w inne miejsce filmu, w którym klatki kluczowe są rzadkie: podgląd rusza od razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Dotąd przez pierwsze sekundy obraz się zacinał. Podgląd sekwencji, jakość „Pełna”."
+          ],
+          "en": [
+            "Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.",
+            "MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.",
+            "The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.",
+            "Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.",
+            "The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.",
+            "“Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.",
+            "Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.",
+            "Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.",
+            "The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.",
+            "Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.",
+            "Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality."
+          ]
+        },
         {
           "version": "0.1.7-beta",
           "date": "2026-12-10",
