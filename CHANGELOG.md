@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.9-beta (2026-12-15)
+
+- Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.
+- Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.
+- File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.
+- Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.
+- Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.
+- Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.
+- Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film.
+
 ## 0.1.8-beta (2026-12-13)
 
 - Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.

@@ -2,38 +2,52 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.8-beta",
-      "date": "2026-12-13",
+      "version": "0.1.9-beta",
+      "date": "2026-12-15",
       "notes": [
-        "Poprawiono odtwarzanie podglądu na cięciach: obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Dotąd po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s. Podgląd sekwencji.",
-        "Poprawiono odczyt plików MP4 z uszkodzoną strukturą, na przykład z danymi dopisanymi na końcu: podgląd korzysta z oryginalnego pliku od razu po dodaniu, bez czekania na kopię podglądu.",
-        "Kopia w pełnej jakości zaczyna powstawać dopiero po kopii podglądu. Dotąd obie powstawały naraz i obraz długiego pliku pojawiał się później.",
-        "Dodano wczytywanie napisów z plików tekstowych .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz z plików .txt z zapisem SRT. Zakładka „Napisy” → „Wczytaj napisy z pliku”.",
-        "Dodano szacowany rozmiar pliku przy automatycznym bitrate. Szacunek poprawia się po każdym eksporcie z automatycznym bitrate. Strona „Eksport” → pole „Bitrate wideo” i kolumna „Rozmiar”.",
-        "Poprawiono zakładkę „Napisy” → „Wygląd”: etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru, a nazwa wybranej pozycji listy nie wchodzi pod strzałkę.",
-        "Poprawiono głośność podglądu plików z dźwiękiem wielokanałowym, na przykład 5.1: dźwięk jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Dotąd podgląd takiego pliku był o około 8 dB cichszy niż wyeksportowany film. Podgląd sekwencji i podgląd źródła.",
-        "Poprawiono przesuwanie obrazu z pliku graficznego: obraz idzie za ramką w trakcie przeciągania. Dotąd przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy. Podgląd sekwencji → ramka zaznaczonego klipu.",
-        "Suwak głośności ścieżki przeciągany myszą zatrzymuje się na 100% w zakresie od 93% do 107%, co ułatwia powrót do głośności wyjściowej. Klawisze strzałek zmieniają głośność co 1%. Oś czasu → nagłówek ścieżki.",
-        "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu. Jest widoczna, dopóki przy jakości „Pełna” podgląd korzysta z kopii o połowie wysokości, bo kopia w pełnej jakości jeszcze powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
-        "Poprawiono start odtwarzania po przejściu w inne miejsce filmu, w którym klatki kluczowe są rzadkie: podgląd rusza od razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Dotąd przez pierwsze sekundy obraz się zacinał. Podgląd sekwencji, jakość „Pełna”."
+        "Zmieniono przygotowanie kopii podglądu długich plików, których okno nie odtwarza samo (np. HEVC, MKV): kopia powstaje w kawałkach po ok. 30 s, od miejsca kursora, a każdy gotowy kawałek można od razu odtwarzać. Dotąd podgląd był pusty do końca całej kopii. Podgląd sekwencji.",
+        "Dodano zatrzymany obraz dla miejsc filmu, których kawałek kopii podglądu jeszcze nie powstał. Obraz spod kursora jest odczytywany wprost z filmu, więc miejsca cięć można ustawiać od razu po dodaniu pliku. Podgląd sekwencji.",
+        "Poprawiono przygotowanie plików: nowy plik jest odczytywany od razu po dodaniu, także wtedy, gdy kopia podglądu innego pliku jeszcze powstaje. Dotąd na komputerach z mniej niż 12 wątkami procesora kolejny plik czekał na koniec kopii poprzedniego.",
+        "Poprawiono kopię w pełnej jakości: nie powstaje dla pliku usuniętego z projektu i jest zatrzymywana po zmianie jakości z „Pełna” na inną. Dotąd mogła obciążać procesor do zamknięcia programu. Podgląd sekwencji → lista „Jakość podglądu”.",
+        "Przyspieszono przygotowanie dźwięku: wykres dźwięku na osi czasu jest liczony z dźwięku podglądu, a nie z ponownie dekodowanego pliku.",
+        "Dodano listę plików rozpoznawania mowy z rozmiarami i polami wyboru: silnik, model szybki, model dokładniejszy, mówcy, karta NVIDIA. Oba modele można pobrać naraz i przełączać bez pobierania. „Napisy” → „Rozpoznaj mowę” oraz „Opcje” → „Rozpoznawanie mowy”.",
+        "Dodano do logu pomiar opóźnienia przewijania osi czasu kółkiem myszy oraz czas odczytu zatrzymanego obrazu z filmu."
       ],
       "notes_en": [
-        "Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.",
-        "MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.",
-        "The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.",
-        "Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.",
-        "The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.",
-        "“Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.",
-        "Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.",
-        "Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.",
-        "The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.",
-        "Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.",
-        "Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality."
+        "Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.",
+        "Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.",
+        "File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.",
+        "Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.",
+        "Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.",
+        "Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.",
+        "Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "51edf01343b28379de7cccf59a6a3e5bc3ca095551f6e5c7f96ff1d6f09de00a",
-      "size": 10609664,
+      "sha256": "d2ef7b02e6b193870348be92acfe609d8b7b67a79f13ff6cf272630414809557",
+      "size": 10695680,
       "changes": [
+        {
+          "version": "0.1.9-beta",
+          "date": "2026-12-15",
+          "pl": [
+            "Zmieniono przygotowanie kopii podglądu długich plików, których okno nie odtwarza samo (np. HEVC, MKV): kopia powstaje w kawałkach po ok. 30 s, od miejsca kursora, a każdy gotowy kawałek można od razu odtwarzać. Dotąd podgląd był pusty do końca całej kopii. Podgląd sekwencji.",
+            "Dodano zatrzymany obraz dla miejsc filmu, których kawałek kopii podglądu jeszcze nie powstał. Obraz spod kursora jest odczytywany wprost z filmu, więc miejsca cięć można ustawiać od razu po dodaniu pliku. Podgląd sekwencji.",
+            "Poprawiono przygotowanie plików: nowy plik jest odczytywany od razu po dodaniu, także wtedy, gdy kopia podglądu innego pliku jeszcze powstaje. Dotąd na komputerach z mniej niż 12 wątkami procesora kolejny plik czekał na koniec kopii poprzedniego.",
+            "Poprawiono kopię w pełnej jakości: nie powstaje dla pliku usuniętego z projektu i jest zatrzymywana po zmianie jakości z „Pełna” na inną. Dotąd mogła obciążać procesor do zamknięcia programu. Podgląd sekwencji → lista „Jakość podglądu”.",
+            "Przyspieszono przygotowanie dźwięku: wykres dźwięku na osi czasu jest liczony z dźwięku podglądu, a nie z ponownie dekodowanego pliku.",
+            "Dodano listę plików rozpoznawania mowy z rozmiarami i polami wyboru: silnik, model szybki, model dokładniejszy, mówcy, karta NVIDIA. Oba modele można pobrać naraz i przełączać bez pobierania. „Napisy” → „Rozpoznaj mowę” oraz „Opcje” → „Rozpoznawanie mowy”.",
+            "Dodano do logu pomiar opóźnienia przewijania osi czasu kółkiem myszy oraz czas odczytu zatrzymanego obrazu z filmu."
+          ],
+          "en": [
+            "Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.",
+            "Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.",
+            "File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.",
+            "Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.",
+            "Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.",
+            "Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.",
+            "Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film."
+          ]
+        },
         {
           "version": "0.1.8-beta",
           "date": "2026-12-13",
@@ -181,38 +195,52 @@
       ]
     },
     "stable": {
-      "version": "0.1.8-beta",
-      "date": "2026-12-13",
+      "version": "0.1.9-beta",
+      "date": "2026-12-15",
       "notes": [
-        "Poprawiono odtwarzanie podglądu na cięciach: obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Dotąd po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s. Podgląd sekwencji.",
-        "Poprawiono odczyt plików MP4 z uszkodzoną strukturą, na przykład z danymi dopisanymi na końcu: podgląd korzysta z oryginalnego pliku od razu po dodaniu, bez czekania na kopię podglądu.",
-        "Kopia w pełnej jakości zaczyna powstawać dopiero po kopii podglądu. Dotąd obie powstawały naraz i obraz długiego pliku pojawiał się później.",
-        "Dodano wczytywanie napisów z plików tekstowych .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz z plików .txt z zapisem SRT. Zakładka „Napisy” → „Wczytaj napisy z pliku”.",
-        "Dodano szacowany rozmiar pliku przy automatycznym bitrate. Szacunek poprawia się po każdym eksporcie z automatycznym bitrate. Strona „Eksport” → pole „Bitrate wideo” i kolumna „Rozmiar”.",
-        "Poprawiono zakładkę „Napisy” → „Wygląd”: etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru, a nazwa wybranej pozycji listy nie wchodzi pod strzałkę.",
-        "Poprawiono głośność podglądu plików z dźwiękiem wielokanałowym, na przykład 5.1: dźwięk jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Dotąd podgląd takiego pliku był o około 8 dB cichszy niż wyeksportowany film. Podgląd sekwencji i podgląd źródła.",
-        "Poprawiono przesuwanie obrazu z pliku graficznego: obraz idzie za ramką w trakcie przeciągania. Dotąd przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy. Podgląd sekwencji → ramka zaznaczonego klipu.",
-        "Suwak głośności ścieżki przeciągany myszą zatrzymuje się na 100% w zakresie od 93% do 107%, co ułatwia powrót do głośności wyjściowej. Klawisze strzałek zmieniają głośność co 1%. Oś czasu → nagłówek ścieżki.",
-        "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu. Jest widoczna, dopóki przy jakości „Pełna” podgląd korzysta z kopii o połowie wysokości, bo kopia w pełnej jakości jeszcze powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
-        "Poprawiono start odtwarzania po przejściu w inne miejsce filmu, w którym klatki kluczowe są rzadkie: podgląd rusza od razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Dotąd przez pierwsze sekundy obraz się zacinał. Podgląd sekwencji, jakość „Pełna”."
+        "Zmieniono przygotowanie kopii podglądu długich plików, których okno nie odtwarza samo (np. HEVC, MKV): kopia powstaje w kawałkach po ok. 30 s, od miejsca kursora, a każdy gotowy kawałek można od razu odtwarzać. Dotąd podgląd był pusty do końca całej kopii. Podgląd sekwencji.",
+        "Dodano zatrzymany obraz dla miejsc filmu, których kawałek kopii podglądu jeszcze nie powstał. Obraz spod kursora jest odczytywany wprost z filmu, więc miejsca cięć można ustawiać od razu po dodaniu pliku. Podgląd sekwencji.",
+        "Poprawiono przygotowanie plików: nowy plik jest odczytywany od razu po dodaniu, także wtedy, gdy kopia podglądu innego pliku jeszcze powstaje. Dotąd na komputerach z mniej niż 12 wątkami procesora kolejny plik czekał na koniec kopii poprzedniego.",
+        "Poprawiono kopię w pełnej jakości: nie powstaje dla pliku usuniętego z projektu i jest zatrzymywana po zmianie jakości z „Pełna” na inną. Dotąd mogła obciążać procesor do zamknięcia programu. Podgląd sekwencji → lista „Jakość podglądu”.",
+        "Przyspieszono przygotowanie dźwięku: wykres dźwięku na osi czasu jest liczony z dźwięku podglądu, a nie z ponownie dekodowanego pliku.",
+        "Dodano listę plików rozpoznawania mowy z rozmiarami i polami wyboru: silnik, model szybki, model dokładniejszy, mówcy, karta NVIDIA. Oba modele można pobrać naraz i przełączać bez pobierania. „Napisy” → „Rozpoznaj mowę” oraz „Opcje” → „Rozpoznawanie mowy”.",
+        "Dodano do logu pomiar opóźnienia przewijania osi czasu kółkiem myszy oraz czas odczytu zatrzymanego obrazu z filmu."
       ],
       "notes_en": [
-        "Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.",
-        "MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.",
-        "The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.",
-        "Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.",
-        "The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.",
-        "“Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.",
-        "Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.",
-        "Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.",
-        "The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.",
-        "Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.",
-        "Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality."
+        "Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.",
+        "Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.",
+        "File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.",
+        "Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.",
+        "Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.",
+        "Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.",
+        "Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "51edf01343b28379de7cccf59a6a3e5bc3ca095551f6e5c7f96ff1d6f09de00a",
-      "size": 10609664,
+      "sha256": "d2ef7b02e6b193870348be92acfe609d8b7b67a79f13ff6cf272630414809557",
+      "size": 10695680,
       "changes": [
+        {
+          "version": "0.1.9-beta",
+          "date": "2026-12-15",
+          "pl": [
+            "Zmieniono przygotowanie kopii podglądu długich plików, których okno nie odtwarza samo (np. HEVC, MKV): kopia powstaje w kawałkach po ok. 30 s, od miejsca kursora, a każdy gotowy kawałek można od razu odtwarzać. Dotąd podgląd był pusty do końca całej kopii. Podgląd sekwencji.",
+            "Dodano zatrzymany obraz dla miejsc filmu, których kawałek kopii podglądu jeszcze nie powstał. Obraz spod kursora jest odczytywany wprost z filmu, więc miejsca cięć można ustawiać od razu po dodaniu pliku. Podgląd sekwencji.",
+            "Poprawiono przygotowanie plików: nowy plik jest odczytywany od razu po dodaniu, także wtedy, gdy kopia podglądu innego pliku jeszcze powstaje. Dotąd na komputerach z mniej niż 12 wątkami procesora kolejny plik czekał na koniec kopii poprzedniego.",
+            "Poprawiono kopię w pełnej jakości: nie powstaje dla pliku usuniętego z projektu i jest zatrzymywana po zmianie jakości z „Pełna” na inną. Dotąd mogła obciążać procesor do zamknięcia programu. Podgląd sekwencji → lista „Jakość podglądu”.",
+            "Przyspieszono przygotowanie dźwięku: wykres dźwięku na osi czasu jest liczony z dźwięku podglądu, a nie z ponownie dekodowanego pliku.",
+            "Dodano listę plików rozpoznawania mowy z rozmiarami i polami wyboru: silnik, model szybki, model dokładniejszy, mówcy, karta NVIDIA. Oba modele można pobrać naraz i przełączać bez pobierania. „Napisy” → „Rozpoznaj mowę” oraz „Opcje” → „Rozpoznawanie mowy”.",
+            "Dodano do logu pomiar opóźnienia przewijania osi czasu kółkiem myszy oraz czas odczytu zatrzymanego obrazu z filmu."
+          ],
+          "en": [
+            "Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.",
+            "Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.",
+            "File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.",
+            "Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.",
+            "Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.",
+            "Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.",
+            "Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film."
+          ]
+        },
         {
           "version": "0.1.8-beta",
           "date": "2026-12-13",

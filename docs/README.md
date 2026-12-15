@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.8-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.9-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -187,9 +187,12 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   w podglądzie i w eksporcie. W eksporcie pole „Napisy”: wtopione w obraz, osobny plik .srt (obok filmu;
   druga i trzecia ścieżka jako `nazwa.N2.srt`), oba albo bez napisów. Zapis klatki zawiera napisy.
 - Rozpoznawanie mowy: „Rozpoznaj mowę” w zakładce „Napisy” zamienia dialog z sekwencji na napisy. Działa na
-  komputerze, bez wysyłania nagrań. Przy pierwszym użyciu program pyta o pobranie plików (silnik whisper.cpp
-  i model języka `large-v3-turbo`, razem około 0,55 GB; na komputerze z kartą NVIDIA dodatkowo wersja silnika
-  dla karty, około 0,65 GB do pobrania) do folderu `speech\` obok programów. Pobieranie można anulować
+  komputerze, bez wysyłania nagrań. Przy pierwszym użyciu program pokazuje listę plików do pobrania z rozmiarami
+  i polami wyboru: silnik rozpoznawania mowy (wymagany), „Model szybki” (`large-v3-turbo`, około 0,55 GB), „Model
+  dokładniejszy” (`large-v3`, około 1,1 GB), „Rozpoznawanie mówców”, a na komputerze z kartą NVIDIA także „Obsługa
+  karty graficznej NVIDIA” (około 0,65 GB). Pod listą jest suma do pobrania; „Pobierz zaznaczone” pobiera wszystko
+  naraz do folderu `speech\` obok programów. Oba modele można mieć pobrane równocześnie i przełączać je w oknie
+  bez pobierania. Pobieranie można anulować
   i dokończyć później – zaczyna od miejsca, w którym stanęło. Potem: wybór języka nagrania („Wykryj
   automatycznie” albo konkretny – pewniejsze przy krótkich nagraniach), przełącznik „W nagraniu występuje drugi język”
   (po zaznaczeniu pojawia się lista „Drugi język”; mowa w tym języku zostaje w oryginale, a rozpoznawanie trwa około
@@ -200,7 +203,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   Tekst warto przejrzeć: nazwy własne bywają błędne, a przy muzyce lub ciszy zdarzają się zmyślone słowa.
   Napisy są dopasowane do słów: każde słowo ma swój czas, napis zaczyna się tuż przed pierwszym słowem, kończy
   chwilę po ostatnim i dzieli się na pauzach – także przy głośnym tle (silnik, muzyka), które nie ma przerw.
-  „Opcje” → „Rozpoznawanie mowy”: zajęte miejsce, folder, „Pobierz pliki” / „Usuń pliki”.
+  „Opcje” → „Rozpoznawanie mowy”: zajęte miejsce, folder, ta sama lista plików (pobrane są oznaczone „pobrany”,
+  brakujące mają rozmiar i pole wyboru), „Pobierz zaznaczone” / „Usuń pliki”.
   Opcja „Rozpoznaj mówców po głosie” w tym samym oknie oznacza, kto mówi: kolorem napisu, osobnymi ścieżkami albo
   imieniem przed tekstem. Głosy podobne do siebie albo nakładające się rozmowy mogą zostać pomylone – wynik warto
   sprawdzić. Rozpoznane napisy są dopasowane do chwil, w których słychać mowę.
@@ -234,7 +238,19 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Jakość: „Pełna” (oryginał – pełny rozmiar i liczba klatek; plik, którego okno nie umie odtworzyć, dostaje
   osobną kopię do 1080p i 60 kl./s, robioną w tle przy pierwszym wyborze „Pełnej” – do tego czasu obraz jest
   w „1/2”, a obok listy stoi informacja „Na razie 1/2, kopia pełna N%”), „1/2” (kopia podglądu; zanim powstanie – oryginał), „1/4” (jej mniejsza wersja). Dotyczy tylko
-  podglądu, nie eksportu.
+  podglądu, nie eksportu. Kopia pełna powstaje tylko przy wybranej jakości „Pełna”: po zmianie jakości na inną
+  albo po usunięciu pliku z projektu jej przygotowanie jest zatrzymywane.
+- Kopia podglądu długiego pliku, którego okno nie odtwarza samo (na przykład HEVC albo MKV, od 45 sekund), powstaje
+  w kawałkach po około 30 sekund. Pierwszy jest początek filmu, potem kawałek spod kursora i kolejne za nim; po
+  przejściu w inne miejsce filmu jego kawałek powstaje jako następny. Każdy gotowy kawałek można od razu oglądać
+  i odtwarzać, w każdej jakości podglądu. Gdy wszystkie kawałki są gotowe, program składa je w jeden plik kopii
+  (bez ponownego kodowania) i dodaje dźwięk; kawałki są wtedy usuwane. Krótsze pliki dostają kopię w jednym kawałku.
+- Miejsce filmu, którego kawałek jeszcze nie powstał, pokazuje zatrzymany obraz spod kursora odczytany wprost
+  z filmu (po około sekundzie od zatrzymania kursora). Pod obrazem stoi „Przygotowuję płynny podgląd… N%. Na razie
+  widać tylko zatrzymany obraz.” Ciąć i układać klipy można od razu po dodaniu pliku. Okno „Źródło” pokazuje taki
+  plik dopiero po złożeniu całej kopii.
+- Kolejność przygotowania pliku: odczyt (od razu, także gdy inny plik jest w trakcie), miniatury i dźwięk podglądu,
+  z niego wykres dźwięku; kopie podglądu i kopie pełne powstają po kolei, nie obok siebie.
 - **Silnik podglądu (v6).** Podgląd sekwencji nie odtwarza już plików w kilku odtwarzaczach okna naraz.
   Program sam dekoduje klatki (na karcie graficznej, jeśli się da) i rysuje każdą ścieżkę w jej miejscu kadru;
   dźwięk wszystkich ścieżek idzie jednym zegarem, a obraz jest rysowany dla czasu tego zegara – obraz i dźwięk
@@ -460,6 +476,16 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.9-beta – praca na słabszym komputerze, lista plików rozpoznawania mowy:
+- **Kopia podglądu w kawałkach.** Długi plik, którego okno nie dekoduje samo, dostaje kopię w kawałkach po około 30 s (`…_e5s00000.mp4`, `…_e5s00001.mp4`…), od miejsca kursora; każdy gotowy kawałek jest od razu odtwarzany. Wcześniej kopia była jednym plikiem, czytelnym dopiero po zapisaniu do końca – dlatego podgląd był pusty także w „1/2” (to ta sama kopia), dla 57-minutowego odcinka blisko 10 minut (log z 15.12). Na końcu kawałki są składane w zwykły plik kopii bez ponownego kodowania, a dźwięk kopii pochodzi z dźwięku podglądu. Gdy przygotowanie w kawałkach się nie uda, kopia powstaje po staremu.
+- **Zatrzymany obraz przed kopią podglądu.** Miejsce filmu, którego kawałek kopii jeszcze nie powstał, pokazuje obraz spod kursora odczytany z filmu.
+- **Kopia pełna usuniętego pliku nie rusza.** Błąd z 0.1.8-beta: kopia w pełnej jakości czekała na kopię podglądu, a gdy plik usunięto z projektu, zaczynała powstawać i trwała do zamknięcia programu. W logu z 15.12 taka kopia 145-minutowego filmu zajmowała procesor przez 13 minut, a kopia podglądu następnego pliku trwała przez to 590 s.
+- **Kopia pełna tylko przy jakości „Pełna”.** Po zmianie jakości podglądu na „1/2” albo „1/4” (także automatycznej) kopie pełne w przygotowaniu są zatrzymywane; po powrocie do „Pełnej” powstają od nowa.
+- **Nowy plik jest odczytywany od razu.** Wcześniej na komputerze z mniej niż 12 wątkami jeden plik był przygotowywany w całości, zanim program odczytał następny (w logu: 16 s, 52 s i 94 s czekania na samo rozpoznanie pliku). Teraz odczyt, miniatury i dźwięk idą od razu, a po kolei powstają tylko kopie.
+- **Wykres dźwięku z dźwięku podglądu.** Dźwięk pliku jest dekodowany raz zamiast dwa razy (w logu drugie dekodowanie odcinka trwało 82 s).
+- **Lista plików rozpoznawania mowy.** Okno „Rozpoznaj mowę” przed pierwszym pobraniem i „Opcje” → „Rozpoznawanie mowy” pokazują listę z rozmiarami i polami wyboru; oba modele można pobrać za jednym razem. Wcześniej pierwsze pobranie obejmowało jeden model, a drugi trzeba było pobierać osobno.
+- Log: `preview copy in pieces: N of F frames`, `the first piece is ready after N s`, `all N pieces made in N s`, `pieces joined in N s`; `timeline: N wheel step(s)…` (opóźnienie osi czasu względem kółka myszy, gdy przekracza 50 ms), `preview: N picture(s) read from the film…` (czas odczytu zatrzymanego obrazu), `full copy stopped`.
 
 Clip Snapper 0.1.8-beta – płynne cięcia w podglądzie, napisy z plików .txt, szacowany rozmiar, głośność podglądu 5.1:
 - **Podgląd na cięciach.** Obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Wcześniej po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s (program uznawał skok w pliku za opóźnienie dekodera i czekał na następną klatkę kluczową); przez te przestoje pojawiał się też komunikat „Podgląd nie nadąża”.
