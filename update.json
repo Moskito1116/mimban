@@ -2,30 +2,36 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.9-beta",
-      "date": "2026-12-15",
+      "version": "0.1.10-beta",
+      "date": "2026-12-16",
       "notes": [
-        "Zmieniono przygotowanie kopii podglądu długich plików, których okno nie odtwarza samo (np. HEVC, MKV): kopia powstaje w kawałkach po ok. 30 s, od miejsca kursora, a każdy gotowy kawałek można od razu odtwarzać. Dotąd podgląd był pusty do końca całej kopii. Podgląd sekwencji.",
-        "Dodano zatrzymany obraz dla miejsc filmu, których kawałek kopii podglądu jeszcze nie powstał. Obraz spod kursora jest odczytywany wprost z filmu, więc miejsca cięć można ustawiać od razu po dodaniu pliku. Podgląd sekwencji.",
-        "Poprawiono przygotowanie plików: nowy plik jest odczytywany od razu po dodaniu, także wtedy, gdy kopia podglądu innego pliku jeszcze powstaje. Dotąd na komputerach z mniej niż 12 wątkami procesora kolejny plik czekał na koniec kopii poprzedniego.",
-        "Poprawiono kopię w pełnej jakości: nie powstaje dla pliku usuniętego z projektu i jest zatrzymywana po zmianie jakości z „Pełna” na inną. Dotąd mogła obciążać procesor do zamknięcia programu. Podgląd sekwencji → lista „Jakość podglądu”.",
-        "Przyspieszono przygotowanie dźwięku: wykres dźwięku na osi czasu jest liczony z dźwięku podglądu, a nie z ponownie dekodowanego pliku.",
-        "Dodano listę plików rozpoznawania mowy z rozmiarami i polami wyboru: silnik, model szybki, model dokładniejszy, mówcy, karta NVIDIA. Oba modele można pobrać naraz i przełączać bez pobierania. „Napisy” → „Rozpoznaj mowę” oraz „Opcje” → „Rozpoznawanie mowy”.",
-        "Dodano do logu pomiar opóźnienia przewijania osi czasu kółkiem myszy oraz czas odczytu zatrzymanego obrazu z filmu."
+        "Poprawiono kolejność przygotowania kopii podglądu kilku plików: plik pokazywany w podglądzie ma pierwszeństwo, a kopia innego pliku czeka po skończonym kawałku. Dotąd drugi plik czekał, aż kopia pierwszego powstanie w całości. Podgląd sekwencji.",
+        "Zmieniono jakość „Pełna” na komputerze bez kodowania na karcie graficznej: odtwarzanie idzie z kopii podglądu, a w pauzie widać klatkę z filmu w pełnej rozdzielczości. Kopia w pełnej jakości nie powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
+        "Kopia w pełnej jakości (na komputerze z kodowaniem na karcie graficznej) powstaje w tle i nie wstrzymuje kopii podglądu kolejnych plików."
       ],
       "notes_en": [
-        "Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.",
-        "Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.",
-        "File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.",
-        "Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.",
-        "Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.",
-        "Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.",
-        "Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film."
+        "Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.",
+        "“Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.",
+        "The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "d2ef7b02e6b193870348be92acfe609d8b7b67a79f13ff6cf272630414809557",
-      "size": 10695680,
+      "sha256": "d1151234310b27845a9a9e08b5129a081f8dc12a1a9c265aa073a7025f71c8f4",
+      "size": 10713600,
       "changes": [
+        {
+          "version": "0.1.10-beta",
+          "date": "2026-12-16",
+          "pl": [
+            "Poprawiono kolejność przygotowania kopii podglądu kilku plików: plik pokazywany w podglądzie ma pierwszeństwo, a kopia innego pliku czeka po skończonym kawałku. Dotąd drugi plik czekał, aż kopia pierwszego powstanie w całości. Podgląd sekwencji.",
+            "Zmieniono jakość „Pełna” na komputerze bez kodowania na karcie graficznej: odtwarzanie idzie z kopii podglądu, a w pauzie widać klatkę z filmu w pełnej rozdzielczości. Kopia w pełnej jakości nie powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
+            "Kopia w pełnej jakości (na komputerze z kodowaniem na karcie graficznej) powstaje w tle i nie wstrzymuje kopii podglądu kolejnych plików."
+          ],
+          "en": [
+            "Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.",
+            "“Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.",
+            "The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files."
+          ]
+        },
         {
           "version": "0.1.9-beta",
           "date": "2026-12-15",
@@ -195,30 +201,36 @@
       ]
     },
     "stable": {
-      "version": "0.1.9-beta",
-      "date": "2026-12-15",
+      "version": "0.1.10-beta",
+      "date": "2026-12-16",
       "notes": [
-        "Zmieniono przygotowanie kopii podglądu długich plików, których okno nie odtwarza samo (np. HEVC, MKV): kopia powstaje w kawałkach po ok. 30 s, od miejsca kursora, a każdy gotowy kawałek można od razu odtwarzać. Dotąd podgląd był pusty do końca całej kopii. Podgląd sekwencji.",
-        "Dodano zatrzymany obraz dla miejsc filmu, których kawałek kopii podglądu jeszcze nie powstał. Obraz spod kursora jest odczytywany wprost z filmu, więc miejsca cięć można ustawiać od razu po dodaniu pliku. Podgląd sekwencji.",
-        "Poprawiono przygotowanie plików: nowy plik jest odczytywany od razu po dodaniu, także wtedy, gdy kopia podglądu innego pliku jeszcze powstaje. Dotąd na komputerach z mniej niż 12 wątkami procesora kolejny plik czekał na koniec kopii poprzedniego.",
-        "Poprawiono kopię w pełnej jakości: nie powstaje dla pliku usuniętego z projektu i jest zatrzymywana po zmianie jakości z „Pełna” na inną. Dotąd mogła obciążać procesor do zamknięcia programu. Podgląd sekwencji → lista „Jakość podglądu”.",
-        "Przyspieszono przygotowanie dźwięku: wykres dźwięku na osi czasu jest liczony z dźwięku podglądu, a nie z ponownie dekodowanego pliku.",
-        "Dodano listę plików rozpoznawania mowy z rozmiarami i polami wyboru: silnik, model szybki, model dokładniejszy, mówcy, karta NVIDIA. Oba modele można pobrać naraz i przełączać bez pobierania. „Napisy” → „Rozpoznaj mowę” oraz „Opcje” → „Rozpoznawanie mowy”.",
-        "Dodano do logu pomiar opóźnienia przewijania osi czasu kółkiem myszy oraz czas odczytu zatrzymanego obrazu z filmu."
+        "Poprawiono kolejność przygotowania kopii podglądu kilku plików: plik pokazywany w podglądzie ma pierwszeństwo, a kopia innego pliku czeka po skończonym kawałku. Dotąd drugi plik czekał, aż kopia pierwszego powstanie w całości. Podgląd sekwencji.",
+        "Zmieniono jakość „Pełna” na komputerze bez kodowania na karcie graficznej: odtwarzanie idzie z kopii podglądu, a w pauzie widać klatkę z filmu w pełnej rozdzielczości. Kopia w pełnej jakości nie powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
+        "Kopia w pełnej jakości (na komputerze z kodowaniem na karcie graficznej) powstaje w tle i nie wstrzymuje kopii podglądu kolejnych plików."
       ],
       "notes_en": [
-        "Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.",
-        "Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.",
-        "File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.",
-        "Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.",
-        "Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.",
-        "Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.",
-        "Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film."
+        "Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.",
+        "“Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.",
+        "The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "d2ef7b02e6b193870348be92acfe609d8b7b67a79f13ff6cf272630414809557",
-      "size": 10695680,
+      "sha256": "d1151234310b27845a9a9e08b5129a081f8dc12a1a9c265aa073a7025f71c8f4",
+      "size": 10713600,
       "changes": [
+        {
+          "version": "0.1.10-beta",
+          "date": "2026-12-16",
+          "pl": [
+            "Poprawiono kolejność przygotowania kopii podglądu kilku plików: plik pokazywany w podglądzie ma pierwszeństwo, a kopia innego pliku czeka po skończonym kawałku. Dotąd drugi plik czekał, aż kopia pierwszego powstanie w całości. Podgląd sekwencji.",
+            "Zmieniono jakość „Pełna” na komputerze bez kodowania na karcie graficznej: odtwarzanie idzie z kopii podglądu, a w pauzie widać klatkę z filmu w pełnej rozdzielczości. Kopia w pełnej jakości nie powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
+            "Kopia w pełnej jakości (na komputerze z kodowaniem na karcie graficznej) powstaje w tle i nie wstrzymuje kopii podglądu kolejnych plików."
+          ],
+          "en": [
+            "Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.",
+            "“Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.",
+            "The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files."
+          ]
+        },
         {
           "version": "0.1.9-beta",
           "date": "2026-12-15",

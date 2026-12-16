@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.9-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.10-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -239,10 +239,19 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   osobną kopię do 1080p i 60 kl./s, robioną w tle przy pierwszym wyborze „Pełnej” – do tego czasu obraz jest
   w „1/2”, a obok listy stoi informacja „Na razie 1/2, kopia pełna N%”), „1/2” (kopia podglądu; zanim powstanie – oryginał), „1/4” (jej mniejsza wersja). Dotyczy tylko
   podglądu, nie eksportu. Kopia pełna powstaje tylko przy wybranej jakości „Pełna”: po zmianie jakości na inną
-  albo po usunięciu pliku z projektu jej przygotowanie jest zatrzymywane.
+  albo po usunięciu pliku z projektu jej przygotowanie jest zatrzymywane. Powstaje w tle, jedna naraz, z niskim
+  priorytetem i nie wstrzymuje kopii podglądu innych plików.
+- „Pełna” na komputerze bez kodowania na karcie graficznej (karta inna niż NVIDIA albo sterownik za stary dla
+  kodowania): kopia pełna nie powstaje, bo na samym procesorze trwałaby dziesiątki minut. Plik, którego okno nie
+  odtwarza samo, gra wtedy z kopii podglądu, a gdy film stoi, po chwili (zwykle 0,3–1,5 s) widać klatkę odczytaną
+  wprost z filmu w pełnej rozdzielczości, z kolorami klipu – tak jak w Premiere odtwarzanie w 1/2, pauza w pełnej
+  jakości. Obok listy jakości stoi wtedy „Odtwarzanie 1/2, w pauzie pełna”. Gotowa kopia pełna z wcześniejszej
+  sesji jest używana.
 - Kopia podglądu długiego pliku, którego okno nie odtwarza samo (na przykład HEVC albo MKV, od 45 sekund), powstaje
   w kawałkach po około 30 sekund. Pierwszy jest początek filmu, potem kawałek spod kursora i kolejne za nim; po
-  przejściu w inne miejsce filmu jego kawałek powstaje jako następny. Każdy gotowy kawałek można od razu oglądać
+  przejściu w inne miejsce filmu jego kawałek powstaje jako następny. Gdy powstają kopie kilku plików, pierwszeństwo
+  ma plik widoczny w podglądzie, potem pierwszy kawałek każdego nowego pliku, a na końcu reszta: kopia innego pliku
+  ustępuje po kawałku, który właśnie robi, i wraca do pracy później. Każdy gotowy kawałek można od razu oglądać
   i odtwarzać, w każdej jakości podglądu. Gdy wszystkie kawałki są gotowe, program składa je w jeden plik kopii
   (bez ponownego kodowania) i dodaje dźwięk; kawałki są wtedy usuwane. Krótsze pliki dostają kopię w jednym kawałku.
 - Miejsce filmu, którego kawałek jeszcze nie powstał, pokazuje zatrzymany obraz spod kursora odczytany wprost
@@ -476,6 +485,19 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.10-beta – kilka plików naraz na słabszym komputerze (log z 16.12: drugi odcinek czekał 5 min 50 s):
+- **Kolejka kopii podglądu między plikami.** Plik widoczny w podglądzie dostaje następny kawałek kopii od razu, a kopia
+  innego pliku ustępuje po kawałku, który właśnie robi (w logu: „gives way to …”). Nowy plik dostaje pierwszy kawałek
+  przed resztą innych plików. Składanie kawałków w jeden plik nie wstrzymuje już kopii następnego pliku. Dotąd na
+  komputerze z mniej niż 12 wątkami kopia drugiego pliku zaczynała się dopiero po całej kopii pierwszego.
+- **„Pełna” bez kodowania na karcie graficznej.** Kopia pełna nie powstaje; odtwarzanie z kopii podglądu, w pauzie
+  klatka z filmu w pełnej rozdzielczości (opis w części „Podgląd”). Zatrzymany obraz przed kopią podglądu też jest
+  przy „Pełnej” w pełnym rozmiarze.
+- **Kopia pełna w tle.** Na komputerze z kodowaniem na karcie kopia pełna ma własną kolejkę (jedna naraz) i niski
+  priorytet; nie zajmuje już miejsca kopii podglądu.
+- Log: „full-size picture(s) of a standing film read from the file” (co 30 s, czasy odczytu), „no full copy on this
+  computer”, „preview copy: gives way to …”.
 
 Clip Snapper 0.1.9-beta – praca na słabszym komputerze, lista plików rozpoznawania mowy:
 - **Kopia podglądu w kawałkach.** Długi plik, którego okno nie dekoduje samo, dostaje kopię w kawałkach po około 30 s (`…_e5s00000.mp4`, `…_e5s00001.mp4`…), od miejsca kursora; każdy gotowy kawałek jest od razu odtwarzany. Wcześniej kopia była jednym plikiem, czytelnym dopiero po zapisaniu do końca – dlatego podgląd był pusty także w „1/2” (to ta sama kopia), dla 57-minutowego odcinka blisko 10 minut (log z 15.12). Na końcu kawałki są składane w zwykły plik kopii bez ponownego kodowania, a dźwięk kopii pochodzi z dźwięku podglądu. Gdy przygotowanie w kawałkach się nie uda, kopia powstaje po staremu.
