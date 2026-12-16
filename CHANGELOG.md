@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.10-beta (2026-12-16)
+
+- Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.
+- “Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.
+- The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files.
+
 ## 0.1.9-beta (2026-12-15)
 
 - Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.
