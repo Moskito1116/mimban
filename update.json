@@ -2,22 +2,72 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.10-beta",
-      "date": "2026-12-16",
+      "version": "0.1.11-beta",
+      "date": "2026-12-17",
       "notes": [
-        "Poprawiono kolejność przygotowania kopii podglądu kilku plików: plik pokazywany w podglądzie ma pierwszeństwo, a kopia innego pliku czeka po skończonym kawałku. Dotąd drugi plik czekał, aż kopia pierwszego powstanie w całości. Podgląd sekwencji.",
-        "Zmieniono jakość „Pełna” na komputerze bez kodowania na karcie graficznej: odtwarzanie idzie z kopii podglądu, a w pauzie widać klatkę z filmu w pełnej rozdzielczości. Kopia w pełnej jakości nie powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
-        "Kopia w pełnej jakości (na komputerze z kodowaniem na karcie graficznej) powstaje w tle i nie wstrzymuje kopii podglądu kolejnych plików."
+        "Dodano obraz prosto z filmu: plik, którego okno nie odtwarza samo (np. HEVC w MKV), pokazuje i odtwarza obraz od razu w każdym miejscu, bez czekania na kopię podglądu. Kopia powstaje dalej w tle. Przesuwany kursor pokazuje po drodze klatki kluczowe. Podgląd sekwencji.",
+        "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez gotowej kopii można od razu oglądać, odtwarzać z dźwiękiem i zaznaczać w nim zakres. Gdy kopia powstanie, podgląd przechodzi na nią w tym samym miejscu.",
+        "Zmieniono start odtwarzania pliku bez kopii: gdy kursor stoi, program ma już gotowe kolejne klatki tego miejsca, więc „Odtwórz”, wznowienie po pauzie i następna klatka działają bez czekania. Podgląd sekwencji i „Źródło”.",
+        "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po około 2 sekundy zamiast 30. Po przejściu w inne miejsce filmu obraz i odtwarzanie są dostępne wkrótce po kliknięciu, bez czekania na cały półminutowy kawałek. Podgląd sekwencji.",
+        "Dodano pomiar dekodowania: przy pierwszym pliku danego rodzaju program sprawdza, czy karta graficzna dekoduje go szybciej niż procesor, i używa szybszego sposobu do kopii podglądu. Wynik pomiaru jest w logu.",
+        "Zmieniono kolejność pracy w tle: miniatury filmu na osi czasu powstają z najniższym priorytetem i nie spowalniają kopii podglądu.",
+        "Rozszerzono log: opis obrazu i dźwięku każdego pliku, szybkość przygotowania kopii podglądu względem długości filmu, czas od kliknięcia do obrazu i obciążenie procesora podczas pracy w tle.",
+        "Zmieniono zapis projektu, ustawień i kopii do odzyskania: dane trafiają najpierw na dysk, a stary plik nigdy nie jest usuwany przed podmianą. Awaria, zanik prądu albo plik chwilowo zablokowany przez antywirusa lub OneDrive nie zostawiają pustego ani uciętego projektu.",
+        "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z programem, także gdy zostanie zamknięty przez Menedżera zadań albo przez błąd. Nie zostają w tle, nie zajmują procesora i nie blokują plików w folderze cache.",
+        "Przyspieszono pracę z dużą liczbą klipów: „Zaznacz wszystko” przy 600 klipach trwa kilka razy krócej, a przesuwanie wielu zaznaczonych klipów – mniej więcej o połowę krócej. Oś czasu.",
+        "Poprawiono angielskie komunikaty o dodawaniu plików: odsyłają do przycisku „Add files”, tak jak jest on podpisany w oknie.",
+        "Zmieniono domyślną głośność podglądu ze 80% na 100%: dźwięk filmu ma ten sam poziom co w pliku i w odtwarzaczach. Zapisana wcześniej głośność jest jednorazowo ustawiana na 100%. Nie wpływa na eksport. Górny pasek okna → suwak głośności."
       ],
       "notes_en": [
-        "Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.",
-        "“Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.",
-        "The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files."
+        "Added pictures straight from the film: a file the window does not play by itself (e.g. HEVC in MKV) shows and plays its picture at once at any place, without waiting for the preview copy. The copy goes on being made in the background. A moving cursor shows keyframes on the way. Sequence preview.",
+        "Added pictures straight from the film in the “Źródło” preview: a file without a ready copy can be watched, played with sound and given a range at once. When the copy is ready, the preview moves over to it at the same place.",
+        "Changed the start of playback of a file without a copy: while the cursor stands, the program already has the next frames of the place ready, so “Odtwórz”, resuming after a pause and the next frame work without waiting. Sequence preview and “Źródło”.",
+        "Changed the preview copy of long files: it is made in pieces of about 2 seconds instead of 30. After a jump to another place of the film the picture and playback are available soon after the click, without waiting for a whole half-minute piece. Sequence preview.",
+        "Added a decoding measurement: with the first file of a kind the program checks whether the graphics card decodes it faster than the processor, and uses the faster way for preview copies. The result is in the log.",
+        "Changed the order of background work: the thumbnails of a film on the timeline are made at the lowest priority and do not slow the preview copy down.",
+        "Extended the log: the picture and sound of every file, how fast the preview copy is made compared with the length of the film, the time from a click to the picture, and the processor load during background work.",
+        "Changed saving of the project, the settings and the recovery copy: the data reaches the disk first and the old file is never removed before it is replaced. A crash, a power cut or a file briefly locked by an antivirus or OneDrive no longer leaves an empty or cut-off project.",
+        "Changed closing of the program: ffmpeg and speech recognition end together with the program, also when it is closed by the Task Manager or by an error. They no longer stay in the background, take the processor or lock files in the cache folder.",
+        "Sped up work with many clips: “Select all” with 600 clips takes several times less time, and moving many selected clips about half as long. Timeline.",
+        "Fixed the English messages about adding files: they point to the “Add files” button, as it is labelled in the window.",
+        "Default preview volume changed from 80% to 100%: the sound of a film has the same level as in the file and in players. A volume saved earlier is set to 100% once. Export is not affected. Top bar of the window → volume slider."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "d1151234310b27845a9a9e08b5129a081f8dc12a1a9c265aa073a7025f71c8f4",
-      "size": 10713600,
+      "sha256": "007bf77f893b747b0adbcbb05c67e9c08c6694bfe97d37f4cd4539ed34fbb261",
+      "size": 10803712,
       "changes": [
+        {
+          "version": "0.1.11-beta",
+          "date": "2026-12-17",
+          "pl": [
+            "Dodano obraz prosto z filmu: plik, którego okno nie odtwarza samo (np. HEVC w MKV), pokazuje i odtwarza obraz od razu w każdym miejscu, bez czekania na kopię podglądu. Kopia powstaje dalej w tle. Przesuwany kursor pokazuje po drodze klatki kluczowe. Podgląd sekwencji.",
+            "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez gotowej kopii można od razu oglądać, odtwarzać z dźwiękiem i zaznaczać w nim zakres. Gdy kopia powstanie, podgląd przechodzi na nią w tym samym miejscu.",
+            "Zmieniono start odtwarzania pliku bez kopii: gdy kursor stoi, program ma już gotowe kolejne klatki tego miejsca, więc „Odtwórz”, wznowienie po pauzie i następna klatka działają bez czekania. Podgląd sekwencji i „Źródło”.",
+            "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po około 2 sekundy zamiast 30. Po przejściu w inne miejsce filmu obraz i odtwarzanie są dostępne wkrótce po kliknięciu, bez czekania na cały półminutowy kawałek. Podgląd sekwencji.",
+            "Dodano pomiar dekodowania: przy pierwszym pliku danego rodzaju program sprawdza, czy karta graficzna dekoduje go szybciej niż procesor, i używa szybszego sposobu do kopii podglądu. Wynik pomiaru jest w logu.",
+            "Zmieniono kolejność pracy w tle: miniatury filmu na osi czasu powstają z najniższym priorytetem i nie spowalniają kopii podglądu.",
+            "Rozszerzono log: opis obrazu i dźwięku każdego pliku, szybkość przygotowania kopii podglądu względem długości filmu, czas od kliknięcia do obrazu i obciążenie procesora podczas pracy w tle.",
+            "Zmieniono zapis projektu, ustawień i kopii do odzyskania: dane trafiają najpierw na dysk, a stary plik nigdy nie jest usuwany przed podmianą. Awaria, zanik prądu albo plik chwilowo zablokowany przez antywirusa lub OneDrive nie zostawiają pustego ani uciętego projektu.",
+            "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z programem, także gdy zostanie zamknięty przez Menedżera zadań albo przez błąd. Nie zostają w tle, nie zajmują procesora i nie blokują plików w folderze cache.",
+            "Przyspieszono pracę z dużą liczbą klipów: „Zaznacz wszystko” przy 600 klipach trwa kilka razy krócej, a przesuwanie wielu zaznaczonych klipów – mniej więcej o połowę krócej. Oś czasu.",
+            "Poprawiono angielskie komunikaty o dodawaniu plików: odsyłają do przycisku „Add files”, tak jak jest on podpisany w oknie.",
+            "Zmieniono domyślną głośność podglądu ze 80% na 100%: dźwięk filmu ma ten sam poziom co w pliku i w odtwarzaczach. Zapisana wcześniej głośność jest jednorazowo ustawiana na 100%. Nie wpływa na eksport. Górny pasek okna → suwak głośności."
+          ],
+          "en": [
+            "Added pictures straight from the film: a file the window does not play by itself (e.g. HEVC in MKV) shows and plays its picture at once at any place, without waiting for the preview copy. The copy goes on being made in the background. A moving cursor shows keyframes on the way. Sequence preview.",
+            "Added pictures straight from the film in the “Źródło” preview: a file without a ready copy can be watched, played with sound and given a range at once. When the copy is ready, the preview moves over to it at the same place.",
+            "Changed the start of playback of a file without a copy: while the cursor stands, the program already has the next frames of the place ready, so “Odtwórz”, resuming after a pause and the next frame work without waiting. Sequence preview and “Źródło”.",
+            "Changed the preview copy of long files: it is made in pieces of about 2 seconds instead of 30. After a jump to another place of the film the picture and playback are available soon after the click, without waiting for a whole half-minute piece. Sequence preview.",
+            "Added a decoding measurement: with the first file of a kind the program checks whether the graphics card decodes it faster than the processor, and uses the faster way for preview copies. The result is in the log.",
+            "Changed the order of background work: the thumbnails of a film on the timeline are made at the lowest priority and do not slow the preview copy down.",
+            "Extended the log: the picture and sound of every file, how fast the preview copy is made compared with the length of the film, the time from a click to the picture, and the processor load during background work.",
+            "Changed saving of the project, the settings and the recovery copy: the data reaches the disk first and the old file is never removed before it is replaced. A crash, a power cut or a file briefly locked by an antivirus or OneDrive no longer leaves an empty or cut-off project.",
+            "Changed closing of the program: ffmpeg and speech recognition end together with the program, also when it is closed by the Task Manager or by an error. They no longer stay in the background, take the processor or lock files in the cache folder.",
+            "Sped up work with many clips: “Select all” with 600 clips takes several times less time, and moving many selected clips about half as long. Timeline.",
+            "Fixed the English messages about adding files: they point to the “Add files” button, as it is labelled in the window.",
+            "Default preview volume changed from 80% to 100%: the sound of a film has the same level as in the file and in players. A volume saved earlier is set to 100% once. Export is not affected. Top bar of the window → volume slider."
+          ]
+        },
         {
           "version": "0.1.10-beta",
           "date": "2026-12-16",
@@ -201,22 +251,72 @@
       ]
     },
     "stable": {
-      "version": "0.1.10-beta",
-      "date": "2026-12-16",
+      "version": "0.1.11-beta",
+      "date": "2026-12-17",
       "notes": [
-        "Poprawiono kolejność przygotowania kopii podglądu kilku plików: plik pokazywany w podglądzie ma pierwszeństwo, a kopia innego pliku czeka po skończonym kawałku. Dotąd drugi plik czekał, aż kopia pierwszego powstanie w całości. Podgląd sekwencji.",
-        "Zmieniono jakość „Pełna” na komputerze bez kodowania na karcie graficznej: odtwarzanie idzie z kopii podglądu, a w pauzie widać klatkę z filmu w pełnej rozdzielczości. Kopia w pełnej jakości nie powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
-        "Kopia w pełnej jakości (na komputerze z kodowaniem na karcie graficznej) powstaje w tle i nie wstrzymuje kopii podglądu kolejnych plików."
+        "Dodano obraz prosto z filmu: plik, którego okno nie odtwarza samo (np. HEVC w MKV), pokazuje i odtwarza obraz od razu w każdym miejscu, bez czekania na kopię podglądu. Kopia powstaje dalej w tle. Przesuwany kursor pokazuje po drodze klatki kluczowe. Podgląd sekwencji.",
+        "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez gotowej kopii można od razu oglądać, odtwarzać z dźwiękiem i zaznaczać w nim zakres. Gdy kopia powstanie, podgląd przechodzi na nią w tym samym miejscu.",
+        "Zmieniono start odtwarzania pliku bez kopii: gdy kursor stoi, program ma już gotowe kolejne klatki tego miejsca, więc „Odtwórz”, wznowienie po pauzie i następna klatka działają bez czekania. Podgląd sekwencji i „Źródło”.",
+        "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po około 2 sekundy zamiast 30. Po przejściu w inne miejsce filmu obraz i odtwarzanie są dostępne wkrótce po kliknięciu, bez czekania na cały półminutowy kawałek. Podgląd sekwencji.",
+        "Dodano pomiar dekodowania: przy pierwszym pliku danego rodzaju program sprawdza, czy karta graficzna dekoduje go szybciej niż procesor, i używa szybszego sposobu do kopii podglądu. Wynik pomiaru jest w logu.",
+        "Zmieniono kolejność pracy w tle: miniatury filmu na osi czasu powstają z najniższym priorytetem i nie spowalniają kopii podglądu.",
+        "Rozszerzono log: opis obrazu i dźwięku każdego pliku, szybkość przygotowania kopii podglądu względem długości filmu, czas od kliknięcia do obrazu i obciążenie procesora podczas pracy w tle.",
+        "Zmieniono zapis projektu, ustawień i kopii do odzyskania: dane trafiają najpierw na dysk, a stary plik nigdy nie jest usuwany przed podmianą. Awaria, zanik prądu albo plik chwilowo zablokowany przez antywirusa lub OneDrive nie zostawiają pustego ani uciętego projektu.",
+        "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z programem, także gdy zostanie zamknięty przez Menedżera zadań albo przez błąd. Nie zostają w tle, nie zajmują procesora i nie blokują plików w folderze cache.",
+        "Przyspieszono pracę z dużą liczbą klipów: „Zaznacz wszystko” przy 600 klipach trwa kilka razy krócej, a przesuwanie wielu zaznaczonych klipów – mniej więcej o połowę krócej. Oś czasu.",
+        "Poprawiono angielskie komunikaty o dodawaniu plików: odsyłają do przycisku „Add files”, tak jak jest on podpisany w oknie.",
+        "Zmieniono domyślną głośność podglądu ze 80% na 100%: dźwięk filmu ma ten sam poziom co w pliku i w odtwarzaczach. Zapisana wcześniej głośność jest jednorazowo ustawiana na 100%. Nie wpływa na eksport. Górny pasek okna → suwak głośności."
       ],
       "notes_en": [
-        "Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.",
-        "“Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.",
-        "The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files."
+        "Added pictures straight from the film: a file the window does not play by itself (e.g. HEVC in MKV) shows and plays its picture at once at any place, without waiting for the preview copy. The copy goes on being made in the background. A moving cursor shows keyframes on the way. Sequence preview.",
+        "Added pictures straight from the film in the “Źródło” preview: a file without a ready copy can be watched, played with sound and given a range at once. When the copy is ready, the preview moves over to it at the same place.",
+        "Changed the start of playback of a file without a copy: while the cursor stands, the program already has the next frames of the place ready, so “Odtwórz”, resuming after a pause and the next frame work without waiting. Sequence preview and “Źródło”.",
+        "Changed the preview copy of long files: it is made in pieces of about 2 seconds instead of 30. After a jump to another place of the film the picture and playback are available soon after the click, without waiting for a whole half-minute piece. Sequence preview.",
+        "Added a decoding measurement: with the first file of a kind the program checks whether the graphics card decodes it faster than the processor, and uses the faster way for preview copies. The result is in the log.",
+        "Changed the order of background work: the thumbnails of a film on the timeline are made at the lowest priority and do not slow the preview copy down.",
+        "Extended the log: the picture and sound of every file, how fast the preview copy is made compared with the length of the film, the time from a click to the picture, and the processor load during background work.",
+        "Changed saving of the project, the settings and the recovery copy: the data reaches the disk first and the old file is never removed before it is replaced. A crash, a power cut or a file briefly locked by an antivirus or OneDrive no longer leaves an empty or cut-off project.",
+        "Changed closing of the program: ffmpeg and speech recognition end together with the program, also when it is closed by the Task Manager or by an error. They no longer stay in the background, take the processor or lock files in the cache folder.",
+        "Sped up work with many clips: “Select all” with 600 clips takes several times less time, and moving many selected clips about half as long. Timeline.",
+        "Fixed the English messages about adding files: they point to the “Add files” button, as it is labelled in the window.",
+        "Default preview volume changed from 80% to 100%: the sound of a film has the same level as in the file and in players. A volume saved earlier is set to 100% once. Export is not affected. Top bar of the window → volume slider."
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "d1151234310b27845a9a9e08b5129a081f8dc12a1a9c265aa073a7025f71c8f4",
-      "size": 10713600,
+      "sha256": "007bf77f893b747b0adbcbb05c67e9c08c6694bfe97d37f4cd4539ed34fbb261",
+      "size": 10803712,
       "changes": [
+        {
+          "version": "0.1.11-beta",
+          "date": "2026-12-17",
+          "pl": [
+            "Dodano obraz prosto z filmu: plik, którego okno nie odtwarza samo (np. HEVC w MKV), pokazuje i odtwarza obraz od razu w każdym miejscu, bez czekania na kopię podglądu. Kopia powstaje dalej w tle. Przesuwany kursor pokazuje po drodze klatki kluczowe. Podgląd sekwencji.",
+            "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez gotowej kopii można od razu oglądać, odtwarzać z dźwiękiem i zaznaczać w nim zakres. Gdy kopia powstanie, podgląd przechodzi na nią w tym samym miejscu.",
+            "Zmieniono start odtwarzania pliku bez kopii: gdy kursor stoi, program ma już gotowe kolejne klatki tego miejsca, więc „Odtwórz”, wznowienie po pauzie i następna klatka działają bez czekania. Podgląd sekwencji i „Źródło”.",
+            "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po około 2 sekundy zamiast 30. Po przejściu w inne miejsce filmu obraz i odtwarzanie są dostępne wkrótce po kliknięciu, bez czekania na cały półminutowy kawałek. Podgląd sekwencji.",
+            "Dodano pomiar dekodowania: przy pierwszym pliku danego rodzaju program sprawdza, czy karta graficzna dekoduje go szybciej niż procesor, i używa szybszego sposobu do kopii podglądu. Wynik pomiaru jest w logu.",
+            "Zmieniono kolejność pracy w tle: miniatury filmu na osi czasu powstają z najniższym priorytetem i nie spowalniają kopii podglądu.",
+            "Rozszerzono log: opis obrazu i dźwięku każdego pliku, szybkość przygotowania kopii podglądu względem długości filmu, czas od kliknięcia do obrazu i obciążenie procesora podczas pracy w tle.",
+            "Zmieniono zapis projektu, ustawień i kopii do odzyskania: dane trafiają najpierw na dysk, a stary plik nigdy nie jest usuwany przed podmianą. Awaria, zanik prądu albo plik chwilowo zablokowany przez antywirusa lub OneDrive nie zostawiają pustego ani uciętego projektu.",
+            "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z programem, także gdy zostanie zamknięty przez Menedżera zadań albo przez błąd. Nie zostają w tle, nie zajmują procesora i nie blokują plików w folderze cache.",
+            "Przyspieszono pracę z dużą liczbą klipów: „Zaznacz wszystko” przy 600 klipach trwa kilka razy krócej, a przesuwanie wielu zaznaczonych klipów – mniej więcej o połowę krócej. Oś czasu.",
+            "Poprawiono angielskie komunikaty o dodawaniu plików: odsyłają do przycisku „Add files”, tak jak jest on podpisany w oknie.",
+            "Zmieniono domyślną głośność podglądu ze 80% na 100%: dźwięk filmu ma ten sam poziom co w pliku i w odtwarzaczach. Zapisana wcześniej głośność jest jednorazowo ustawiana na 100%. Nie wpływa na eksport. Górny pasek okna → suwak głośności."
+          ],
+          "en": [
+            "Added pictures straight from the film: a file the window does not play by itself (e.g. HEVC in MKV) shows and plays its picture at once at any place, without waiting for the preview copy. The copy goes on being made in the background. A moving cursor shows keyframes on the way. Sequence preview.",
+            "Added pictures straight from the film in the “Źródło” preview: a file without a ready copy can be watched, played with sound and given a range at once. When the copy is ready, the preview moves over to it at the same place.",
+            "Changed the start of playback of a file without a copy: while the cursor stands, the program already has the next frames of the place ready, so “Odtwórz”, resuming after a pause and the next frame work without waiting. Sequence preview and “Źródło”.",
+            "Changed the preview copy of long files: it is made in pieces of about 2 seconds instead of 30. After a jump to another place of the film the picture and playback are available soon after the click, without waiting for a whole half-minute piece. Sequence preview.",
+            "Added a decoding measurement: with the first file of a kind the program checks whether the graphics card decodes it faster than the processor, and uses the faster way for preview copies. The result is in the log.",
+            "Changed the order of background work: the thumbnails of a film on the timeline are made at the lowest priority and do not slow the preview copy down.",
+            "Extended the log: the picture and sound of every file, how fast the preview copy is made compared with the length of the film, the time from a click to the picture, and the processor load during background work.",
+            "Changed saving of the project, the settings and the recovery copy: the data reaches the disk first and the old file is never removed before it is replaced. A crash, a power cut or a file briefly locked by an antivirus or OneDrive no longer leaves an empty or cut-off project.",
+            "Changed closing of the program: ffmpeg and speech recognition end together with the program, also when it is closed by the Task Manager or by an error. They no longer stay in the background, take the processor or lock files in the cache folder.",
+            "Sped up work with many clips: “Select all” with 600 clips takes several times less time, and moving many selected clips about half as long. Timeline.",
+            "Fixed the English messages about adding files: they point to the “Add files” button, as it is labelled in the window.",
+            "Default preview volume changed from 80% to 100%: the sound of a film has the same level as in the file and in players. A volume saved earlier is set to 100% once. Export is not affected. Top bar of the window → volume slider."
+          ]
+        },
         {
           "version": "0.1.10-beta",
           "date": "2026-12-16",

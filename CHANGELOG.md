@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.11-beta (2026-12-17)
+
+- Added pictures straight from the film: a file the window does not play by itself (e.g. HEVC in MKV) shows and plays its picture at once at any place, without waiting for the preview copy. The copy goes on being made in the background. A moving cursor shows keyframes on the way. Sequence preview.
+- Added pictures straight from the film in the “Źródło” preview: a file without a ready copy can be watched, played with sound and given a range at once. When the copy is ready, the preview moves over to it at the same place.
+- Changed the start of playback of a file without a copy: while the cursor stands, the program already has the next frames of the place ready, so “Odtwórz”, resuming after a pause and the next frame work without waiting. Sequence preview and “Źródło”.
+- Changed the preview copy of long files: it is made in pieces of about 2 seconds instead of 30. After a jump to another place of the film the picture and playback are available soon after the click, without waiting for a whole half-minute piece. Sequence preview.
+- Added a decoding measurement: with the first file of a kind the program checks whether the graphics card decodes it faster than the processor, and uses the faster way for preview copies. The result is in the log.
+- Changed the order of background work: the thumbnails of a film on the timeline are made at the lowest priority and do not slow the preview copy down.
+- Extended the log: the picture and sound of every file, how fast the preview copy is made compared with the length of the film, the time from a click to the picture, and the processor load during background work.
+- Changed saving of the project, the settings and the recovery copy: the data reaches the disk first and the old file is never removed before it is replaced. A crash, a power cut or a file briefly locked by an antivirus or OneDrive no longer leaves an empty or cut-off project.
+- Changed closing of the program: ffmpeg and speech recognition end together with the program, also when it is closed by the Task Manager or by an error. They no longer stay in the background, take the processor or lock files in the cache folder.
+- Sped up work with many clips: “Select all” with 600 clips takes several times less time, and moving many selected clips about half as long. Timeline.
+- Fixed the English messages about adding files: they point to the “Add files” button, as it is labelled in the window.
+- Default preview volume changed from 80% to 100%: the sound of a film has the same level as in the file and in players. A volume saved earlier is set to 100% once. Export is not affected. Top bar of the window → volume slider.
+
 ## 0.1.10-beta (2026-12-16)
 
 - Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.

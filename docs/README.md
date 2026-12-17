@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.10-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.11-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -36,7 +36,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
    ma miniatury i falę dźwięku. W tle powstaje kopia do podglądu (540p albo 360p, 30 kl./s, postęp widać przy
    pliku: „Podgląd …%”; powstaje równocześnie z miniaturami) i dźwięk do podglądu. Pliki MP4 i MOV (H.264,
    HEVC, AV1 – np. nagrania NVIDIA i Xbox Game Bar) podgląd sekwencji odtwarza od razu z oryginału; inne
-   pliki – z kopii, do tego czasu „Przygotowuję płynny podgląd… N%”. Podgląd „Źródło” odtwarza plik od razu.
+   pliki też od razu – prosto z filmu (program dekoduje oryginał w miejscu kursora), a gdy kopia jest gotowa,
+   z kopii. Podgląd „Źródło” pokazuje i odtwarza każdy plik od razu.
    Plik MP4 z uszkodzoną strukturą (na przykład z danymi dopisanymi za końcem filmu) też jest odtwarzany
    z oryginału, o ile ma cały spis klatek. Plik, którego okno nie potrafi odczytać samo, dostaje kopię podglądu
    od razu po dodaniu; dźwięk, miniatury i fala są gotowe wcześniej niż obraz, bo kopia długiego filmu powstaje
@@ -248,16 +249,29 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   jakości. Obok listy jakości stoi wtedy „Odtwarzanie 1/2, w pauzie pełna”. Gotowa kopia pełna z wcześniejszej
   sesji jest używana.
 - Kopia podglądu długiego pliku, którego okno nie odtwarza samo (na przykład HEVC albo MKV, od 45 sekund), powstaje
-  w kawałkach po około 30 sekund. Pierwszy jest początek filmu, potem kawałek spod kursora i kolejne za nim; po
+  w kawałkach po około 2 sekundy (pliki `…_e5t00000.mp4`, `…_e5t00001.mp4`…). Pierwszy jest początek filmu, potem kawałek spod kursora i kolejne za nim; po
   przejściu w inne miejsce filmu jego kawałek powstaje jako następny. Gdy powstają kopie kilku plików, pierwszeństwo
   ma plik widoczny w podglądzie, potem pierwszy kawałek każdego nowego pliku, a na końcu reszta: kopia innego pliku
   ustępuje po kawałku, który właśnie robi, i wraca do pracy później. Każdy gotowy kawałek można od razu oglądać
   i odtwarzać, w każdej jakości podglądu. Gdy wszystkie kawałki są gotowe, program składa je w jeden plik kopii
   (bez ponownego kodowania) i dodaje dźwięk; kawałki są wtedy usuwane. Krótsze pliki dostają kopię w jednym kawałku.
-- Miejsce filmu, którego kawałek jeszcze nie powstał, pokazuje zatrzymany obraz spod kursora odczytany wprost
-  z filmu (po około sekundzie od zatrzymania kursora). Pod obrazem stoi „Przygotowuję płynny podgląd… N%. Na razie
-  widać tylko zatrzymany obraz.” Ciąć i układać klipy można od razu po dodaniu pliku. Okno „Źródło” pokazuje taki
-  plik dopiero po złożeniu całej kopii.
+- Do dekodowania przy kopiach podglądu i przy obrazie prosto z filmu program używa karty graficznej, gdy ta jest
+  wyraźnie szybsza od procesora; sprawdza to sam, raz dla każdego rodzaju pliku, i zapisuje wynik w logu. Pojedyncza
+  klatka (pauza, przesuwany kursor) jest zawsze dekodowana procesorem – uruchomienie dekodera karty trwa dłużej.
+- **Obraz prosto z filmu.** Miejsce filmu, którego kopia jeszcze nie powstała (albo plik, dla którego kopia się nie
+  udała), jest pokazywane i odtwarzane prosto z filmu: ffmpeg programu dekoduje oryginał od miejsca kursora i podaje
+  klatki do podglądu na bieżąco, bez kodowania i bez plików na dysku. Działa od razu po dodaniu pliku, w każdym
+  miejscu i w każdej jakości („1/2” – 540 linii, „1/4” – 270, „Pełna” – 720 przy odtwarzaniu i pełny rozmiar
+  w pauzie), w podglądzie sekwencji i w „Źródle” (tam z dźwiękiem podglądu; zakres zaznacza się jak zwykle).
+  Kopia powstaje dalej w tle i przejmuje obraz w tym samym miejscu, gdy jest gotowa. Gdy kursor stoi, program ma
+  już przygotowane kolejne klatki tego miejsca, więc „Odtwórz”, wznowienie po pauzie i następna klatka działają bez
+  czekania. Przesuwany kursor pokazuje po drodze najbliższą wcześniejszą klatkę kluczową (przychodzi szybciej),
+  a po zatrzymaniu – dokładną klatkę. Pierwszy obraz po przejściu w nowe miejsce przychodzi zwykle po ułamku
+  sekundy; w filmie z klatką kluczową co kilka sekund – do około sekundy na wolniejszym komputerze. Dekodowanie idzie
+  na karcie graficznej, gdy pomiar (niżej) pokazał, że jest szybsza. Na cięciu do innego miejsca tego samego filmu
+  obraz następnego klipu jest czytany przed cięciem. Kopie podglądu i pełne powstają z niższym priorytetem niż ten
+  obraz, więc nie spowalniają odtwarzania. Zatrzymany obraz nad podglądem z „Przygotowuję płynny podgląd… N%” zostaje
+  tylko na wypadek, gdy dekodowanie prosto z filmu trzy razy się nie uda (wtedy przez pół minuty).
 - Kolejność przygotowania pliku: odczyt (od razu, także gdy inny plik jest w trakcie), miniatury i dźwięk podglądu,
   z niego wykres dźwięku; kopie podglądu i kopie pełne powstają po kolei, nie obok siebie.
 - **Silnik podglądu (v6).** Podgląd sekwencji nie odtwarza już plików w kilku odtwarzaczach okna naraz.
@@ -267,7 +281,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   od nowa. Po zatrzymaniu widać dokładnie tę klatkę, na której stoi kursor. Gdy komputer nie nadąża (bardzo
   wiele ścieżek w „Pełnej”), obraz przechodzi do najbliższej klatki kluczowej zamiast stawać. Dźwięk każdej
   ścieżki składa osobny odtwarzacz w wątku dźwięku – kawałki łączą się co do próbki.
-- Głośność aplikacji u góry okna: 0–100% i przycisk wyciszenia (`M`). Nie wpływa na eksport.
+- Głośność aplikacji u góry okna: 0–100% i przycisk wyciszenia (`M`). Nie wpływa na eksport. Domyślnie 100% – dźwięk
+  filmu ma wtedy ten sam poziom co w pliku i w odtwarzaczach (do 0.1.10 domyślnie było 80%). Kliknięcie w pasek suwaka
+  ustawia głośność w tym miejscu.
 - Dźwięk przy przewijaniu: przy przeciąganiu kursora i przechodzeniu o klatkę słychać krótki fragment (80 ms)
   z miejsca kursora. Wyłącza się w „Opcjach” → „Podgląd” → „Dźwięk przy przewijaniu”.
 - Gdy podgląd nie nadąża (przez 10 s odtwarzania ponad jedna trzecia klatek spóźniona; pauzy i pierwsze 2 s po
@@ -416,6 +432,11 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - „Projekt”: Nowy / Otwórz / Zapisz / Zapisz jako (`Ctrl+N/O/S`, `Ctrl+Shift+S`), pod spodem do pięciu
   ostatnio używanych projektów. Eksport samego dźwięku: format MP3 albo WAV na stronie „Eksport”. Plik projektu to
   `.csnap` (JSON) – zawiera sekwencje, ustawienia i ścieżki do plików wideo, nie same wideo.
+  Zapis jest bezpieczny: nowa treść trafia najpierw na dysk jako `<nazwa>.part`, a dopiero potem zajmuje miejsce
+  starego pliku jednym krokiem; plik chwilowo zablokowany (antywirus, OneDrive) program próbuje podmienić ponownie
+  przez około 3 s. Stary projekt nigdy nie jest usuwany wcześniej – jeśli podmiana się nie uda, zostaje stary plik,
+  a nowa treść jest w `<nazwa>.part`. Tak samo zapisywane są ustawienia, kopia do odzyskania po awarii i lista
+  ostatnich projektów.
   Kropka przy nazwie projektu oznacza niezapisane zmiany. Program po zamknięciu nie pamięta, co było
   otwarte – startuje pusty; wracają tylko preferencje (układ, rozmiary paneli, głośność, ustawienia
   eksportu). Przy zamykaniu okna z niezapisanymi zmianami program pyta: Zapisz / Nie zapisuj / Anuluj.
@@ -485,6 +506,37 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.11-beta – obraz wkrótce po kliknięciu w długim pliku (log z 16.12, FilmCraft 0.21.1):
+- **Głośność podglądu domyślnie 100%.** Dotąd 80%, więc film w programie był cichszy niż w odtwarzaczu (log z 17.12:
+  po ustawieniu 100% kliknięcie w środek suwaka zostawiło 48–50%). Zapisana wcześniej głośność jest raz ustawiana na
+  100%. Poza tym suwakiem dźwięk podglądu idzie bez zmiany poziomu (zmierzone: wyjście = plik). Log przy starcie
+  odtwarzania: `sound: preview volume N%, tracks A1 N%…`.
+- **Procesy robocze kończą się razem z programem.** ffmpeg (kopie, obraz prosto z filmu, eksport, fale dźwięku)
+  i rozpoznawanie mowy należą w Windows do „obiektu zadania” programu: gdy program zostanie zamknięty przez Menedżera
+  zadań, przez błąd albo przez nieudaną aktualizację, system kończy je razem z nim. Dotąd zostawały w tle, zajmowały
+  procesor i blokowały pliki w folderze cache. Programy, które mają przeżyć zamknięcie (ponowne uruchomienie po
+  aktualizacji, Eksplorator, przeglądarka), są uruchamiane poza nim. W logu: `workers: ffmpeg and the speech engines
+  end together with the program (job object)`.
+- **Bezpieczny zapis projektu.** Projekt, ustawienia, kopia do odzyskania i lista ostatnich projektów: dane
+  zrzucane na dysk przed podmianą pliku, ponowne próby przy chwilowo zablokowanym pliku, stary plik nigdy nie jest
+  usuwany przed podmianą (dotąd przy nieudanej podmianie pliku `.csnap` program najpierw usuwał stary projekt).
+- **Szybciej przy wielu klipach.** Zaznaczenie z partnerami (obraz z dźwiękiem) liczone jednym przejściem po klipach
+  zamiast wyszukiwania każdego klipu w całej liście, kilkanaście razy na przerysowanie: „Zaznacz wszystko” przy 600
+  klipach 11–36 ms zamiast 50–120 ms. Położenie przełącznika „Montaż | Eksport” mierzone w następnej klatce, a nie
+  w środku przerysowania osi czasu: przesunięcie 600 zaznaczonych klipów ok. 75 ms zamiast 140 ms (pomiar bez karty
+  graficznej, 2 rdzenie).
+- **Porządki w kodzie.** Usunięty nieużywany kod (m.in. martwe liczenie dawnego ustawienia „clipProxyMode”, które od
+  3.0.2 nic nie zmieniało), zdublowane wpisy tłumaczenia; angielskie komunikaty o dodawaniu plików odsyłają do
+  przycisku „Add files” (było „Add”).
+- **Obraz prosto z filmu (bez czekania na kopię).** Plik, którego okno nie odtwarza samo (HEVC na komputerze bez rozszerzenia Windows, MKV, AVI…), był dotąd odtwarzany tylko tam, gdzie powstała już jego kopia podglądu; w innych miejscach podgląd czekał. Teraz ffmpeg programu dekoduje oryginał od miejsca kursora i podaje klatki do okna na bieżąco (surowe piksele YUV 4:2:0 przez połączenie lokalne, `/media/<id>/live`), jak w Premiere i FilmCraft. Pomiar na tym samym materiale (HEVC 10-bit 1080p): dekodowanie samo jest kilka razy szybsze niż odtwarzanie, więc obraz nadąża także tam, gdzie kopia powstaje wolno. Okno nie wymaga żadnych rozszerzeń.
+- **„Źródło” prosto z filmu.** Plik bez gotowej kopii pokazywał w „Źródle” tylko „Przygotowuję płynny podgląd… N%” – do złożenia całej kopii. Teraz obraz jest od razu (płótno nad odtwarzaczem, osobny port lokalny, żeby nie zajmować połączeń ścieżek), dźwięk z dźwięku podglądu, czas według zegara dźwięku; zakres, klatka po klatce i `Home` / `End` działają jak dotąd. Gdy kopia powstanie, odtwarzacz przejmuje plik w tym samym miejscu.
+- **Gotowe klatki w miejscu kursora.** Gdy kursor stoi, dekodowanie zatrzymuje się kilka dziesiątych sekundy za kursorem i czeka (ffmpeg nie zajmuje wtedy procesora). „Odtwórz”, wznowienie po pauzie i następna klatka nie czekają na nowy start ffmpeg i dekodowanie od klatki kluczowej. W jakości „Pełna” w pauzie po pierwszym obrazie przychodzi ten sam kadr w pełnym rozmiarze.
+- **Log obrazu prosto z filmu.** `played straight from the film: N pictures WxH from T s (… of the film given in … s), the first one after N ms, decoded on the processor|graphics card (…)`; co minutę: `pictures straight from the film in the last minute: N of a standing film (… ms each on average, the longest … ms), N keyframes while the cursor moved`; w oknie co 30 s: starty odtwarzania z czasem do pierwszego obrazu (mediana i najdłuższy), klatki spóźnione, ponowne starty dla nadrobienia.
+- **Kawałki kopii podglądu po około 2 s zamiast 30 s.** Kawałek da się pokazać dopiero, gdy jest zapisany w całości. Na komputerze, który przelicza film HEVC 10-bit 1080p sześć razy szybciej, niż film trwa (log z 16.12: 5 s na kawałek), każde kliknięcie w nowe miejsce oznaczało 5–9 s bez obrazu. Pomiar: 85–90% tej pracy to dekodowanie HEVC, więc samego przeliczania nie da się tam wyraźnie przyspieszyć; krótki kawałek jest gotowy po ułamku sekundy pracy. Klatki kawałków okno pobiera po 150 naraz, a stan kopii jest ogłaszany najwyżej kilka razy na sekundę. Kawałki półminutowe z 0.1.9 i 0.1.10 (`…_e5s…`) są usuwane.
+- **Miniatury na osi czasu na końcu kolejki.** Skoki po filmie dla miniatur (w logu 212 s obok kopii podglądu) idą z priorytetem bezczynności: biorą procesor tylko wtedy, gdy kopia podglądu go nie potrzebuje. Kolejność pracy jak w FilmCraft: obraz na ekranie, potem odtwarzanie, miniatury na końcu.
+- **Program sam ustala, czym dekodować.** Przy pierwszym pliku danego rodzaju (kodek, 8 albo 10 bitów, rozmiar) dekoduje 96 klatek procesorem i przez każdy interfejs karty graficznej (w Windows: d3d11va, cuda, dxva2, qsv) i zapamiętuje najszybszy sposób (`decoding.json` w folderze pamięci podręcznej). Karta jest wybierana, gdy jest szybsza co najmniej o 15%. Wcześniej program prosił ffmpeg o „auto” i nie wiedział, czy karta przejęła pracę – ffmpeg wraca do procesora bez komunikatu. Wpis w logu: `decoding hevc|10-bit|1080 … on this computer: processor N frames a second (X times the speed of the film); graphics card through … – preview copies use …`.
+- **Szerszy log.** Dla każdego pliku: `picture: … | sound: … | file: N MB` (profil, format pikseli, przepływność, kanały dźwięku). Dla kopii: `preview copy: N piece(s) from K in T s – X times the speed of the film`, `the place asked for (T s of the film) can be played N ms after it was asked for`. Co 20 s pracy w tle: `processor N% busy … file(s) being prepared`. Wywołania `/api/media/want` nie są już zapisywane (zajmowały większość logu).
 
 Clip Snapper 0.1.10-beta – kilka plików naraz na słabszym komputerze (log z 16.12: drugi odcinek czekał 5 min 50 s):
 - **Kolejka kopii podglądu między plikami.** Plik widoczny w podglądzie dostaje następny kawałek kopii od razu, a kopia
