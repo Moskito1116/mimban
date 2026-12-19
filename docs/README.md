@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.12-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.2.0-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -19,7 +19,7 @@
   „Skróty”, „Rozpoznawanie mowy”, „Cache” i „Aktualizacje”.
   W kategorii wiersze: opis po lewej, przycisk, lista lub przełącznik po prawej. Wynik akcji
   (np. ile plików usunięto) pokazuje się pod nagłówkiem.
-- „Opcje” → „Ogólne” → „Język programu”: Polski / English. Zmiana działa od razu
+- „Opcje” → „Ogólne” → „Język programu”: lista (Polski / English). Zmiana działa od razu
   (plik `%LOCALAPPDATA%\Mimban\settings.json`).
 - „Opcje” → „Logi”: ile miejsca zajmują logi, folder z przyciskiem „Pokaż folder”
   i „Wyczyść logi” (zostaje log bieżącej sesji).
@@ -70,7 +70,7 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 
 **Ścieżki**
 
-- Ścieżki wideo (V) i audio (A) są liczone osobno – najwyżej 4 wideo i 4 audio. Układ jak w Premiere:
+- Ścieżki wideo (V) i audio (A) są liczone osobno – najwyżej 4 wideo i 4 audio. Układ:
   ścieżki wideo rosną w górę (najwyższa na górze, V1 tuż nad A1), audio w dół (A1, pod nią A2…).
   Wyższa ścieżka wideo jest też wyżej w obrazie – jej klipy leżą nad klipami ścieżek pod nią.
 - „+” w rogu nagłówków otwiera menu: **Wideo + audio** (nowa para), **Tylko wideo** albo **Tylko audio**.
@@ -103,10 +103,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   do poprzedniego i następnego. Kursor i klipy przyciągają się do znaczników. Znaczniki zapisują się
   z projektem.
 - Właściwości klipu z dźwiękiem (albo menu klipu): „Wyrównaj głośność” mierzy zaznaczone klipy i ustawia im
-  poziom filmów z internetu (około −14 LUFS, najwyżej 400%). Pojedyncze głośniejsze momenty, które przekroczyłyby
+  głośność około −14 LUFS (najwyżej 400%). Pojedyncze głośniejsze momenty, które przekroczyłyby
   pełną skalę, przycisza na chwilę ogranicznik – w podglądzie i w eksporcie tak samo. Żeby wyrównać całą sekwencję,
-  zaznacz wszystko (`Ctrl`+`A`). Gdy odtwarzany klip jest dużo cichszy niż filmy z internetu (poniżej około
-  −20 LUFS), raz na plik pojawia się podpowiedź „Ten klip jest cichy” z przyciskiem „Wyrównaj”.
+  zaznacz wszystko (`Ctrl`+`A`). Gdy odtwarzany klip jest bardzo cichy (poniżej około −20 LUFS), raz na plik pojawia się podpowiedź „Ten klip jest cichy” z przyciskiem „Wyrównaj”.
 - Właściwości klipu z obrazem, „Ułożenie obrazu”: Pozycja (poziomo i pionowo), Skala, Szerokość (po
   wyłączeniu „Proporcje”), Obrót (dowolny kąt, wokół środka obrazu) i Kadrowanie. Wartości to same liczby:
   przeciąga się je w lewo lub w prawo (`Shift` – dziesięć razy szybciej, `Ctrl` – dziesięć razy dokładniej),
@@ -129,7 +128,7 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Menu klipu: prawy przycisk myszy na klipie na osi czasu (albo `Shift`+`F10` na zaznaczonym klipie).
   Polecenia: Wytnij, Kopiuj, Wklej, Połącz obraz z dźwiękiem / Rozłącz obraz i dźwięk, Wyrównaj głośność,
   Kanały audio (rozwijana lista: Oba kanały, Lewy kanał w obu głośnikach, Prawy kanał w obu głośnikach, Tylko lewy głośnik, Tylko prawy głośnik),
-  Kolor klipu (rozwijana lista 16 kolorów i „Domyślny”, jak „Label” w Premiere), Usuń, Usuń i dosuń resztę.
+  Kolor klipu (rozwijana lista 16 kolorów i „Domyślny”), Usuń, Usuń i dosuń resztę.
   Działa na całym zaznaczeniu; klip, który nie był zaznaczony, zostaje zaznaczony jako jedyny. Kolor zmienia się
   tylko klipom tego rodzaju (wideo albo audio), na którym otwarto menu.
 - Kanały audio: gdy dźwięk jest nagrany tylko z jednej strony (np. mikrofon w jednym kanale), „Lewy kanał na oba”
@@ -138,9 +137,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   wideo zmienia połączony z nim dźwięk. Klip z takim ustawieniem ma na osi czasu znaczek „L” albo „P”.
 - „Przeciągany klip ucina inne” (dawniej „Nadpisywanie”; przycisk obok przyciągania, klawisz `B`): gdy włączone, przeciągnięty klip ucina to, na co nachodzi –
   klip przykryty w całości znika, częściowo przykryty zostaje przycięty, przykryty w środku dzieli się na dwa
-  (jak „overwrite” w Premiere). Klipy, które zostaną ucięte, są przygaszone w trakcie przeciągania. Gdy wyłączone
+  Klipy, które zostaną ucięte, są przygaszone w trakcie przeciągania. Gdy wyłączone
   (domyślnie), klip nie wejdzie na inny – po puszczeniu trafia w najbliższe wolne miejsce. `Ctrl`+`Z` cofa.
-- **Lista czcionek** (napisy i ramki tekstowe, jak w Premiere Pro): przycisk „Czcionka” otwiera listę wszystkich
+- **Lista czcionek** (napisy i ramki tekstowe): przycisk „Czcionka” otwiera listę wszystkich
   rodzin zainstalowanych w systemie; przy każdej słowo „Przykład” napisane tą czcionką. Strzałka przy nazwie
   (albo `→`) rozwija rodzinę do jej stylów (Thin, Light, Regular, Medium, SemiBold, Bold, Black, z kursywami –
   tyle, ile ma rodzina), każdy też z próbką. Pole szukania (pisanie od razu po otwarciu), `↑` `↓` i `Enter`
@@ -247,7 +246,7 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - „Pełna” na komputerze bez kodowania na karcie graficznej (karta inna niż NVIDIA albo sterownik za stary dla
   kodowania): kopia pełna nie powstaje, bo na samym procesorze trwałaby dziesiątki minut. Plik, którego okno nie
   odtwarza samo, gra wtedy z kopii podglądu, a gdy film stoi, po chwili (zwykle 0,3–1,5 s) widać klatkę odczytaną
-  wprost z filmu w pełnej rozdzielczości, z kolorami klipu – tak jak w Premiere odtwarzanie w 1/2, pauza w pełnej
+  wprost z filmu w pełnej rozdzielczości, z kolorami klipu; odtwarzanie w 1/2, pauza w pełnej
   jakości. Obok listy jakości stoi wtedy „Odtwarzanie 1/2, w pauzie pełna”. Gotowa kopia pełna z wcześniejszej
   sesji jest używana.
 - Kopia podglądu długiego pliku, którego okno nie odtwarza samo (na przykład HEVC albo MKV, od 45 sekund), powstaje
@@ -399,7 +398,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 
 **Bezpieczne strefy** (zakładka „Sekwencja” → „Kadr” → „Bezpieczne strefy”)
 
-- Dla kadru pionowego 9:16. Lista: TikTok, Instagram Reels, YouTube Shorts albo wszystkie naraz. Podgląd pokazuje
+- Tylko dla kadru pionowego 9:16 – przy innym kadrze wiersza nie ma. Przełącznik włącza strefy, pod nim ikony
+  aplikacji (jak przy „Podziale kadru”): TikTok, Instagram Reels, YouTube Shorts albo wszystkie naraz; pod ikonami
+  napis, której aplikacji strefy widać (od 0.2.0-beta; wcześniej lista). Podgląd pokazuje
   czerwone pola w miejscach, które zasłania interfejs aplikacji, i ramkę obszaru bezpiecznego dla napisów i tekstu.
 - Strefy widać tylko w podglądzie – nie trafiają do eksportu ani do zapisanej klatki.
 - Wartości są przybliżone: aplikacje zmieniają interfejs, a ich wytyczne różnią się między sobą.
@@ -418,7 +419,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   uruchomieniu) albo „Pomiń tę wersję”. Po pobraniu pyta „Uruchom ponownie” / „Później”; po „Później” nowa wersja
   instaluje się przy zamknięciu programu. Poprzedni plik programu zostaje w `update\`.
 - „Opcje” → „Aktualizacje”: „Szukaj aktualizacji” (zawsze pokazuje wynik), „Aktualizuj automatycznie”,
-  „Powiadamiaj o nowej wersji” (wyłączenie obu wyłącza sprawdzanie) i „Lista zmian” w języku programu.
+  „Powiadamiaj o nowej wersji” (wyłączenie obu wyłącza sprawdzanie) i „Lista zmian” w języku programu. Lista zmian
+  pokazuje przy każdej wersji datę (RRRR-MM-DD) i grupy „Zmieniono”, „Dodano”, „Usunięto”, „Poprawiono” – po jednym
+  krótkim zdaniu na zmianę.
 - Okno programu zapamiętuje rozmiar, położenie i maksymalizację. Gdy ekranu, na którym stało, już nie ma,
   otwiera się na środku.
 - Gdy brakuje `bin\ffmpeg.exe`, u góry okna jest pasek z przyciskiem „Pobierz”; program pobiera FFmpeg sam.
@@ -442,21 +445,35 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   Kropka przy nazwie projektu oznacza niezapisane zmiany. Program po zamknięciu nie pamięta, co było
   otwarte – startuje pusty; wracają tylko preferencje (układ, rozmiary paneli, głośność, ustawienia
   eksportu). Przy zamykaniu okna z niezapisanymi zmianami program pyta: Zapisz / Nie zapisuj / Anuluj.
-- „Układ”: standardowy, dwa podglądy (źródło i sekwencja obok siebie u góry, pliki i oś czasu na dole
-  – jak w Premiere), panel boczny oraz montażowy (dwa podglądy + narzędzia osi czasu jako pionowy
+- „Układ”: standardowy, dwa podglądy (źródło i sekwencja obok siebie u góry, pliki i oś czasu na dole),
+  panel boczny oraz montażowy (dwa podglądy + narzędzia osi czasu jako pionowy
   pasek między plikami a osią).
 - Panele można rozciągać: chwyć uchwyt (krótka kreska) w odstępie między panelami i przeciągnij;
   dwuklik przywraca rozmiar domyślny, strzałki zmieniają rozmiar z klawiatury. Rozmiary są pamiętane
-  osobno dla każdego układu; „Opcje” → „Wygląd” → „Rozmiary paneli” → „Resetuj” czyści wszystkie.
+  osobno dla każdego układu; „Opcje” → „Wygląd” → „Rozmiary paneli” → „Przywróć domyślne” czyści wszystkie.
   Gdy oś czasu ma ustawioną wysokość, ścieżki, które się nie mieszczą, przewija się w pionie.
 
-**Eksport** (przełącznik „Edycja | Eksport” u góry)
+**Eksport** (przełącznik „Montaż | Eksport” u góry; nowy układ od 0.2.0-beta)
 
-- „Eksportuj jako”: „Jeden plik” – cała sekwencja; „Każdy klip osobno” – każdy klip jako osobny plik o nazwie sekwencji
-  z dopiskiem `_01`, `_02`… (w sekwencji z podziałem decydują klipy pierwszego zajętego boksu).
-- Nazwę każdego pliku można zmienić na liście „Pliki do wyeksportowania”: kliknij nazwę, wpisz własną, `Enter`.
-  Pusta nazwa przywraca automatyczną.
-- „Ta sekwencja” albo „Wszystkie”.
+- Trzy kolumny i pasek na dole. **Po lewej**: „Sekwencje” – lista z miniaturą i długością; zaznaczone pola trafiają
+  do eksportu (dopóki niczego nie zaznaczysz, eksportuje się sekwencja widoczna w podglądzie; „Zaznacz wszystkie”
+  zaznacza wszystkie), kliknięcie nazwy pokazuje sekwencję w podglądzie. Pod listą „Eksportuj jako” i „Pliki do
+  wyeksportowania” (nazwa, długość, szacowany rozmiar, stan). **W środku**: „Ustawienia eksportu” – nazwa pliku
+  sekwencji z podglądu, folder (kliknięcie zmienia folder), preset (obok ikona zapisu własnego presetu), format i
+  grupy „Obraz”, „Jakość i rozmiar pliku”, „Dźwięk”, „Napisy” (tylko gdy w projekcie są napisy). **Po prawej**:
+  podgląd sekwencji (ten sam obraz co na „Montażu”), pasek czasu z zakresem eksportu, „Zakres” („Cała sekwencja”
+  albo „Zakres eksportu { }”), przyciski `{` (początek zakresu, `I`), klatka wstecz, odtwarzanie (`Spacja`), klatka
+  naprzód, `}` (koniec zakresu, `O`), powiększenie i pełny ekran (`Esc` wraca); pod spodem „Źródło” (rozmiar i FPS
+  sekwencji, częstotliwość i kanały dźwięku pierwszego pliku) i „Plik wynikowy” (format, kodek, rozmiar, FPS; dźwięk
+  zawsze 48 kHz stereo). **Na dole**: liczba plików, łączny czas i rozmiar, postęp eksportu, „Wróć do montażu”,
+  „Eksportuj”.
+- „Eksportuj jako”: „Jeden plik na sekwencję” – cała sekwencja (albo jej zakres { }); „Każdy klip osobno” – każdy klip
+  jako osobny plik o nazwie sekwencji z dopiskiem `_01`, `_02`… (w sekwencji z podziałem decydują klipy pierwszego
+  zajętego boksu; zakres nie działa).
+- Nazwę każdego pliku można zmienić na liście „Pliki do wyeksportowania” (albo w polu „Nazwa pliku” dla sekwencji z
+  podglądu): kliknij nazwę, wpisz własną, `Enter`. Pusta nazwa przywraca automatyczną.
+- Zakres { } jest osobny dla każdej sekwencji i działa także, gdy eksportujesz kilka sekwencji naraz. „Cała
+  sekwencja” na liście „Zakres” eksportuje całość, a znaczniki { } zostają na osi czasu.
 - Presety w grupach: Ogólne, Jakość (wysoki / średni / niski bitrate: 16 / 8 / 3 Mb/s), Sam dźwięk oraz
   Social media i internet:
   Discord bez Nitro (do 20 MB), Discord Nitro Basic (do 50 MB), Discord Nitro (do 500 MB), WhatsApp – wideo
@@ -464,13 +481,13 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   opis limitu; przy X program ostrzega, gdy plik jest dłuższy niż 2:20. Limity sprawdzone 15.11.2026 –
   serwisy je zmieniają, więc w razie odrzucenia pliku warto sprawdzić aktualny limit.
 - Bitrate wideo: automatyczny albo własny (suwak i pole w Mb/s). W obu przypadkach widać szacowany rozmiar:
-  na minutę (pod polem „Bitrate wideo”), każdego pliku (kolumna „Rozmiar”) i łączny (nad przyciskiem
-  „Eksportuj”). Przy własnym bitrate rozmiar wynika z ustawienia. Przy automatycznym jest to szacunek:
+  pod „Bitrate” dużym napisem „Około …” – rozmiar tego, co powstanie (przy kilku plikach łącznie i największy plik), a
+  pod nim mniejszym rozmiar na minutę; poza tym przy każdym pliku na liście „Pliki do wyeksportowania” i na dole strony. Przy własnym bitrate rozmiar wynika z ustawienia. Przy automatycznym jest to szacunek:
   rozmiar zależy od obrazu (ruch, szczegóły), więc program liczy go z tego, ile bitów na piksel klatki zajęły
   poprzednie eksporty z automatycznym bitrate, i poprawia tę liczbę po każdym takim eksporcie (przed pierwszym
   eksportem: 0,1 bita na piksel dla MP4). Rzeczywisty plik może się różnić o kilkadziesiąt procent, zwłaszcza
   gdy film jest inny niż poprzednie. Dźwięk do 320 kb/s.
-- **Kodowanie** (MP4): „Karta graficzna, gdy jest” (domyślnie; NVIDIA NVENC, kilka razy szybciej) albo
+- **Kodowanie** (MP4): „Karta graficzna, gdy jest dostępna” (domyślnie; NVIDIA NVENC, kilka razy szybciej) albo
   „Procesor”. Z limitem rozmiaru pierwsza próba też idzie na kartę; gdy plik nie zmieści się w limicie, eksport
   powtarza się na procesorze („Opcje” → „Eksport” → „Mały limit rozmiaru: koduj dokładniej, ale wolniej” pozwala
   małe limity od razu kodować na procesorze). Gdy karta odmówi, ten sam plik koduje procesor (wpis w logach). Kopie podglądu („1/2”, „1/4”) też
@@ -496,9 +513,16 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   „Zmień folder” przenosi cały cache do wskazanego folderu (program zakłada w nim własny folder `ClipSnapper-cache`
   i przed przeniesieniem na inny dysk sprawdza, czy jest tam dość miejsca); „Folder domyślny” przenosi go z powrotem.
 - „Opcje” → „Cache”: zajęte miejsce (kopie wideo i dane okien osobno), „Rozmiar kopii podglądu” (standardowa 540p – do około 0,45 GB na godzinę nagrania, mała 360p –
-  do około 0,25 GB), limit rozmiaru (po przekroczeniu znikają najdawniej używane), „Pokaż folder” i „Wyczyść”.
+  do około 0,25 GB), „Limit rozmiaru” (domyślnie 20 GB; szczegóły niżej), „Pokaż folder” i „Wyczyść”.
   Czyszczenie zostawia kopie plików otwartych teraz w projekcie (okno podaje, ile zajmują); dane okien
   znikają przy następnym uruchomieniu programów. Pliki nieużywane od 14 dni znikają same.
+- **Limit cache** (od 0.2.0-beta domyślnie 20 GB; do wyboru 1, 2, 5, 10, 20 GB i „Bez limitu”). Program sprawdza go
+  przy starcie i po każdej przygotowanej kopii. Po przekroczeniu sam usuwa najdawniej używane kopie podglądu (w logu:
+  `size limit … removed N least recently used files`); gdy usunięta kopia znów będzie potrzebna, program zrobi ją od
+  nowa (to chwilę trwa). Kopii plików otwartych w projekcie nie usuwa, więc cache może być większy niż limit. Wtedy karta „Cache” pokazuje ostrzeżenie: zwiększ limit albo
+  przenieś cache na większy dysk („Zmień folder”). Zwykle nie trzeba nic robić. Kto wcześniej sam wybrał „Bez limitu”,
+  zostaje bez limitu; kto niczego nie wybierał, przy pierwszym uruchomieniu 0.2.0 dostaje limit 20 GB (starsze kopie
+  ponad 20 GB znikną).
 - Kopia podglądu nie zależy od nazwy ani folderu pliku – przeniesiony lub przemianowany plik wczytuje
   się od razu. Usunięcie pliku z projektu i zamknięcie programu przerywają tworzenie kopii
   (ffmpeg nie zostaje w tle), a niedokończone pliki są sprzątane.
@@ -508,6 +532,59 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.2.0-beta – nowy folder `mimban_process_beta_0.2.0`, nowa strona eksportu, karta „Sekwencja”
+jak „Klip” (19.12, 18:03), oraz wszystko z niewydanej 0.1.13 (lista zmian od nowa, 15:08; cache, język, teksty, 15:27):
+- **Okno eksportu** w trzech kolumnach z paskiem na dole (opis wyżej, „Eksport”). Nowe: eksport kilku zaznaczonych
+  sekwencji naraz (zamiast „Ta sekwencja / Wszystkie”), osobny zakres { } każdej sekwencji (wcześniej zakres działał
+  tylko przy eksporcie jednej sekwencji), podgląd z paskiem i przyciskami zakresu, opis źródła i pliku wynikowego,
+  „Wróć do montażu”. Projekt zapisany z „Wszystkie” ma zaznaczone wszystkie sekwencje.
+- **Karta „Sekwencja”** ułożona jak „Klip”: etykieta po lewej, wartość po prawej („Format”, „Rozmiar”, „Dopasuj obraz”,
+  „Klatki/s (FPS)”, „Podział kadru”, „Znaczniki”). **Szerokość i wysokość kadru** zawsze widoczne, jak „Pozycja”:
+  niebieskie liczby do przeciągania w bok (z `Shift` szybciej, z `Ctrl` wolniej) albo do wpisania; przeciągnięcie to
+  jeden krok cofania; rozmiar spoza listy pokazuje „Format: Własny…”.
+- **Bezpieczne strefy**: przełącznik i ikony aplikacji, tylko przy kadrze 9:16 (opis wyżej).
+- **Puste „Napisy”**: 10 px między przyciskami (było 6).
+- **Skaczący obraz** („czasami jak przeklikuję między opcjami to dziwnie przeskakuje klatka na obrazie”): znaleziona
+  przyczyna – sprawdzona w kodzie i odtworzona w teście (stan podglądu ustawiony jak po kopii zrobionej w tle); czy
+  była jedyna, pokaże dalsza praca. W filmie z rzadkimi klatkami kluczowymi (jak w logu z 19.12: co 3,3 s,
+  z kopią 960×540 30 kl./s do przewijania) obraz zatrzymany, który pokazał już dokładną klatkę oryginału, po
+  kliknięciu przerysowującym podgląd (np. zakładka „Klip”, która zaznacza klip pod kursorem) pokazywał na 0,2 s klatkę
+  kopii – mniejszą i z siatki 30 kl./s, czyli czasem wcześniejszą – a potem znów oryginał. Teraz program pamięta,
+  że dokładny obraz tego miejsca już jest na ekranie, i go zostawia; kopia pojawia się tylko przy przesuwaniu kursora.
+- **Pliki źródłowe:** program zapamiętuje częstotliwość i kanały dźwięku (z analizy ffmpeg) – dla opisu „Źródło”.
+- **Poprawki po pierwszym uruchomieniu 0.2.0 (19.12, 20:18–20:21):** listy „Format” i „Klatki/s (FPS)” w karcie
+  „Sekwencja” dochodziły do krawędzi panelu albo wychodziły poza nią (zrzut użytkownika; w teście przy oknie
+  1684 px) – teraz mieszczą się przy każdej szerokości panelu i mają
+  wysokość jak w „Klip”; pierwsza pozycja listy klatek to „Auto (…)” (było „Automatycznie (…)”, nie mieściło się).
+  Kodowanie: „Karta graficzna, gdy jest dostępna”. Szacunek rozmiaru pod „Bitrate”: duże „Około …” dla pliku (plików),
+  który powstanie, zamiast „Szacunek: około … na minutę”. Podpowiedź przy cichym klipie: „„Wyrównaj” podgłośni ten klip
+  – w podglądzie i w eksporcie.” Lista zmian w programie: tylko zmiany, które użytkownik odczuje (bez porównań z innymi
+  programami i bez drobiazgów porządkowych); test `TestChangelog` odrzuca takie porównania.
+- **Cała lista zmian napisana od nowa** według [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) i
+  [Common Changelog](https://common-changelog.org/): każda wersja ma datę w formacie RRRR-MM-DD i zmiany w grupach
+  w kolejności Common Changelog – „Zmieniono”, „Dodano”, „Usunięto”, „Poprawiono” (EN: Changed, Added, Removed,
+  Fixed); jedna zmiana = jedno krótkie zdanie zaczynające się od czasownika (po angielsku w trybie rozkazującym:
+  „Add…”, „Fix…”); szczegóły techniczne są tylko w tej instrukcji. Pierwsza wersja ma jednozdaniową notkę
+  („Pierwsza wersja beta.”). Wpisy tylko o logu zostały, ale skrócone do jednego zdania.
+- **Odstępy w oknie:** między punktami 8 px, nagłówek grupy z odstępem nad sobą, wersje oddzielone linią i odstępem;
+  interlinia 1,55. Dotyczy „Opcje” → „Aktualizacje” → „Lista zmian” i pytania o pobranie nowej wersji.
+- **Data 0.1.12:** 2026-12-19 (dzień publikacji) zamiast 2026-12-17.
+- **Zgodność wstecz:** plik aktualizacji (`update.json`) ma przy każdej wersji grupy (`groups`) i – dla wersji
+  0.1.3–0.1.12, które czytają tylko płaską listę – te same zmiany jako zwykłą listę (`pl`, `en`). Starsza wersja pokaże
+  więc pytanie o 0.2.0 jak dotąd, bez nagłówków grup. `CHANGELOG.md` w repozytorium: format Common Changelog
+  (`## WERSJA - DATA`, `### Changed` …).
+- **Limit cache domyślnie 20 GB** zamiast „Bez limitu” (opis działania w części o cache). Wiersz „Limit rozmiaru”
+  mówi, co się dzieje po przekroczeniu; gdy same kopie otwartych plików są większe niż limit, karta ostrzega na
+  czerwono i mówi, co zrobić.
+- **Język programu jako lista** zamiast przycisków – zmieszczą się kolejne języki.
+- **„O programie”:** tytuł karty „Mimban Clip Snapper”.
+- **Przegląd tekstów (UX writing):** opisy po najechaniu i opisy ustawień mówią, czego dotyczą, co robią i co
+  zmieniają, np. „Nadpisywanie: przeciągnięty klip zastępuje to, co leży pod nim (B)” (było „Przeciągany klip ucina
+  inne”), „Wróć do całego pliku” (było „Usuń początek i koniec zakresu”), „Sortuj pliki”, „Widok: lista”, opisy pól
+  z liczbami (co znaczy 0 i 100, w jakich jednostkach), karta „Panele”: „Program zapamiętuje rozmiary paneli. Żeby je
+  zmienić, przeciągnij krawędź między dwoma panelami.”, przycisk „Przywróć domyślne”, karta „Cache”: co w niej jest
+  i co daje każde ustawienie. Brakujące tłumaczenie „Opcje” → „Options”.
 
 Clip Snapper 0.1.12-beta – cichy film (17.12: „dałem to na 100% i nadal było za cicho”):
 - **Przyczyna.** Film z logu ma około −23 LUFS (zmierzone z dźwięku podglądu; szczyty do −6 dBFS), typowe filmy około
@@ -531,7 +608,7 @@ Clip Snapper 0.1.12-beta – cichy film (17.12: „dałem to na 100% i nadal by�
   (`nv12` dla 8 bitów; `p010le`, a gdy nie przejdzie – `p016le` dla 10 bitów), a wyniki zapisane przez wcześniejszy
   pomiar (`decoding.json`) są mierzone od nowa. Wynik w logu: `decoding … on this computer: … – preview copies use …`.
 - **„1/2” i „1/4” bez zbędnych kopii (logi z 18.12).** Plik, który karta graficzna dekoduje, gra przy tych jakościach
-  z oryginału – jak rozdzielczość odtwarzania w Premiere, niższa jakość nie jest powodem do robienia kopii. Dotąd
+  z oryginału – niższa jakość nie jest powodem do robienia kopii. Dotąd
   nagranie z gry 56 kl./s grało przy „1/2” z kopii 540p w 30 kl./s, choć karta odtwarzała oryginał bez spóźnionej
   klatki, a na słabszym komputerze kopia dwugodzinnego filmu zajęła procesor na 10 minut. Kopia powstaje: gdy oryginał
   nie nadąża (dwa razy po 5 s z ponad 35% klatek spóźnionych – od razu, z komunikatem „Podgląd przechodzi na lżejszą
@@ -567,7 +644,7 @@ Clip Snapper 0.1.11-beta – obraz wkrótce po kliknięciu w długim pliku (log 
 - **Porządki w kodzie.** Usunięty nieużywany kod (m.in. martwe liczenie dawnego ustawienia „clipProxyMode”, które od
   3.0.2 nic nie zmieniało), zdublowane wpisy tłumaczenia; angielskie komunikaty o dodawaniu plików odsyłają do
   przycisku „Add files” (było „Add”).
-- **Obraz prosto z filmu (bez czekania na kopię).** Plik, którego okno nie odtwarza samo (HEVC na komputerze bez rozszerzenia Windows, MKV, AVI…), był dotąd odtwarzany tylko tam, gdzie powstała już jego kopia podglądu; w innych miejscach podgląd czekał. Teraz ffmpeg programu dekoduje oryginał od miejsca kursora i podaje klatki do okna na bieżąco (surowe piksele YUV 4:2:0 przez połączenie lokalne, `/media/<id>/live`), jak w Premiere i FilmCraft. Pomiar na tym samym materiale (HEVC 10-bit 1080p): dekodowanie samo jest kilka razy szybsze niż odtwarzanie, więc obraz nadąża także tam, gdzie kopia powstaje wolno. Okno nie wymaga żadnych rozszerzeń.
+- **Obraz prosto z filmu (bez czekania na kopię).** Plik, którego okno nie odtwarza samo (HEVC na komputerze bez rozszerzenia Windows, MKV, AVI…), był dotąd odtwarzany tylko tam, gdzie powstała już jego kopia podglądu; w innych miejscach podgląd czekał. Teraz ffmpeg programu dekoduje oryginał od miejsca kursora i podaje klatki do okna na bieżąco (surowe piksele YUV 4:2:0 przez połączenie lokalne, `/media/<id>/live`). Pomiar na tym samym materiale (HEVC 10-bit 1080p): dekodowanie samo jest kilka razy szybsze niż odtwarzanie, więc obraz nadąża także tam, gdzie kopia powstaje wolno. Okno nie wymaga żadnych rozszerzeń.
 - **„Źródło” prosto z filmu.** Plik bez gotowej kopii pokazywał w „Źródle” tylko „Przygotowuję płynny podgląd… N%” – do złożenia całej kopii. Teraz obraz jest od razu (płótno nad odtwarzaczem, osobny port lokalny, żeby nie zajmować połączeń ścieżek), dźwięk z dźwięku podglądu, czas według zegara dźwięku; zakres, klatka po klatce i `Home` / `End` działają jak dotąd. Gdy kopia powstanie, odtwarzacz przejmuje plik w tym samym miejscu.
 - **Gotowe klatki w miejscu kursora.** Gdy kursor stoi, dekodowanie zatrzymuje się kilka dziesiątych sekundy za kursorem i czeka (ffmpeg nie zajmuje wtedy procesora). „Odtwórz”, wznowienie po pauzie i następna klatka nie czekają na nowy start ffmpeg i dekodowanie od klatki kluczowej. W jakości „Pełna” w pauzie po pierwszym obrazie przychodzi ten sam kadr w pełnym rozmiarze.
 - **Log obrazu prosto z filmu.** `played straight from the film: N pictures WxH from T s (… of the film given in … s), the first one after N ms, decoded on the processor|graphics card (…)`; co minutę: `pictures straight from the film in the last minute: N of a standing film (… ms each on average, the longest … ms), N keyframes while the cursor moved`; w oknie co 30 s: starty odtwarzania z czasem do pierwszego obrazu (mediana i najdłuższy), klatki spóźnione, ponowne starty dla nadrobienia.
@@ -893,7 +970,7 @@ Clip Snapper 5.0.4 – dopasowywanie klipów i praca na osi czasu (wnioski z log
 - Po przesunięciu klipu klawiszami komunikat mówi, o ile klatek i gdzie jest teraz początek.
 - „Skala” i „Szerokość” zmieniają się strzałkami co 0,1% (było 0,5%).
 
-Clip Snapper 5.0.3 – ścieżki jak w Premiere:
+Clip Snapper 5.0.3 – ścieżki:
 - Ścieżki wideo rosną w górę: V2 leży nad V1, V3 nad V2, a nowa ścieżka wideo pojawia się na górze. Wcześniej
   V2 była pod V1 na osi czasu, a w obrazie nad nią (jej krycie i ułożenie zmieniały to, co widać z V1) – łatwo
   było się pogubić. Teraz kolejność na osi czasu jest tą samą kolejnością warstw, co w obrazie.
@@ -1115,7 +1192,7 @@ Clip Snapper 4.0.0 (folder `mimban_process_v7`; Audio i Video Batch Processor be
   - **Eksport napisów:** libass dostaje folder tylko z użytymi czcionkami (dotąd czytał cały folder czcionek Windows
     przy każdym eksporcie i wpisywał do logu ostrzeżenie o każdej starej czcionce .fon – kilkadziesiąt wierszy na eksport).
     Z logu eksportu zniknęły też ostrzeżenia bez znaczenia dla wyniku.
-- Clip Snapper 3.2.0 – **czcionki jak w Premiere Pro** (napisy i ramki tekstowe): lista wszystkich rodzin z próbką
+- Clip Snapper 3.2.0 – **lista czcionek** (napisy i ramki tekstowe): lista wszystkich rodzin z próbką
   w każdej czcionce, rozwijana do stylów, z szukaniem i ulubionymi; w napisach nowe pole „Styl” (dotąd tylko
   pogrubienie); przełączniki tekstu (pogrubienie, kursywa, wersaliki, kapitaliki, indeks górny i dolny,
   podkreślenie), odstęp liter, kerning, interlinia napisów. Wszystkie napisy w eksporcie rysuje teraz libass –
@@ -1337,7 +1414,7 @@ Clip Snapper 4.0.0 (folder `mimban_process_v7`; Audio i Video Batch Processor be
   przytrzymywana, gdy źródło kończy się o ułamek klatki wcześniej).
 
 - Clip Snapper 1.5.0 (poprawka w ramach v4): usuwanie cięcia, które niczego nie przesunęło (znacznik
-  + `Delete`, klip znowu w całości – jak „Join Through Edits” w Premiere); ścieżki wideo i audio
+  + `Delete`, klip znowu w całości); ścieżki wideo i audio
   dodawane osobno („+” → Wideo + audio / Tylko wideo / Tylko audio), do 4 każdego rodzaju.
 
 - Wszystkie programy: panel „Opcje” z wyborem języka (Polski / English).
@@ -1384,6 +1461,11 @@ komunikat błędu, podsumowanie każdej konwersji, błędy interfejsu oraz ślad
 pobocznych). Na początku: czasy etapów startu i uwaga, gdy poprzednia sesja nie zamknęła się poprawnie; na końcu:
 podsumowanie sesji. Szybkie szukanie problemów: wyszukaj `ERROR`, `WARN`, `FAILED`, `USER MARK` (znacznik
 z `Ctrl`+`Shift`+`M` w Clip Snapperze) albo `previous session`.
+
+**Tryb debugowania** („Opcje” → „Logi” → „Tryb debugowania”) jest **domyślnie wyłączony** – nowa instalacja i nowy folder
+zaczynają bez niego (sprawdza to test `t_c2dbg.py`). Włączony dopisuje do logu wiersze `act …` (kliknięcia, zmiany pól)
+i pokazuje znacznik „Debug” w górnym pasku. Ustawienie jest zapisane w `%LOCALAPPDATA%\Mimban\settings.json`, wspólnym
+dla wszystkich folderów programu – kto go kiedyś włączył, ma go włączonego także w nowym folderze, dopóki go nie wyłączy.
 
 ## Wymagania
 
