@@ -2,523 +2,1327 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.1.12-beta",
-      "date": "2026-12-17",
+      "version": "0.2.0-beta",
+      "date": "2026-12-19",
       "notes": [
-        "Zmieniono „Wyrównaj głośność” (menu klipu, właściwości dźwięku): klip dostaje poziom filmów z internetu (około −14 LUFS, do 400%). Jeden głośny moment w pliku już tego nie blokuje – przyciszy go ogranicznik. Właściwości klipu → Dźwięk.",
-        "Dodano ogranicznik na wyjściu podglądu i eksportu: dźwięk, który przekroczyłby pełną skalę (klip podgłośniony, kilka ścieżek naraz), jest na chwilę przyciszany zamiast przesterować. Poniżej pełnej skali nic nie zmienia.",
-        "Dodano podpowiedź przy cichym klipie: gdy odtwarzany klip jest dużo cichszy niż typowe filmy (poniżej około −20 LUFS), raz na plik pojawia się powiadomienie z przyciskiem „Wyrównaj”. Oś czasu → odtwarzanie.",
-        "Zmieniono pomiar głośności: liczony raz na plik z gotowego dźwięku podglądu, więc długi plik mierzy się w kilka sekund zamiast kilku minut.",
-        "Poprawiono pomiar dekodowania na karcie graficznej: każdy sposób odrzucał klatki w złym formacie, więc kopie podglądu robił zawsze procesor (log z 18.12, GTX 960, HEVC 10-bit). Wcześniejsze wyniki pomiaru są mierzone od nowa.",
-        "Zmieniono jakość podglądu „1/2” i „1/4”: plik, który karta graficzna dekoduje i odtwarza płynnie, gra z oryginału, bez robienia kopii. Kopia powstaje, gdy oryginał nie nadąża – wtedy od razu. Pod podglądem → lista jakości.",
-        "Poprawiono zamawianie kopii podglądu: plik nie jest już sprawdzany i opisywany w logu drugi raz."
+        "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+        "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
+        "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
+        "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian.",
+        "Dodano opis, co się dzieje po przekroczeniu limitu cache, i ostrzeżenie, gdy kopie otwartych plików są większe niż limit.",
+        "Dodano eksport kilku zaznaczonych sekwencji naraz, każdej z jej własnym zakresem { }.",
+        "Dodano na stronie eksportu podgląd sekwencji oraz opis źródła i pliku, który powstanie.",
+        "Poprawiono przeskakiwanie obrazu w podglądzie po kliknięciu w inną kartę albo opcję."
       ],
       "notes_en": [
-        "Changed “Even out loudness” (clip menu, sound properties): the clip gets the level of films on the internet (about −14 LUFS, up to 400%). One loud moment in the file no longer blocks it – the limiter turns it down. Clip properties → Sound.",
-        "Added a limiter at the output of the preview and the export: sound that would go over full scale (a clip turned up, several tracks at once) is turned down for a moment instead of distorting. Below full scale it changes nothing.",
-        "Added a hint for a quiet clip: when the clip playing is much quieter than typical films (below about −20 LUFS), a notice with an “Even out” button appears once per file. Timeline → playback.",
-        "Changed the loudness measurement: it is counted once per file from the preview sound already made, so a long file is measured in seconds instead of minutes.",
-        "Fixed the measurement of decoding on the graphics card: every interface was turned down over the format of the frames, so preview copies were always made on the processor (log of 18.12, GTX 960, HEVC 10-bit). Earlier results are measured again.",
-        "Changed the “1/2” and “1/4” preview quality: a file the graphics card decodes and plays smoothly plays from the original, with no copy made. A copy is made when the original does not keep up – then at once. Under the preview → quality list.",
-        "Fixed asking for a preview copy: the file is no longer read and described in the log a second time."
+        "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+        "Turn the frame width and height into numbers you can drag, like Position",
+        "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
+        "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is",
+        "Add a note on what happens over the cache limit and a warning when open files alone exceed it",
+        "Add export of several ticked sequences at once, each with its own { } range",
+        "Add a preview of the sequence and a summary of the source and the output file to the export page",
+        "Fix the preview picture jumping after a click on another tab or option"
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "59d5644c75e2b2e66113215314892a8cac45847de32bf3b264070c71a1c21334",
-      "size": 10829824,
+      "sha256": "7bdc1d7a54a15ba58b3e57282dbf54ebe7efcec44e1216bd3644f6583c771c5a",
+      "size": 10875392,
       "changes": [
         {
-          "version": "0.1.12-beta",
-          "date": "2026-12-17",
+          "version": "0.2.0-beta",
+          "date": "2026-12-19",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+                "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
+                "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
+                "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian."
+              ],
+              "en": [
+                "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+                "Turn the frame width and height into numbers you can drag, like Position",
+                "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
+                "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano opis, co się dzieje po przekroczeniu limitu cache, i ostrzeżenie, gdy kopie otwartych plików są większe niż limit.",
+                "Dodano eksport kilku zaznaczonych sekwencji naraz, każdej z jej własnym zakresem { }.",
+                "Dodano na stronie eksportu podgląd sekwencji oraz opis źródła i pliku, który powstanie."
+              ],
+              "en": [
+                "Add a note on what happens over the cache limit and a warning when open files alone exceed it",
+                "Add export of several ticked sequences at once, each with its own { } range",
+                "Add a preview of the sequence and a summary of the source and the output file to the export page"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono przeskakiwanie obrazu w podglądzie po kliknięciu w inną kartę albo opcję."
+              ],
+              "en": [
+                "Fix the preview picture jumping after a click on another tab or option"
+              ]
+            }
+          ],
           "pl": [
-            "Zmieniono „Wyrównaj głośność” (menu klipu, właściwości dźwięku): klip dostaje poziom filmów z internetu (około −14 LUFS, do 400%). Jeden głośny moment w pliku już tego nie blokuje – przyciszy go ogranicznik. Właściwości klipu → Dźwięk.",
-            "Dodano ogranicznik na wyjściu podglądu i eksportu: dźwięk, który przekroczyłby pełną skalę (klip podgłośniony, kilka ścieżek naraz), jest na chwilę przyciszany zamiast przesterować. Poniżej pełnej skali nic nie zmienia.",
-            "Dodano podpowiedź przy cichym klipie: gdy odtwarzany klip jest dużo cichszy niż typowe filmy (poniżej około −20 LUFS), raz na plik pojawia się powiadomienie z przyciskiem „Wyrównaj”. Oś czasu → odtwarzanie.",
-            "Zmieniono pomiar głośności: liczony raz na plik z gotowego dźwięku podglądu, więc długi plik mierzy się w kilka sekund zamiast kilku minut.",
-            "Poprawiono pomiar dekodowania na karcie graficznej: każdy sposób odrzucał klatki w złym formacie, więc kopie podglądu robił zawsze procesor (log z 18.12, GTX 960, HEVC 10-bit). Wcześniejsze wyniki pomiaru są mierzone od nowa.",
-            "Zmieniono jakość podglądu „1/2” i „1/4”: plik, który karta graficzna dekoduje i odtwarza płynnie, gra z oryginału, bez robienia kopii. Kopia powstaje, gdy oryginał nie nadąża – wtedy od razu. Pod podglądem → lista jakości.",
-            "Poprawiono zamawianie kopii podglądu: plik nie jest już sprawdzany i opisywany w logu drugi raz."
+            "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+            "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
+            "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
+            "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian.",
+            "Dodano opis, co się dzieje po przekroczeniu limitu cache, i ostrzeżenie, gdy kopie otwartych plików są większe niż limit.",
+            "Dodano eksport kilku zaznaczonych sekwencji naraz, każdej z jej własnym zakresem { }.",
+            "Dodano na stronie eksportu podgląd sekwencji oraz opis źródła i pliku, który powstanie.",
+            "Poprawiono przeskakiwanie obrazu w podglądzie po kliknięciu w inną kartę albo opcję."
           ],
           "en": [
-            "Changed “Even out loudness” (clip menu, sound properties): the clip gets the level of films on the internet (about −14 LUFS, up to 400%). One loud moment in the file no longer blocks it – the limiter turns it down. Clip properties → Sound.",
-            "Added a limiter at the output of the preview and the export: sound that would go over full scale (a clip turned up, several tracks at once) is turned down for a moment instead of distorting. Below full scale it changes nothing.",
-            "Added a hint for a quiet clip: when the clip playing is much quieter than typical films (below about −20 LUFS), a notice with an “Even out” button appears once per file. Timeline → playback.",
-            "Changed the loudness measurement: it is counted once per file from the preview sound already made, so a long file is measured in seconds instead of minutes.",
-            "Fixed the measurement of decoding on the graphics card: every interface was turned down over the format of the frames, so preview copies were always made on the processor (log of 18.12, GTX 960, HEVC 10-bit). Earlier results are measured again.",
-            "Changed the “1/2” and “1/4” preview quality: a file the graphics card decodes and plays smoothly plays from the original, with no copy made. A copy is made when the original does not keep up – then at once. Under the preview → quality list.",
-            "Fixed asking for a preview copy: the file is no longer read and described in the log a second time."
+            "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+            "Turn the frame width and height into numbers you can drag, like Position",
+            "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
+            "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is",
+            "Add a note on what happens over the cache limit and a warning when open files alone exceed it",
+            "Add export of several ticked sequences at once, each with its own { } range",
+            "Add a preview of the sequence and a summary of the source and the output file to the export page",
+            "Fix the preview picture jumping after a click on another tab or option"
+          ]
+        },
+        {
+          "version": "0.1.12-beta",
+          "date": "2026-12-19",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono jakość podglądu „1/2” i „1/4”: gdy karta nadąża, gra oryginał, a kopia powstaje tylko w razie potrzeby.",
+                "Przyspieszono pomiar głośności długich plików – trwa sekundy zamiast minut."
+              ],
+              "en": [
+                "Play the original at “1/2” and “1/4” preview quality when the graphics card keeps up, and make a copy only when needed",
+                "Measure the loudness of long files in seconds instead of minutes"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano ogranicznik dźwięku w podglądzie i eksporcie, który nie pozwala głośnym momentom przesterować.",
+                "Dodano podpowiedź z przyciskiem „Wyrównaj”, gdy odtwarzany klip jest bardzo cichy."
+              ],
+              "en": [
+                "Add a limiter to the preview and export that keeps loud moments from distorting",
+                "Add a hint with an Even out button when the clip being played is very quiet"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono „Wyrównaj głośność”: za słabo podgłaśniał ciche klipy, teraz podgłaśnia do 400%.",
+                "Poprawiono dekodowanie kopii podglądu na karcie graficznej – dotąd zawsze robił je procesor.",
+                "Poprawiono podwójne sprawdzanie pliku, gdy podgląd zamawia jego kopię."
+              ],
+              "en": [
+                "Fix Even out loudness turning quiet clips up too little; it now goes up to 400%",
+                "Fix decoding of preview copies on the graphics card, which always fell back to the processor",
+                "Fix a file being read twice when the preview asks for its copy"
+              ]
+            }
+          ],
+          "pl": [
+            "Zmieniono jakość podglądu „1/2” i „1/4”: gdy karta nadąża, gra oryginał, a kopia powstaje tylko w razie potrzeby.",
+            "Przyspieszono pomiar głośności długich plików – trwa sekundy zamiast minut.",
+            "Dodano ogranicznik dźwięku w podglądzie i eksporcie, który nie pozwala głośnym momentom przesterować.",
+            "Dodano podpowiedź z przyciskiem „Wyrównaj”, gdy odtwarzany klip jest bardzo cichy.",
+            "Poprawiono „Wyrównaj głośność”: za słabo podgłaśniał ciche klipy, teraz podgłaśnia do 400%.",
+            "Poprawiono dekodowanie kopii podglądu na karcie graficznej – dotąd zawsze robił je procesor.",
+            "Poprawiono podwójne sprawdzanie pliku, gdy podgląd zamawia jego kopię."
+          ],
+          "en": [
+            "Play the original at “1/2” and “1/4” preview quality when the graphics card keeps up, and make a copy only when needed",
+            "Measure the loudness of long files in seconds instead of minutes",
+            "Add a limiter to the preview and export that keeps loud moments from distorting",
+            "Add a hint with an Even out button when the clip being played is very quiet",
+            "Fix Even out loudness turning quiet clips up too little; it now goes up to 400%",
+            "Fix decoding of preview copies on the graphics card, which always fell back to the processor",
+            "Fix a file being read twice when the preview asks for its copy"
           ]
         },
         {
           "version": "0.1.11-beta",
           "date": "2026-12-17",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono domyślną głośność podglądu z 80% na 100% – eksport bez zmian.",
+                "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po 2 s, więc po skoku w inne miejsce obraz jest szybciej.",
+                "Przyspieszono start odtwarzania pliku bez kopii podglądu – kolejne klatki są gotowe zawczasu.",
+                "Przyspieszono „Zaznacz wszystko” i przesuwanie wielu klipów naraz.",
+                "Zmieniono kolejność pracy w tle: miniatury na osi czasu nie spowalniają kopii podglądu.",
+                "Zmieniono zapis projektu i ustawień: awaria ani zanik prądu nie zostawią pustego ani uciętego pliku.",
+                "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z nim, także po awarii."
+              ],
+              "en": [
+                "Set the default preview volume to 100% instead of 80% (the export is not affected)",
+                "Make preview copies of long files in 2-second pieces so the picture comes sooner after a jump",
+                "Start playing a file without a preview copy at once by preparing the next frames in advance",
+                "Speed up “Select all” and moving many clips at once",
+                "Make timeline thumbnails wait so they don’t slow down preview copies",
+                "Save projects and settings so that a crash or power cut never leaves an empty or cut-off file",
+                "Stop ffmpeg and speech recognition together with the program, also after a crash"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano obraz prosto z filmu: pliki, których okno nie odtwarza (np. HEVC w MKV), grają od razu, bez czekania na kopię.",
+                "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez kopii można od razu oglądać i zaznaczać w nim zakres.",
+                "Dodano pomiar dekodowania: program wybiera szybszy sposób robienia kopii podglądu – kartę graficzną albo procesor."
+              ],
+              "en": [
+                "Show and play files the window can’t decode (e.g. HEVC in MKV) at once, without waiting for a copy",
+                "Let the “Source” preview show, play and mark a range in a file that has no copy yet",
+                "Measure decoding and use the faster way – graphics card or processor – for preview copies"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono angielskie komunikaty o dodawaniu plików – wskazują przycisk „Add files”."
+              ],
+              "en": [
+                "Fix English messages about adding files to point to the “Add files” button"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano obraz prosto z filmu: plik, którego okno nie odtwarza samo (np. HEVC w MKV), pokazuje i odtwarza obraz od razu w każdym miejscu, bez czekania na kopię podglądu. Kopia powstaje dalej w tle. Przesuwany kursor pokazuje po drodze klatki kluczowe. Podgląd sekwencji.",
-            "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez gotowej kopii można od razu oglądać, odtwarzać z dźwiękiem i zaznaczać w nim zakres. Gdy kopia powstanie, podgląd przechodzi na nią w tym samym miejscu.",
-            "Zmieniono start odtwarzania pliku bez kopii: gdy kursor stoi, program ma już gotowe kolejne klatki tego miejsca, więc „Odtwórz”, wznowienie po pauzie i następna klatka działają bez czekania. Podgląd sekwencji i „Źródło”.",
-            "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po około 2 sekundy zamiast 30. Po przejściu w inne miejsce filmu obraz i odtwarzanie są dostępne wkrótce po kliknięciu, bez czekania na cały półminutowy kawałek. Podgląd sekwencji.",
-            "Dodano pomiar dekodowania: przy pierwszym pliku danego rodzaju program sprawdza, czy karta graficzna dekoduje go szybciej niż procesor, i używa szybszego sposobu do kopii podglądu. Wynik pomiaru jest w logu.",
-            "Zmieniono kolejność pracy w tle: miniatury filmu na osi czasu powstają z najniższym priorytetem i nie spowalniają kopii podglądu.",
-            "Rozszerzono log: opis obrazu i dźwięku każdego pliku, szybkość przygotowania kopii podglądu względem długości filmu, czas od kliknięcia do obrazu i obciążenie procesora podczas pracy w tle.",
-            "Zmieniono zapis projektu, ustawień i kopii do odzyskania: dane trafiają najpierw na dysk, a stary plik nigdy nie jest usuwany przed podmianą. Awaria, zanik prądu albo plik chwilowo zablokowany przez antywirusa lub OneDrive nie zostawiają pustego ani uciętego projektu.",
-            "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z programem, także gdy zostanie zamknięty przez Menedżera zadań albo przez błąd. Nie zostają w tle, nie zajmują procesora i nie blokują plików w folderze cache.",
-            "Przyspieszono pracę z dużą liczbą klipów: „Zaznacz wszystko” przy 600 klipach trwa kilka razy krócej, a przesuwanie wielu zaznaczonych klipów – mniej więcej o połowę krócej. Oś czasu.",
-            "Poprawiono angielskie komunikaty o dodawaniu plików: odsyłają do przycisku „Add files”, tak jak jest on podpisany w oknie.",
-            "Zmieniono domyślną głośność podglądu ze 80% na 100%: dźwięk filmu ma ten sam poziom co w pliku i w odtwarzaczach. Zapisana wcześniej głośność jest jednorazowo ustawiana na 100%. Nie wpływa na eksport. Górny pasek okna → suwak głośności."
+            "Zmieniono domyślną głośność podglądu z 80% na 100% – eksport bez zmian.",
+            "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po 2 s, więc po skoku w inne miejsce obraz jest szybciej.",
+            "Przyspieszono start odtwarzania pliku bez kopii podglądu – kolejne klatki są gotowe zawczasu.",
+            "Przyspieszono „Zaznacz wszystko” i przesuwanie wielu klipów naraz.",
+            "Zmieniono kolejność pracy w tle: miniatury na osi czasu nie spowalniają kopii podglądu.",
+            "Zmieniono zapis projektu i ustawień: awaria ani zanik prądu nie zostawią pustego ani uciętego pliku.",
+            "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z nim, także po awarii.",
+            "Dodano obraz prosto z filmu: pliki, których okno nie odtwarza (np. HEVC w MKV), grają od razu, bez czekania na kopię.",
+            "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez kopii można od razu oglądać i zaznaczać w nim zakres.",
+            "Dodano pomiar dekodowania: program wybiera szybszy sposób robienia kopii podglądu – kartę graficzną albo procesor.",
+            "Poprawiono angielskie komunikaty o dodawaniu plików – wskazują przycisk „Add files”."
           ],
           "en": [
-            "Added pictures straight from the film: a file the window does not play by itself (e.g. HEVC in MKV) shows and plays its picture at once at any place, without waiting for the preview copy. The copy goes on being made in the background. A moving cursor shows keyframes on the way. Sequence preview.",
-            "Added pictures straight from the film in the “Źródło” preview: a file without a ready copy can be watched, played with sound and given a range at once. When the copy is ready, the preview moves over to it at the same place.",
-            "Changed the start of playback of a file without a copy: while the cursor stands, the program already has the next frames of the place ready, so “Odtwórz”, resuming after a pause and the next frame work without waiting. Sequence preview and “Źródło”.",
-            "Changed the preview copy of long files: it is made in pieces of about 2 seconds instead of 30. After a jump to another place of the film the picture and playback are available soon after the click, without waiting for a whole half-minute piece. Sequence preview.",
-            "Added a decoding measurement: with the first file of a kind the program checks whether the graphics card decodes it faster than the processor, and uses the faster way for preview copies. The result is in the log.",
-            "Changed the order of background work: the thumbnails of a film on the timeline are made at the lowest priority and do not slow the preview copy down.",
-            "Extended the log: the picture and sound of every file, how fast the preview copy is made compared with the length of the film, the time from a click to the picture, and the processor load during background work.",
-            "Changed saving of the project, the settings and the recovery copy: the data reaches the disk first and the old file is never removed before it is replaced. A crash, a power cut or a file briefly locked by an antivirus or OneDrive no longer leaves an empty or cut-off project.",
-            "Changed closing of the program: ffmpeg and speech recognition end together with the program, also when it is closed by the Task Manager or by an error. They no longer stay in the background, take the processor or lock files in the cache folder.",
-            "Sped up work with many clips: “Select all” with 600 clips takes several times less time, and moving many selected clips about half as long. Timeline.",
-            "Fixed the English messages about adding files: they point to the “Add files” button, as it is labelled in the window.",
-            "Default preview volume changed from 80% to 100%: the sound of a film has the same level as in the file and in players. A volume saved earlier is set to 100% once. Export is not affected. Top bar of the window → volume slider."
+            "Set the default preview volume to 100% instead of 80% (the export is not affected)",
+            "Make preview copies of long files in 2-second pieces so the picture comes sooner after a jump",
+            "Start playing a file without a preview copy at once by preparing the next frames in advance",
+            "Speed up “Select all” and moving many clips at once",
+            "Make timeline thumbnails wait so they don’t slow down preview copies",
+            "Save projects and settings so that a crash or power cut never leaves an empty or cut-off file",
+            "Stop ffmpeg and speech recognition together with the program, also after a crash",
+            "Show and play files the window can’t decode (e.g. HEVC in MKV) at once, without waiting for a copy",
+            "Let the “Source” preview show, play and mark a range in a file that has no copy yet",
+            "Measure decoding and use the faster way – graphics card or processor – for preview copies",
+            "Fix English messages about adding files to point to the “Add files” button"
           ]
         },
         {
           "version": "0.1.10-beta",
           "date": "2026-12-16",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono jakość „Pełna” bez kodowania na karcie: odtwarzanie idzie z kopii podglądu, a pauza pokazuje pełną rozdzielczość.",
+                "Zmieniono kopię w pełnej jakości: powstaje w tle i nie wstrzymuje kopii podglądu innych plików."
+              ],
+              "en": [
+                "At “Full” quality without encoding on the graphics card, play from the preview copy and show full resolution when paused",
+                "Make full-quality copies in the background without holding up preview copies of other files"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono kolejność kopii podglądu: plik widoczny na ekranie ma pierwszeństwo, a kolejny nie czeka na cały poprzedni."
+              ],
+              "en": [
+                "Fix the order of preview copies: the file on screen goes first and the next one no longer waits for the previous one"
+              ]
+            }
+          ],
           "pl": [
-            "Poprawiono kolejność przygotowania kopii podglądu kilku plików: plik pokazywany w podglądzie ma pierwszeństwo, a kopia innego pliku czeka po skończonym kawałku. Dotąd drugi plik czekał, aż kopia pierwszego powstanie w całości. Podgląd sekwencji.",
-            "Zmieniono jakość „Pełna” na komputerze bez kodowania na karcie graficznej: odtwarzanie idzie z kopii podglądu, a w pauzie widać klatkę z filmu w pełnej rozdzielczości. Kopia w pełnej jakości nie powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
-            "Kopia w pełnej jakości (na komputerze z kodowaniem na karcie graficznej) powstaje w tle i nie wstrzymuje kopii podglądu kolejnych plików."
+            "Zmieniono jakość „Pełna” bez kodowania na karcie: odtwarzanie idzie z kopii podglądu, a pauza pokazuje pełną rozdzielczość.",
+            "Zmieniono kopię w pełnej jakości: powstaje w tle i nie wstrzymuje kopii podglądu innych plików.",
+            "Poprawiono kolejność kopii podglądu: plik widoczny na ekranie ma pierwszeństwo, a kolejny nie czeka na cały poprzedni."
           ],
           "en": [
-            "Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.",
-            "“Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.",
-            "The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files."
+            "At “Full” quality without encoding on the graphics card, play from the preview copy and show full resolution when paused",
+            "Make full-quality copies in the background without holding up preview copies of other files",
+            "Fix the order of preview copies: the file on screen goes first and the next one no longer waits for the previous one"
           ]
         },
         {
           "version": "0.1.9-beta",
           "date": "2026-12-15",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono kopię długich plików, których okno nie odtwarza (np. HEVC, MKV): powstaje w kawałkach od kursora i od razu gra.",
+                "Przyspieszono rysowanie wykresu dźwięku na osi czasu."
+              ],
+              "en": [
+                "Make preview copies of long files the window can’t play (e.g. HEVC, MKV) in pieces from the cursor, playable at once",
+                "Speed up drawing the audio waveform on the timeline"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano zatrzymany obraz z filmu tam, gdzie kopii jeszcze nie ma – cięcia można ustawiać zaraz po dodaniu pliku.",
+                "Dodano listę plików rozpoznawania mowy z rozmiarami – oba modele można pobrać naraz i przełączać bez pobierania."
+              ],
+              "en": [
+                "Show a still frame from the file where the preview copy isn’t ready, so cuts can be set right after adding a file",
+                "Add a list of speech recognition downloads with sizes, so both models can be downloaded at once and switched freely"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono przygotowanie nowego pliku: na komputerach z mniej niż 12 wątkami nie czeka już na kopię poprzedniego.",
+                "Poprawiono kopię w pełnej jakości: zatrzymuje się po usunięciu pliku albo zmianie jakości."
+              ],
+              "en": [
+                "Fix new files waiting for the previous file’s copy on computers with fewer than 12 threads",
+                "Fix full-quality copies going on after the file was removed or the quality changed"
+              ]
+            }
+          ],
           "pl": [
-            "Zmieniono przygotowanie kopii podglądu długich plików, których okno nie odtwarza samo (np. HEVC, MKV): kopia powstaje w kawałkach po ok. 30 s, od miejsca kursora, a każdy gotowy kawałek można od razu odtwarzać. Dotąd podgląd był pusty do końca całej kopii. Podgląd sekwencji.",
-            "Dodano zatrzymany obraz dla miejsc filmu, których kawałek kopii podglądu jeszcze nie powstał. Obraz spod kursora jest odczytywany wprost z filmu, więc miejsca cięć można ustawiać od razu po dodaniu pliku. Podgląd sekwencji.",
-            "Poprawiono przygotowanie plików: nowy plik jest odczytywany od razu po dodaniu, także wtedy, gdy kopia podglądu innego pliku jeszcze powstaje. Dotąd na komputerach z mniej niż 12 wątkami procesora kolejny plik czekał na koniec kopii poprzedniego.",
-            "Poprawiono kopię w pełnej jakości: nie powstaje dla pliku usuniętego z projektu i jest zatrzymywana po zmianie jakości z „Pełna” na inną. Dotąd mogła obciążać procesor do zamknięcia programu. Podgląd sekwencji → lista „Jakość podglądu”.",
-            "Przyspieszono przygotowanie dźwięku: wykres dźwięku na osi czasu jest liczony z dźwięku podglądu, a nie z ponownie dekodowanego pliku.",
-            "Dodano listę plików rozpoznawania mowy z rozmiarami i polami wyboru: silnik, model szybki, model dokładniejszy, mówcy, karta NVIDIA. Oba modele można pobrać naraz i przełączać bez pobierania. „Napisy” → „Rozpoznaj mowę” oraz „Opcje” → „Rozpoznawanie mowy”.",
-            "Dodano do logu pomiar opóźnienia przewijania osi czasu kółkiem myszy oraz czas odczytu zatrzymanego obrazu z filmu."
+            "Zmieniono kopię długich plików, których okno nie odtwarza (np. HEVC, MKV): powstaje w kawałkach od kursora i od razu gra.",
+            "Przyspieszono rysowanie wykresu dźwięku na osi czasu.",
+            "Dodano zatrzymany obraz z filmu tam, gdzie kopii jeszcze nie ma – cięcia można ustawiać zaraz po dodaniu pliku.",
+            "Dodano listę plików rozpoznawania mowy z rozmiarami – oba modele można pobrać naraz i przełączać bez pobierania.",
+            "Poprawiono przygotowanie nowego pliku: na komputerach z mniej niż 12 wątkami nie czeka już na kopię poprzedniego.",
+            "Poprawiono kopię w pełnej jakości: zatrzymuje się po usunięciu pliku albo zmianie jakości."
           ],
           "en": [
-            "Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.",
-            "Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.",
-            "File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.",
-            "Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.",
-            "Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.",
-            "Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.",
-            "Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film."
+            "Make preview copies of long files the window can’t play (e.g. HEVC, MKV) in pieces from the cursor, playable at once",
+            "Speed up drawing the audio waveform on the timeline",
+            "Show a still frame from the file where the preview copy isn’t ready, so cuts can be set right after adding a file",
+            "Add a list of speech recognition downloads with sizes, so both models can be downloaded at once and switched freely",
+            "Fix new files waiting for the previous file’s copy on computers with fewer than 12 threads",
+            "Fix full-quality copies going on after the file was removed or the quality changed"
           ]
         },
         {
           "version": "0.1.8-beta",
           "date": "2026-12-13",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono kolejność kopii: pełna jakość powstaje po kopii podglądu, więc obraz długiego pliku pojawia się szybciej.",
+                "Zmieniono suwak głośności ścieżki: zatrzymuje się na 100%, a strzałki zmieniają głośność co 1%."
+              ],
+              "en": [
+                "Make the full-quality copy after the preview copy so long files show a picture sooner",
+                "Make the track volume slider stop at 100% and move by 1% with the arrow keys"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano wczytywanie napisów z plików .txt i .sub (MicroDVD, MPL2, TMPlayer, SRT).",
+                "Dodano szacowany rozmiar pliku przy automatycznym bitrate na stronie „Eksport”.",
+                "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu."
+              ],
+              "en": [
+                "Add loading captions from .txt and .sub files (MicroDVD, MPL2, TMPlayer, SRT)",
+                "Add an estimated file size for automatic bitrate on the “Export” page",
+                "Add the note “1/2 for now, full copy N%” next to the preview quality list"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono przestój obrazu na cięciach w podglądzie.",
+                "Poprawiono zacinanie po skoku w filmie z rzadkimi klatkami kluczowymi.",
+                "Poprawiono odczyt plików MP4 z uszkodzoną strukturą – podgląd działa od razu, bez kopii.",
+                "Poprawiono podgląd plików z dźwiękiem 5.1 – był o około 8 dB cichszy niż eksport.",
+                "Poprawiono przesuwanie obrazu z pliku graficznego – obraz idzie za ramką w trakcie przeciągania.",
+                "Poprawiono nachodzące na siebie napisy w zakładce „Napisy” → „Wygląd”."
+              ],
+              "en": [
+                "Fix the picture stopping at cuts in the preview",
+                "Fix stuttering after a jump in videos with far-apart keyframes",
+                "Fix reading MP4 files with a damaged structure so they play at once without a copy",
+                "Fix 5.1 sound playing about 8 dB quieter in the preview than in the export",
+                "Fix pictures from image files jumping instead of following the frame while dragged",
+                "Fix overlapping labels in the “Captions” tab"
+              ]
+            }
+          ],
           "pl": [
-            "Poprawiono odtwarzanie podglądu na cięciach: obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Dotąd po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s. Podgląd sekwencji.",
-            "Poprawiono odczyt plików MP4 z uszkodzoną strukturą, na przykład z danymi dopisanymi na końcu: podgląd korzysta z oryginalnego pliku od razu po dodaniu, bez czekania na kopię podglądu.",
-            "Kopia w pełnej jakości zaczyna powstawać dopiero po kopii podglądu. Dotąd obie powstawały naraz i obraz długiego pliku pojawiał się później.",
-            "Dodano wczytywanie napisów z plików tekstowych .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz z plików .txt z zapisem SRT. Zakładka „Napisy” → „Wczytaj napisy z pliku”.",
-            "Dodano szacowany rozmiar pliku przy automatycznym bitrate. Szacunek poprawia się po każdym eksporcie z automatycznym bitrate. Strona „Eksport” → pole „Bitrate wideo” i kolumna „Rozmiar”.",
-            "Poprawiono zakładkę „Napisy” → „Wygląd”: etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru, a nazwa wybranej pozycji listy nie wchodzi pod strzałkę.",
-            "Poprawiono głośność podglądu plików z dźwiękiem wielokanałowym, na przykład 5.1: dźwięk jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Dotąd podgląd takiego pliku był o około 8 dB cichszy niż wyeksportowany film. Podgląd sekwencji i podgląd źródła.",
-            "Poprawiono przesuwanie obrazu z pliku graficznego: obraz idzie za ramką w trakcie przeciągania. Dotąd przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy. Podgląd sekwencji → ramka zaznaczonego klipu.",
-            "Suwak głośności ścieżki przeciągany myszą zatrzymuje się na 100% w zakresie od 93% do 107%, co ułatwia powrót do głośności wyjściowej. Klawisze strzałek zmieniają głośność co 1%. Oś czasu → nagłówek ścieżki.",
-            "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu. Jest widoczna, dopóki przy jakości „Pełna” podgląd korzysta z kopii o połowie wysokości, bo kopia w pełnej jakości jeszcze powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
-            "Poprawiono start odtwarzania po przejściu w inne miejsce filmu, w którym klatki kluczowe są rzadkie: podgląd rusza od razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Dotąd przez pierwsze sekundy obraz się zacinał. Podgląd sekwencji, jakość „Pełna”."
+            "Zmieniono kolejność kopii: pełna jakość powstaje po kopii podglądu, więc obraz długiego pliku pojawia się szybciej.",
+            "Zmieniono suwak głośności ścieżki: zatrzymuje się na 100%, a strzałki zmieniają głośność co 1%.",
+            "Dodano wczytywanie napisów z plików .txt i .sub (MicroDVD, MPL2, TMPlayer, SRT).",
+            "Dodano szacowany rozmiar pliku przy automatycznym bitrate na stronie „Eksport”.",
+            "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu.",
+            "Poprawiono przestój obrazu na cięciach w podglądzie.",
+            "Poprawiono zacinanie po skoku w filmie z rzadkimi klatkami kluczowymi.",
+            "Poprawiono odczyt plików MP4 z uszkodzoną strukturą – podgląd działa od razu, bez kopii.",
+            "Poprawiono podgląd plików z dźwiękiem 5.1 – był o około 8 dB cichszy niż eksport.",
+            "Poprawiono przesuwanie obrazu z pliku graficznego – obraz idzie za ramką w trakcie przeciągania.",
+            "Poprawiono nachodzące na siebie napisy w zakładce „Napisy” → „Wygląd”."
           ],
           "en": [
-            "Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.",
-            "MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.",
-            "The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.",
-            "Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.",
-            "The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.",
-            "“Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.",
-            "Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.",
-            "Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.",
-            "The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.",
-            "Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.",
-            "Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality."
+            "Make the full-quality copy after the preview copy so long files show a picture sooner",
+            "Make the track volume slider stop at 100% and move by 1% with the arrow keys",
+            "Add loading captions from .txt and .sub files (MicroDVD, MPL2, TMPlayer, SRT)",
+            "Add an estimated file size for automatic bitrate on the “Export” page",
+            "Add the note “1/2 for now, full copy N%” next to the preview quality list",
+            "Fix the picture stopping at cuts in the preview",
+            "Fix stuttering after a jump in videos with far-apart keyframes",
+            "Fix reading MP4 files with a damaged structure so they play at once without a copy",
+            "Fix 5.1 sound playing about 8 dB quieter in the preview than in the export",
+            "Fix pictures from image files jumping instead of following the frame while dragged",
+            "Fix overlapping labels in the “Captions” tab"
           ]
         },
         {
           "version": "0.1.7-beta",
           "date": "2026-12-10",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Wyłączono listę „Mieszanie” dla klipu na najniższej ścieżce wideo, bo nie ma pod nim obrazu."
+              ],
+              "en": [
+                "Turn off “Blending” for clips on the lowest video track, which have no picture beneath them"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono ostrość pomniejszonego obrazu w podglądzie.",
+                "Poprawiono kolor pola „Upuść, żeby dodać” – było zielone.",
+                "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” pojawia się dopiero po zaznaczeniu tej opcji."
+              ],
+              "en": [
+                "Fix the blurry preview when the picture is shown smaller than its size",
+                "Fix the green background of the “Drop to add” field",
+                "Fix “Speech recognition” showing “Second language” before that option is checked"
+              ]
+            }
+          ],
           "pl": [
-            "Poprawiono ostrość podglądu, gdy obraz jest wyświetlany w mniejszym rozmiarze niż w pliku.",
-            "Poprawiono kolor tła pola „Upuść, żeby dodać” – było zielone, jest w kolorach programu.",
-            "Lista „Mieszanie” jest nieaktywna dla klipu na najniższej ścieżce wideo, ponieważ nie ma pod nim obrazu.",
-            "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” jest ukryte, dopóki nie zaznaczono „W nagraniu występuje drugi język”.",
-            "Opisy na liście zmian napisano od nowa."
+            "Wyłączono listę „Mieszanie” dla klipu na najniższej ścieżce wideo, bo nie ma pod nim obrazu.",
+            "Poprawiono ostrość pomniejszonego obrazu w podglądzie.",
+            "Poprawiono kolor pola „Upuść, żeby dodać” – było zielone.",
+            "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” pojawia się dopiero po zaznaczeniu tej opcji."
           ],
           "en": [
-            "The preview is sharper when the picture is shown smaller than it is in the file.",
-            "The “Drop to add” field has the colours of the program, not a green background.",
-            "The “Blending” list is off on the lowest video track, because there is no picture under the clip there.",
-            "Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.",
-            "The Polish texts of the list of changes are written in plainer language."
+            "Turn off “Blending” for clips on the lowest video track, which have no picture beneath them",
+            "Fix the blurry preview when the picture is shown smaller than its size",
+            "Fix the green background of the “Drop to add” field",
+            "Fix “Speech recognition” showing “Second language” before that option is checked"
           ]
         },
         {
           "version": "0.1.6-beta",
           "date": "2026-12-09",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono przycisk „Szukaj aktualizacji”: od razu pokazuje „Sprawdzam…”."
+              ],
+              "en": [
+                "Show “Checking…” as soon as “Look for updates” is clicked"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano zmienną prędkość klipu ustawianą klatkami kluczowymi (wiersz „Prędkość %”, klawisz K).",
+                "Dodano tryby mieszania: Mnożenie, Ekran i Nakładka.",
+                "Dodano „Usuń ciszę…” w menu „Edycja” – lista cichych fragmentów do usunięcia.",
+                "Dodano nazwy znaczników i przycisk „Kopiuj rozdziały” do opisu filmu.",
+                "Dodano bezpieczne strefy TikToka, Reels i Shorts w podglądzie kadru 9:16.",
+                "Dodano zapamiętywanie rozmiaru, położenia i maksymalizacji okna.",
+                "Dodano sprawdzanie wolnego miejsca przed przeniesieniem cache na inny dysk."
+              ],
+              "en": [
+                "Add variable clip speed set with keyframes (the “Speed %” row, K key)",
+                "Add the Multiply, Screen and Overlay blend modes",
+                "Add “Remove silence…” to the “Edit” menu with a list of silent parts to remove",
+                "Add marker names and a “Copy chapters” button for video descriptions",
+                "Add TikTok, Reels and Shorts safe zones to the 9:16 preview",
+                "Remember the size, position and maximized state of the window",
+                "Check free space before moving the cache to another drive"
+              ]
+            },
+            {
+              "type": "removed",
+              "pl": [
+                "Usunięto wybór „Wersje” z karty „Aktualizacje”."
+              ],
+              "en": [
+                "Remove the “Versions” choice from “Updates”"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano zmienną prędkość klipu: klip może przyspieszać i zwalniać w trakcie. Ustawia się ją klatkami kluczowymi w wierszu „Prędkość %” panelu klatek kluczowych (klawisz K).",
-            "Dodano tryby mieszania klipu z obrazem na niższych ścieżkach: Mnożenie, Ekran i Nakładka. Zakładka „Klip” → „Krycie i zanikanie” → „Mieszanie”.",
-            "Dodano polecenie „Usuń ciszę…” w menu „Edycja”. Program wyszukuje ciche fragmenty nagrania, pokazuje ich listę i usuwa z filmu tylko zaznaczone.",
-            "Dodano nazwy znaczników i przycisk „Kopiuj rozdziały”, który kopiuje listę rozdziałów do opisu filmu. Zakładka „Sekwencja” → „Znaczniki”.",
-            "Dodano bezpieczne strefy TikToka, Instagram Reels i YouTube Shorts: podgląd pokazuje obszary zasłaniane przez interfejs tych aplikacji. Zakładka „Sekwencja” → „Kadr”, tylko dla kadru 9:16.",
-            "Okno programu zapamiętuje rozmiar, położenie i maksymalizację.",
-            "Przed przeniesieniem cache na inny dysk program sprawdza, czy jest na nim dość wolnego miejsca.",
-            "Przycisk „Szukaj aktualizacji” od razu pokazuje stan „Sprawdzam…”. Usunięto wybór „Wersje” z karty „Aktualizacje”."
+            "Zmieniono przycisk „Szukaj aktualizacji”: od razu pokazuje „Sprawdzam…”.",
+            "Dodano zmienną prędkość klipu ustawianą klatkami kluczowymi (wiersz „Prędkość %”, klawisz K).",
+            "Dodano tryby mieszania: Mnożenie, Ekran i Nakładka.",
+            "Dodano „Usuń ciszę…” w menu „Edycja” – lista cichych fragmentów do usunięcia.",
+            "Dodano nazwy znaczników i przycisk „Kopiuj rozdziały” do opisu filmu.",
+            "Dodano bezpieczne strefy TikToka, Reels i Shorts w podglądzie kadru 9:16.",
+            "Dodano zapamiętywanie rozmiaru, położenia i maksymalizacji okna.",
+            "Dodano sprawdzanie wolnego miejsca przed przeniesieniem cache na inny dysk.",
+            "Usunięto wybór „Wersje” z karty „Aktualizacje”."
           ],
           "en": [
-            "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
-            "Blending of layers: multiply, screen, overlay.",
-            "“Remove silence…” in the “Edit” menu: the program finds the silent stretches, shows a list and removes only the ones you check.",
-            "Markers with names and “Copy chapters” for the description of a film.",
-            "Safe zones of TikTok, Reels and Shorts in the preview.",
-            "The window remembers its size, its place and whether it was maximised.",
-            "The program checks the free room before it moves the cache.",
-            "“Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”."
+            "Show “Checking…” as soon as “Look for updates” is clicked",
+            "Add variable clip speed set with keyframes (the “Speed %” row, K key)",
+            "Add the Multiply, Screen and Overlay blend modes",
+            "Add “Remove silence…” to the “Edit” menu with a list of silent parts to remove",
+            "Add marker names and a “Copy chapters” button for video descriptions",
+            "Add TikTok, Reels and Shorts safe zones to the 9:16 preview",
+            "Remember the size, position and maximized state of the window",
+            "Check free space before moving the cache to another drive",
+            "Remove the “Versions” choice from “Updates”"
           ]
         },
         {
           "version": "0.1.5-beta",
           "date": "2026-12-09",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano wybór folderu cache („Opcje” → „Cache” → „Zmień folder”)."
+              ],
+              "en": [
+                "Add a choice of cache folder (“Options” → “Cache” → “Change folder”)"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono język listy zmian – zmienia się razem z językiem programu."
+              ],
+              "en": [
+                "Fix the list of changes not following the language of the program"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano wybór folderu cache. „Opcje” → „Cache” → „Zmień folder” przenosi cały cache do wskazanego folderu.",
-            "Poprawiono listę zmian: zmienia język razem z programem."
+            "Dodano wybór folderu cache („Opcje” → „Cache” → „Zmień folder”).",
+            "Poprawiono język listy zmian – zmienia się razem z językiem programu."
           ],
           "en": [
-            "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
-            "The list of changes follows the language of the program."
+            "Add a choice of cache folder (“Options” → “Cache” → “Change folder”)",
+            "Fix the list of changes not following the language of the program"
           ]
         },
         {
           "version": "0.1.4-beta",
           "date": "2026-12-09",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano pytanie o pobranie nowej wersji po uruchomieniu, razem z listą zmian."
+              ],
+              "en": [
+                "Ask whether to download a new version at startup and show what changed"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono „Szukaj aktualizacji” – zawsze pokazuje wynik."
+              ],
+              "en": [
+                "Fix “Look for updates” not always showing a result"
+              ]
+            }
+          ],
           "pl": [
-            "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
-            "Przycisk „Szukaj aktualizacji” zawsze pokazuje wynik sprawdzenia."
+            "Dodano pytanie o pobranie nowej wersji po uruchomieniu, razem z listą zmian.",
+            "Poprawiono „Szukaj aktualizacji” – zawsze pokazuje wynik."
           ],
           "en": [
-            "After it starts, the program asks whether to download a new version and shows what changed.",
-            "“Look for updates” always shows the result."
+            "Ask whether to download a new version at startup and show what changed",
+            "Fix “Look for updates” not always showing a result"
           ]
         },
         {
           "version": "0.1.3-beta",
           "date": "2026-12-08",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano listę zmian („Opcje” → „Aktualizacje”).",
+                "Dodano pytanie o ponowne uruchomienie po pobraniu nowej wersji."
+              ],
+              "en": [
+                "Add a list of changes (“Options” → “Updates”)",
+                "Ask to restart after a new version is downloaded"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano listę zmian w kolejnych wersjach. „Opcje” → „Aktualizacje” → „Lista zmian”.",
-            "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
+            "Dodano listę zmian („Opcje” → „Aktualizacje”).",
+            "Dodano pytanie o ponowne uruchomienie po pobraniu nowej wersji."
           ],
           "en": [
-            "A list of changes in “Options” → “Updates”.",
-            "After it downloads a new version, the program asks to restart."
+            "Add a list of changes (“Options” → “Updates”)",
+            "Ask to restart after a new version is downloaded"
           ]
         },
         {
           "version": "0.1.2-beta",
           "date": "2026-12-07",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano samodzielne pobieranie FFmpeg, gdy go brakuje."
+              ],
+              "en": [
+                "Download FFmpeg automatically when it is missing"
+              ]
+            }
+          ],
           "pl": [
-            "Program sam pobiera FFmpeg, gdy go brakuje."
+            "Dodano samodzielne pobieranie FFmpeg, gdy go brakuje."
           ],
           "en": [
-            "The program downloads FFmpeg by itself when it is missing."
+            "Download FFmpeg automatically when it is missing"
           ]
         },
         {
           "version": "0.1.1-beta",
           "date": "2026-12-07",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano aktualizacje: program sprawdza nowe wersje i sam się aktualizuje."
+              ],
+              "en": [
+                "Check for new versions and update automatically"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano aktualizacje: program sprawdza, czy jest nowa wersja, i potrafi sam się zaktualizować."
+            "Dodano aktualizacje: program sprawdza nowe wersje i sam się aktualizuje."
           ],
           "en": [
-            "The program checks for new versions and can update itself."
+            "Check for new versions and update automatically"
           ]
         },
         {
           "version": "0.1.0-beta",
           "date": "2026-12-07",
+          "notice_pl": "Pierwsza wersja beta.",
+          "notice_en": "First beta release.",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano zaznaczanie, kopiowanie i wklejanie kilku klatek kluczowych naraz.",
+                "Dodano styl napisów z tłem pod wypowiadanym słowem.",
+                "Dodano blokadę ścieżek, stopklatkę i własne skróty klawiszowe."
+              ],
+              "en": [
+                "Add selecting, copying and pasting several keyframes at once",
+                "Add a caption style with a background behind the spoken word",
+                "Add track lock, freeze frame and custom keyboard shortcuts"
+              ]
+            }
+          ],
           "pl": [
             "Pierwsza wersja beta.",
-            "Klatki kluczowe: dodano zaznaczanie kilku naraz, kopiowanie i wklejanie.",
-            "Napisy: dodano tryb, w którym wypowiadane słowo ma własne tło.",
+            "Dodano zaznaczanie, kopiowanie i wklejanie kilku klatek kluczowych naraz.",
+            "Dodano styl napisów z tłem pod wypowiadanym słowem.",
             "Dodano blokadę ścieżek, stopklatkę i własne skróty klawiszowe."
           ],
           "en": [
-            "First beta version.",
-            "Keyframes: select several at once, copy, and paste.",
-            "Captions: a background behind the spoken word.",
-            "Track lock, freeze frame, and your own keyboard shortcuts."
+            "First beta release.",
+            "Add selecting, copying and pasting several keyframes at once",
+            "Add a caption style with a background behind the spoken word",
+            "Add track lock, freeze frame and custom keyboard shortcuts"
           ]
         }
       ]
     },
     "stable": {
-      "version": "0.1.12-beta",
-      "date": "2026-12-17",
+      "version": "0.2.0-beta",
+      "date": "2026-12-19",
       "notes": [
-        "Zmieniono „Wyrównaj głośność” (menu klipu, właściwości dźwięku): klip dostaje poziom filmów z internetu (około −14 LUFS, do 400%). Jeden głośny moment w pliku już tego nie blokuje – przyciszy go ogranicznik. Właściwości klipu → Dźwięk.",
-        "Dodano ogranicznik na wyjściu podglądu i eksportu: dźwięk, który przekroczyłby pełną skalę (klip podgłośniony, kilka ścieżek naraz), jest na chwilę przyciszany zamiast przesterować. Poniżej pełnej skali nic nie zmienia.",
-        "Dodano podpowiedź przy cichym klipie: gdy odtwarzany klip jest dużo cichszy niż typowe filmy (poniżej około −20 LUFS), raz na plik pojawia się powiadomienie z przyciskiem „Wyrównaj”. Oś czasu → odtwarzanie.",
-        "Zmieniono pomiar głośności: liczony raz na plik z gotowego dźwięku podglądu, więc długi plik mierzy się w kilka sekund zamiast kilku minut.",
-        "Poprawiono pomiar dekodowania na karcie graficznej: każdy sposób odrzucał klatki w złym formacie, więc kopie podglądu robił zawsze procesor (log z 18.12, GTX 960, HEVC 10-bit). Wcześniejsze wyniki pomiaru są mierzone od nowa.",
-        "Zmieniono jakość podglądu „1/2” i „1/4”: plik, który karta graficzna dekoduje i odtwarza płynnie, gra z oryginału, bez robienia kopii. Kopia powstaje, gdy oryginał nie nadąża – wtedy od razu. Pod podglądem → lista jakości.",
-        "Poprawiono zamawianie kopii podglądu: plik nie jest już sprawdzany i opisywany w logu drugi raz."
+        "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+        "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
+        "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
+        "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian.",
+        "Dodano opis, co się dzieje po przekroczeniu limitu cache, i ostrzeżenie, gdy kopie otwartych plików są większe niż limit.",
+        "Dodano eksport kilku zaznaczonych sekwencji naraz, każdej z jej własnym zakresem { }.",
+        "Dodano na stronie eksportu podgląd sekwencji oraz opis źródła i pliku, który powstanie.",
+        "Poprawiono przeskakiwanie obrazu w podglądzie po kliknięciu w inną kartę albo opcję."
       ],
       "notes_en": [
-        "Changed “Even out loudness” (clip menu, sound properties): the clip gets the level of films on the internet (about −14 LUFS, up to 400%). One loud moment in the file no longer blocks it – the limiter turns it down. Clip properties → Sound.",
-        "Added a limiter at the output of the preview and the export: sound that would go over full scale (a clip turned up, several tracks at once) is turned down for a moment instead of distorting. Below full scale it changes nothing.",
-        "Added a hint for a quiet clip: when the clip playing is much quieter than typical films (below about −20 LUFS), a notice with an “Even out” button appears once per file. Timeline → playback.",
-        "Changed the loudness measurement: it is counted once per file from the preview sound already made, so a long file is measured in seconds instead of minutes.",
-        "Fixed the measurement of decoding on the graphics card: every interface was turned down over the format of the frames, so preview copies were always made on the processor (log of 18.12, GTX 960, HEVC 10-bit). Earlier results are measured again.",
-        "Changed the “1/2” and “1/4” preview quality: a file the graphics card decodes and plays smoothly plays from the original, with no copy made. A copy is made when the original does not keep up – then at once. Under the preview → quality list.",
-        "Fixed asking for a preview copy: the file is no longer read and described in the log a second time."
+        "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+        "Turn the frame width and height into numbers you can drag, like Position",
+        "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
+        "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is",
+        "Add a note on what happens over the cache limit and a warning when open files alone exceed it",
+        "Add export of several ticked sequences at once, each with its own { } range",
+        "Add a preview of the sequence and a summary of the source and the output file to the export page",
+        "Fix the preview picture jumping after a click on another tab or option"
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "59d5644c75e2b2e66113215314892a8cac45847de32bf3b264070c71a1c21334",
-      "size": 10829824,
+      "sha256": "7bdc1d7a54a15ba58b3e57282dbf54ebe7efcec44e1216bd3644f6583c771c5a",
+      "size": 10875392,
       "changes": [
         {
-          "version": "0.1.12-beta",
-          "date": "2026-12-17",
+          "version": "0.2.0-beta",
+          "date": "2026-12-19",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+                "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
+                "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
+                "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian."
+              ],
+              "en": [
+                "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+                "Turn the frame width and height into numbers you can drag, like Position",
+                "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
+                "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano opis, co się dzieje po przekroczeniu limitu cache, i ostrzeżenie, gdy kopie otwartych plików są większe niż limit.",
+                "Dodano eksport kilku zaznaczonych sekwencji naraz, każdej z jej własnym zakresem { }.",
+                "Dodano na stronie eksportu podgląd sekwencji oraz opis źródła i pliku, który powstanie."
+              ],
+              "en": [
+                "Add a note on what happens over the cache limit and a warning when open files alone exceed it",
+                "Add export of several ticked sequences at once, each with its own { } range",
+                "Add a preview of the sequence and a summary of the source and the output file to the export page"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono przeskakiwanie obrazu w podglądzie po kliknięciu w inną kartę albo opcję."
+              ],
+              "en": [
+                "Fix the preview picture jumping after a click on another tab or option"
+              ]
+            }
+          ],
           "pl": [
-            "Zmieniono „Wyrównaj głośność” (menu klipu, właściwości dźwięku): klip dostaje poziom filmów z internetu (około −14 LUFS, do 400%). Jeden głośny moment w pliku już tego nie blokuje – przyciszy go ogranicznik. Właściwości klipu → Dźwięk.",
-            "Dodano ogranicznik na wyjściu podglądu i eksportu: dźwięk, który przekroczyłby pełną skalę (klip podgłośniony, kilka ścieżek naraz), jest na chwilę przyciszany zamiast przesterować. Poniżej pełnej skali nic nie zmienia.",
-            "Dodano podpowiedź przy cichym klipie: gdy odtwarzany klip jest dużo cichszy niż typowe filmy (poniżej około −20 LUFS), raz na plik pojawia się powiadomienie z przyciskiem „Wyrównaj”. Oś czasu → odtwarzanie.",
-            "Zmieniono pomiar głośności: liczony raz na plik z gotowego dźwięku podglądu, więc długi plik mierzy się w kilka sekund zamiast kilku minut.",
-            "Poprawiono pomiar dekodowania na karcie graficznej: każdy sposób odrzucał klatki w złym formacie, więc kopie podglądu robił zawsze procesor (log z 18.12, GTX 960, HEVC 10-bit). Wcześniejsze wyniki pomiaru są mierzone od nowa.",
-            "Zmieniono jakość podglądu „1/2” i „1/4”: plik, który karta graficzna dekoduje i odtwarza płynnie, gra z oryginału, bez robienia kopii. Kopia powstaje, gdy oryginał nie nadąża – wtedy od razu. Pod podglądem → lista jakości.",
-            "Poprawiono zamawianie kopii podglądu: plik nie jest już sprawdzany i opisywany w logu drugi raz."
+            "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+            "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
+            "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
+            "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian.",
+            "Dodano opis, co się dzieje po przekroczeniu limitu cache, i ostrzeżenie, gdy kopie otwartych plików są większe niż limit.",
+            "Dodano eksport kilku zaznaczonych sekwencji naraz, każdej z jej własnym zakresem { }.",
+            "Dodano na stronie eksportu podgląd sekwencji oraz opis źródła i pliku, który powstanie.",
+            "Poprawiono przeskakiwanie obrazu w podglądzie po kliknięciu w inną kartę albo opcję."
           ],
           "en": [
-            "Changed “Even out loudness” (clip menu, sound properties): the clip gets the level of films on the internet (about −14 LUFS, up to 400%). One loud moment in the file no longer blocks it – the limiter turns it down. Clip properties → Sound.",
-            "Added a limiter at the output of the preview and the export: sound that would go over full scale (a clip turned up, several tracks at once) is turned down for a moment instead of distorting. Below full scale it changes nothing.",
-            "Added a hint for a quiet clip: when the clip playing is much quieter than typical films (below about −20 LUFS), a notice with an “Even out” button appears once per file. Timeline → playback.",
-            "Changed the loudness measurement: it is counted once per file from the preview sound already made, so a long file is measured in seconds instead of minutes.",
-            "Fixed the measurement of decoding on the graphics card: every interface was turned down over the format of the frames, so preview copies were always made on the processor (log of 18.12, GTX 960, HEVC 10-bit). Earlier results are measured again.",
-            "Changed the “1/2” and “1/4” preview quality: a file the graphics card decodes and plays smoothly plays from the original, with no copy made. A copy is made when the original does not keep up – then at once. Under the preview → quality list.",
-            "Fixed asking for a preview copy: the file is no longer read and described in the log a second time."
+            "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+            "Turn the frame width and height into numbers you can drag, like Position",
+            "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
+            "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is",
+            "Add a note on what happens over the cache limit and a warning when open files alone exceed it",
+            "Add export of several ticked sequences at once, each with its own { } range",
+            "Add a preview of the sequence and a summary of the source and the output file to the export page",
+            "Fix the preview picture jumping after a click on another tab or option"
+          ]
+        },
+        {
+          "version": "0.1.12-beta",
+          "date": "2026-12-19",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono jakość podglądu „1/2” i „1/4”: gdy karta nadąża, gra oryginał, a kopia powstaje tylko w razie potrzeby.",
+                "Przyspieszono pomiar głośności długich plików – trwa sekundy zamiast minut."
+              ],
+              "en": [
+                "Play the original at “1/2” and “1/4” preview quality when the graphics card keeps up, and make a copy only when needed",
+                "Measure the loudness of long files in seconds instead of minutes"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano ogranicznik dźwięku w podglądzie i eksporcie, który nie pozwala głośnym momentom przesterować.",
+                "Dodano podpowiedź z przyciskiem „Wyrównaj”, gdy odtwarzany klip jest bardzo cichy."
+              ],
+              "en": [
+                "Add a limiter to the preview and export that keeps loud moments from distorting",
+                "Add a hint with an Even out button when the clip being played is very quiet"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono „Wyrównaj głośność”: za słabo podgłaśniał ciche klipy, teraz podgłaśnia do 400%.",
+                "Poprawiono dekodowanie kopii podglądu na karcie graficznej – dotąd zawsze robił je procesor.",
+                "Poprawiono podwójne sprawdzanie pliku, gdy podgląd zamawia jego kopię."
+              ],
+              "en": [
+                "Fix Even out loudness turning quiet clips up too little; it now goes up to 400%",
+                "Fix decoding of preview copies on the graphics card, which always fell back to the processor",
+                "Fix a file being read twice when the preview asks for its copy"
+              ]
+            }
+          ],
+          "pl": [
+            "Zmieniono jakość podglądu „1/2” i „1/4”: gdy karta nadąża, gra oryginał, a kopia powstaje tylko w razie potrzeby.",
+            "Przyspieszono pomiar głośności długich plików – trwa sekundy zamiast minut.",
+            "Dodano ogranicznik dźwięku w podglądzie i eksporcie, który nie pozwala głośnym momentom przesterować.",
+            "Dodano podpowiedź z przyciskiem „Wyrównaj”, gdy odtwarzany klip jest bardzo cichy.",
+            "Poprawiono „Wyrównaj głośność”: za słabo podgłaśniał ciche klipy, teraz podgłaśnia do 400%.",
+            "Poprawiono dekodowanie kopii podglądu na karcie graficznej – dotąd zawsze robił je procesor.",
+            "Poprawiono podwójne sprawdzanie pliku, gdy podgląd zamawia jego kopię."
+          ],
+          "en": [
+            "Play the original at “1/2” and “1/4” preview quality when the graphics card keeps up, and make a copy only when needed",
+            "Measure the loudness of long files in seconds instead of minutes",
+            "Add a limiter to the preview and export that keeps loud moments from distorting",
+            "Add a hint with an Even out button when the clip being played is very quiet",
+            "Fix Even out loudness turning quiet clips up too little; it now goes up to 400%",
+            "Fix decoding of preview copies on the graphics card, which always fell back to the processor",
+            "Fix a file being read twice when the preview asks for its copy"
           ]
         },
         {
           "version": "0.1.11-beta",
           "date": "2026-12-17",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono domyślną głośność podglądu z 80% na 100% – eksport bez zmian.",
+                "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po 2 s, więc po skoku w inne miejsce obraz jest szybciej.",
+                "Przyspieszono start odtwarzania pliku bez kopii podglądu – kolejne klatki są gotowe zawczasu.",
+                "Przyspieszono „Zaznacz wszystko” i przesuwanie wielu klipów naraz.",
+                "Zmieniono kolejność pracy w tle: miniatury na osi czasu nie spowalniają kopii podglądu.",
+                "Zmieniono zapis projektu i ustawień: awaria ani zanik prądu nie zostawią pustego ani uciętego pliku.",
+                "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z nim, także po awarii."
+              ],
+              "en": [
+                "Set the default preview volume to 100% instead of 80% (the export is not affected)",
+                "Make preview copies of long files in 2-second pieces so the picture comes sooner after a jump",
+                "Start playing a file without a preview copy at once by preparing the next frames in advance",
+                "Speed up “Select all” and moving many clips at once",
+                "Make timeline thumbnails wait so they don’t slow down preview copies",
+                "Save projects and settings so that a crash or power cut never leaves an empty or cut-off file",
+                "Stop ffmpeg and speech recognition together with the program, also after a crash"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano obraz prosto z filmu: pliki, których okno nie odtwarza (np. HEVC w MKV), grają od razu, bez czekania na kopię.",
+                "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez kopii można od razu oglądać i zaznaczać w nim zakres.",
+                "Dodano pomiar dekodowania: program wybiera szybszy sposób robienia kopii podglądu – kartę graficzną albo procesor."
+              ],
+              "en": [
+                "Show and play files the window can’t decode (e.g. HEVC in MKV) at once, without waiting for a copy",
+                "Let the “Source” preview show, play and mark a range in a file that has no copy yet",
+                "Measure decoding and use the faster way – graphics card or processor – for preview copies"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono angielskie komunikaty o dodawaniu plików – wskazują przycisk „Add files”."
+              ],
+              "en": [
+                "Fix English messages about adding files to point to the “Add files” button"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano obraz prosto z filmu: plik, którego okno nie odtwarza samo (np. HEVC w MKV), pokazuje i odtwarza obraz od razu w każdym miejscu, bez czekania na kopię podglądu. Kopia powstaje dalej w tle. Przesuwany kursor pokazuje po drodze klatki kluczowe. Podgląd sekwencji.",
-            "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez gotowej kopii można od razu oglądać, odtwarzać z dźwiękiem i zaznaczać w nim zakres. Gdy kopia powstanie, podgląd przechodzi na nią w tym samym miejscu.",
-            "Zmieniono start odtwarzania pliku bez kopii: gdy kursor stoi, program ma już gotowe kolejne klatki tego miejsca, więc „Odtwórz”, wznowienie po pauzie i następna klatka działają bez czekania. Podgląd sekwencji i „Źródło”.",
-            "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po około 2 sekundy zamiast 30. Po przejściu w inne miejsce filmu obraz i odtwarzanie są dostępne wkrótce po kliknięciu, bez czekania na cały półminutowy kawałek. Podgląd sekwencji.",
-            "Dodano pomiar dekodowania: przy pierwszym pliku danego rodzaju program sprawdza, czy karta graficzna dekoduje go szybciej niż procesor, i używa szybszego sposobu do kopii podglądu. Wynik pomiaru jest w logu.",
-            "Zmieniono kolejność pracy w tle: miniatury filmu na osi czasu powstają z najniższym priorytetem i nie spowalniają kopii podglądu.",
-            "Rozszerzono log: opis obrazu i dźwięku każdego pliku, szybkość przygotowania kopii podglądu względem długości filmu, czas od kliknięcia do obrazu i obciążenie procesora podczas pracy w tle.",
-            "Zmieniono zapis projektu, ustawień i kopii do odzyskania: dane trafiają najpierw na dysk, a stary plik nigdy nie jest usuwany przed podmianą. Awaria, zanik prądu albo plik chwilowo zablokowany przez antywirusa lub OneDrive nie zostawiają pustego ani uciętego projektu.",
-            "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z programem, także gdy zostanie zamknięty przez Menedżera zadań albo przez błąd. Nie zostają w tle, nie zajmują procesora i nie blokują plików w folderze cache.",
-            "Przyspieszono pracę z dużą liczbą klipów: „Zaznacz wszystko” przy 600 klipach trwa kilka razy krócej, a przesuwanie wielu zaznaczonych klipów – mniej więcej o połowę krócej. Oś czasu.",
-            "Poprawiono angielskie komunikaty o dodawaniu plików: odsyłają do przycisku „Add files”, tak jak jest on podpisany w oknie.",
-            "Zmieniono domyślną głośność podglądu ze 80% na 100%: dźwięk filmu ma ten sam poziom co w pliku i w odtwarzaczach. Zapisana wcześniej głośność jest jednorazowo ustawiana na 100%. Nie wpływa na eksport. Górny pasek okna → suwak głośności."
+            "Zmieniono domyślną głośność podglądu z 80% na 100% – eksport bez zmian.",
+            "Zmieniono kopię podglądu długich plików: powstaje w kawałkach po 2 s, więc po skoku w inne miejsce obraz jest szybciej.",
+            "Przyspieszono start odtwarzania pliku bez kopii podglądu – kolejne klatki są gotowe zawczasu.",
+            "Przyspieszono „Zaznacz wszystko” i przesuwanie wielu klipów naraz.",
+            "Zmieniono kolejność pracy w tle: miniatury na osi czasu nie spowalniają kopii podglądu.",
+            "Zmieniono zapis projektu i ustawień: awaria ani zanik prądu nie zostawią pustego ani uciętego pliku.",
+            "Zmieniono zamykanie programu: ffmpeg i rozpoznawanie mowy kończą się razem z nim, także po awarii.",
+            "Dodano obraz prosto z filmu: pliki, których okno nie odtwarza (np. HEVC w MKV), grają od razu, bez czekania na kopię.",
+            "Dodano obraz prosto z filmu w podglądzie „Źródło”: plik bez kopii można od razu oglądać i zaznaczać w nim zakres.",
+            "Dodano pomiar dekodowania: program wybiera szybszy sposób robienia kopii podglądu – kartę graficzną albo procesor.",
+            "Poprawiono angielskie komunikaty o dodawaniu plików – wskazują przycisk „Add files”."
           ],
           "en": [
-            "Added pictures straight from the film: a file the window does not play by itself (e.g. HEVC in MKV) shows and plays its picture at once at any place, without waiting for the preview copy. The copy goes on being made in the background. A moving cursor shows keyframes on the way. Sequence preview.",
-            "Added pictures straight from the film in the “Źródło” preview: a file without a ready copy can be watched, played with sound and given a range at once. When the copy is ready, the preview moves over to it at the same place.",
-            "Changed the start of playback of a file without a copy: while the cursor stands, the program already has the next frames of the place ready, so “Odtwórz”, resuming after a pause and the next frame work without waiting. Sequence preview and “Źródło”.",
-            "Changed the preview copy of long files: it is made in pieces of about 2 seconds instead of 30. After a jump to another place of the film the picture and playback are available soon after the click, without waiting for a whole half-minute piece. Sequence preview.",
-            "Added a decoding measurement: with the first file of a kind the program checks whether the graphics card decodes it faster than the processor, and uses the faster way for preview copies. The result is in the log.",
-            "Changed the order of background work: the thumbnails of a film on the timeline are made at the lowest priority and do not slow the preview copy down.",
-            "Extended the log: the picture and sound of every file, how fast the preview copy is made compared with the length of the film, the time from a click to the picture, and the processor load during background work.",
-            "Changed saving of the project, the settings and the recovery copy: the data reaches the disk first and the old file is never removed before it is replaced. A crash, a power cut or a file briefly locked by an antivirus or OneDrive no longer leaves an empty or cut-off project.",
-            "Changed closing of the program: ffmpeg and speech recognition end together with the program, also when it is closed by the Task Manager or by an error. They no longer stay in the background, take the processor or lock files in the cache folder.",
-            "Sped up work with many clips: “Select all” with 600 clips takes several times less time, and moving many selected clips about half as long. Timeline.",
-            "Fixed the English messages about adding files: they point to the “Add files” button, as it is labelled in the window.",
-            "Default preview volume changed from 80% to 100%: the sound of a film has the same level as in the file and in players. A volume saved earlier is set to 100% once. Export is not affected. Top bar of the window → volume slider."
+            "Set the default preview volume to 100% instead of 80% (the export is not affected)",
+            "Make preview copies of long files in 2-second pieces so the picture comes sooner after a jump",
+            "Start playing a file without a preview copy at once by preparing the next frames in advance",
+            "Speed up “Select all” and moving many clips at once",
+            "Make timeline thumbnails wait so they don’t slow down preview copies",
+            "Save projects and settings so that a crash or power cut never leaves an empty or cut-off file",
+            "Stop ffmpeg and speech recognition together with the program, also after a crash",
+            "Show and play files the window can’t decode (e.g. HEVC in MKV) at once, without waiting for a copy",
+            "Let the “Source” preview show, play and mark a range in a file that has no copy yet",
+            "Measure decoding and use the faster way – graphics card or processor – for preview copies",
+            "Fix English messages about adding files to point to the “Add files” button"
           ]
         },
         {
           "version": "0.1.10-beta",
           "date": "2026-12-16",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono jakość „Pełna” bez kodowania na karcie: odtwarzanie idzie z kopii podglądu, a pauza pokazuje pełną rozdzielczość.",
+                "Zmieniono kopię w pełnej jakości: powstaje w tle i nie wstrzymuje kopii podglądu innych plików."
+              ],
+              "en": [
+                "At “Full” quality without encoding on the graphics card, play from the preview copy and show full resolution when paused",
+                "Make full-quality copies in the background without holding up preview copies of other files"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono kolejność kopii podglądu: plik widoczny na ekranie ma pierwszeństwo, a kolejny nie czeka na cały poprzedni."
+              ],
+              "en": [
+                "Fix the order of preview copies: the file on screen goes first and the next one no longer waits for the previous one"
+              ]
+            }
+          ],
           "pl": [
-            "Poprawiono kolejność przygotowania kopii podglądu kilku plików: plik pokazywany w podglądzie ma pierwszeństwo, a kopia innego pliku czeka po skończonym kawałku. Dotąd drugi plik czekał, aż kopia pierwszego powstanie w całości. Podgląd sekwencji.",
-            "Zmieniono jakość „Pełna” na komputerze bez kodowania na karcie graficznej: odtwarzanie idzie z kopii podglądu, a w pauzie widać klatkę z filmu w pełnej rozdzielczości. Kopia w pełnej jakości nie powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
-            "Kopia w pełnej jakości (na komputerze z kodowaniem na karcie graficznej) powstaje w tle i nie wstrzymuje kopii podglądu kolejnych plików."
+            "Zmieniono jakość „Pełna” bez kodowania na karcie: odtwarzanie idzie z kopii podglądu, a pauza pokazuje pełną rozdzielczość.",
+            "Zmieniono kopię w pełnej jakości: powstaje w tle i nie wstrzymuje kopii podglądu innych plików.",
+            "Poprawiono kolejność kopii podglądu: plik widoczny na ekranie ma pierwszeństwo, a kolejny nie czeka na cały poprzedni."
           ],
           "en": [
-            "Order of preview copies of several files: the file shown in the preview goes first, and the copy of another file waits after the piece it is making. Until now the second file waited until the copy of the first one was finished. Sequence preview.",
-            "“Full” quality on a computer without encoding on the graphics card: playback goes on from the preview copy, and when paused the frame of the film is shown at full resolution. No full-quality copy is made. Sequence preview → “Preview quality” list.",
-            "The full-quality copy (on a computer with encoding on the graphics card) is made in the background and does not hold up the preview copies of other files."
+            "At “Full” quality without encoding on the graphics card, play from the preview copy and show full resolution when paused",
+            "Make full-quality copies in the background without holding up preview copies of other files",
+            "Fix the order of preview copies: the file on screen goes first and the next one no longer waits for the previous one"
           ]
         },
         {
           "version": "0.1.9-beta",
           "date": "2026-12-15",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono kopię długich plików, których okno nie odtwarza (np. HEVC, MKV): powstaje w kawałkach od kursora i od razu gra.",
+                "Przyspieszono rysowanie wykresu dźwięku na osi czasu."
+              ],
+              "en": [
+                "Make preview copies of long files the window can’t play (e.g. HEVC, MKV) in pieces from the cursor, playable at once",
+                "Speed up drawing the audio waveform on the timeline"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano zatrzymany obraz z filmu tam, gdzie kopii jeszcze nie ma – cięcia można ustawiać zaraz po dodaniu pliku.",
+                "Dodano listę plików rozpoznawania mowy z rozmiarami – oba modele można pobrać naraz i przełączać bez pobierania."
+              ],
+              "en": [
+                "Show a still frame from the file where the preview copy isn’t ready, so cuts can be set right after adding a file",
+                "Add a list of speech recognition downloads with sizes, so both models can be downloaded at once and switched freely"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono przygotowanie nowego pliku: na komputerach z mniej niż 12 wątkami nie czeka już na kopię poprzedniego.",
+                "Poprawiono kopię w pełnej jakości: zatrzymuje się po usunięciu pliku albo zmianie jakości."
+              ],
+              "en": [
+                "Fix new files waiting for the previous file’s copy on computers with fewer than 12 threads",
+                "Fix full-quality copies going on after the file was removed or the quality changed"
+              ]
+            }
+          ],
           "pl": [
-            "Zmieniono przygotowanie kopii podglądu długich plików, których okno nie odtwarza samo (np. HEVC, MKV): kopia powstaje w kawałkach po ok. 30 s, od miejsca kursora, a każdy gotowy kawałek można od razu odtwarzać. Dotąd podgląd był pusty do końca całej kopii. Podgląd sekwencji.",
-            "Dodano zatrzymany obraz dla miejsc filmu, których kawałek kopii podglądu jeszcze nie powstał. Obraz spod kursora jest odczytywany wprost z filmu, więc miejsca cięć można ustawiać od razu po dodaniu pliku. Podgląd sekwencji.",
-            "Poprawiono przygotowanie plików: nowy plik jest odczytywany od razu po dodaniu, także wtedy, gdy kopia podglądu innego pliku jeszcze powstaje. Dotąd na komputerach z mniej niż 12 wątkami procesora kolejny plik czekał na koniec kopii poprzedniego.",
-            "Poprawiono kopię w pełnej jakości: nie powstaje dla pliku usuniętego z projektu i jest zatrzymywana po zmianie jakości z „Pełna” na inną. Dotąd mogła obciążać procesor do zamknięcia programu. Podgląd sekwencji → lista „Jakość podglądu”.",
-            "Przyspieszono przygotowanie dźwięku: wykres dźwięku na osi czasu jest liczony z dźwięku podglądu, a nie z ponownie dekodowanego pliku.",
-            "Dodano listę plików rozpoznawania mowy z rozmiarami i polami wyboru: silnik, model szybki, model dokładniejszy, mówcy, karta NVIDIA. Oba modele można pobrać naraz i przełączać bez pobierania. „Napisy” → „Rozpoznaj mowę” oraz „Opcje” → „Rozpoznawanie mowy”.",
-            "Dodano do logu pomiar opóźnienia przewijania osi czasu kółkiem myszy oraz czas odczytu zatrzymanego obrazu z filmu."
+            "Zmieniono kopię długich plików, których okno nie odtwarza (np. HEVC, MKV): powstaje w kawałkach od kursora i od razu gra.",
+            "Przyspieszono rysowanie wykresu dźwięku na osi czasu.",
+            "Dodano zatrzymany obraz z filmu tam, gdzie kopii jeszcze nie ma – cięcia można ustawiać zaraz po dodaniu pliku.",
+            "Dodano listę plików rozpoznawania mowy z rozmiarami – oba modele można pobrać naraz i przełączać bez pobierania.",
+            "Poprawiono przygotowanie nowego pliku: na komputerach z mniej niż 12 wątkami nie czeka już na kopię poprzedniego.",
+            "Poprawiono kopię w pełnej jakości: zatrzymuje się po usunięciu pliku albo zmianie jakości."
           ],
           "en": [
-            "Changed how the preview copy of long files the window cannot play by itself (e.g. HEVC, MKV) is made: in pieces of about 30 s, from the cursor on, and every finished piece plays at once. Until now the preview stayed empty until the whole copy was finished. Sequence preview.",
-            "Added a standing picture for the places of a film whose piece of the preview copy is not made yet. The picture under the cursor is read straight from the film, so cut points can be set as soon as the file is added. Sequence preview.",
-            "File preparation: a new file is read as soon as it is added, also while the preview copy of another file is still being made. Until now, on computers with fewer than 12 processor threads, the next file waited for the copy of the one before it.",
-            "Full-quality copy: it is not made for a file removed from the project and stops when the quality is changed from “Full” to another one. Until now it could load the processor until the program was closed. Sequence preview → “Preview quality” list.",
-            "Faster sound preparation: the waveform on the timeline is computed from the preview sound, not from the file decoded a second time.",
-            "Added a list of speech recognition files with sizes and checkboxes: engine, fast model, more exact model, speakers, NVIDIA card. Both models can be downloaded at once and switched without downloading. “Captions” → “Recognise speech” and “Options” → “Speech recognition”.",
-            "Added to the log: how long the timeline takes to follow the mouse wheel, and how long a standing picture takes to be read from the film."
+            "Make preview copies of long files the window can’t play (e.g. HEVC, MKV) in pieces from the cursor, playable at once",
+            "Speed up drawing the audio waveform on the timeline",
+            "Show a still frame from the file where the preview copy isn’t ready, so cuts can be set right after adding a file",
+            "Add a list of speech recognition downloads with sizes, so both models can be downloaded at once and switched freely",
+            "Fix new files waiting for the previous file’s copy on computers with fewer than 12 threads",
+            "Fix full-quality copies going on after the file was removed or the quality changed"
           ]
         },
         {
           "version": "0.1.8-beta",
           "date": "2026-12-13",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono kolejność kopii: pełna jakość powstaje po kopii podglądu, więc obraz długiego pliku pojawia się szybciej.",
+                "Zmieniono suwak głośności ścieżki: zatrzymuje się na 100%, a strzałki zmieniają głośność co 1%."
+              ],
+              "en": [
+                "Make the full-quality copy after the preview copy so long files show a picture sooner",
+                "Make the track volume slider stop at 100% and move by 1% with the arrow keys"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano wczytywanie napisów z plików .txt i .sub (MicroDVD, MPL2, TMPlayer, SRT).",
+                "Dodano szacowany rozmiar pliku przy automatycznym bitrate na stronie „Eksport”.",
+                "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu."
+              ],
+              "en": [
+                "Add loading captions from .txt and .sub files (MicroDVD, MPL2, TMPlayer, SRT)",
+                "Add an estimated file size for automatic bitrate on the “Export” page",
+                "Add the note “1/2 for now, full copy N%” next to the preview quality list"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono przestój obrazu na cięciach w podglądzie.",
+                "Poprawiono zacinanie po skoku w filmie z rzadkimi klatkami kluczowymi.",
+                "Poprawiono odczyt plików MP4 z uszkodzoną strukturą – podgląd działa od razu, bez kopii.",
+                "Poprawiono podgląd plików z dźwiękiem 5.1 – był o około 8 dB cichszy niż eksport.",
+                "Poprawiono przesuwanie obrazu z pliku graficznego – obraz idzie za ramką w trakcie przeciągania.",
+                "Poprawiono nachodzące na siebie napisy w zakładce „Napisy” → „Wygląd”."
+              ],
+              "en": [
+                "Fix the picture stopping at cuts in the preview",
+                "Fix stuttering after a jump in videos with far-apart keyframes",
+                "Fix reading MP4 files with a damaged structure so they play at once without a copy",
+                "Fix 5.1 sound playing about 8 dB quieter in the preview than in the export",
+                "Fix pictures from image files jumping instead of following the frame while dragged",
+                "Fix overlapping labels in the “Captions” tab"
+              ]
+            }
+          ],
           "pl": [
-            "Poprawiono odtwarzanie podglądu na cięciach: obraz następnego klipu jest przygotowany przed cięciem i pojawia się bez przestoju. Dotąd po cięciu w tym samym pliku obraz stał od 0,1 do 0,5 s. Podgląd sekwencji.",
-            "Poprawiono odczyt plików MP4 z uszkodzoną strukturą, na przykład z danymi dopisanymi na końcu: podgląd korzysta z oryginalnego pliku od razu po dodaniu, bez czekania na kopię podglądu.",
-            "Kopia w pełnej jakości zaczyna powstawać dopiero po kopii podglądu. Dotąd obie powstawały naraz i obraz długiego pliku pojawiał się później.",
-            "Dodano wczytywanie napisów z plików tekstowych .txt i .sub w formatach MicroDVD, MPL2 i TMPlayer oraz z plików .txt z zapisem SRT. Zakładka „Napisy” → „Wczytaj napisy z pliku”.",
-            "Dodano szacowany rozmiar pliku przy automatycznym bitrate. Szacunek poprawia się po każdym eksporcie z automatycznym bitrate. Strona „Eksport” → pole „Bitrate wideo” i kolumna „Rozmiar”.",
-            "Poprawiono zakładkę „Napisy” → „Wygląd”: etykieta „Kolor wyróżnienia” nie nachodzi na pole koloru, a nazwa wybranej pozycji listy nie wchodzi pod strzałkę.",
-            "Poprawiono głośność podglądu plików z dźwiękiem wielokanałowym, na przykład 5.1: dźwięk jest sprowadzany do stereo tak samo jak w eksporcie i w odtwarzaczach. Dotąd podgląd takiego pliku był o około 8 dB cichszy niż wyeksportowany film. Podgląd sekwencji i podgląd źródła.",
-            "Poprawiono przesuwanie obrazu z pliku graficznego: obraz idzie za ramką w trakcie przeciągania. Dotąd przesuwała się sama ramka, a obraz przeskakiwał po puszczeniu przycisku myszy. Podgląd sekwencji → ramka zaznaczonego klipu.",
-            "Suwak głośności ścieżki przeciągany myszą zatrzymuje się na 100% w zakresie od 93% do 107%, co ułatwia powrót do głośności wyjściowej. Klawisze strzałek zmieniają głośność co 1%. Oś czasu → nagłówek ścieżki.",
-            "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu. Jest widoczna, dopóki przy jakości „Pełna” podgląd korzysta z kopii o połowie wysokości, bo kopia w pełnej jakości jeszcze powstaje. Podgląd sekwencji → lista „Jakość podglądu”.",
-            "Poprawiono start odtwarzania po przejściu w inne miejsce filmu, w którym klatki kluczowe są rzadkie: podgląd rusza od razu z kopii podglądu, a oryginał przejmuje obraz, gdy jest gotowy. Dotąd przez pierwsze sekundy obraz się zacinał. Podgląd sekwencji, jakość „Pełna”."
+            "Zmieniono kolejność kopii: pełna jakość powstaje po kopii podglądu, więc obraz długiego pliku pojawia się szybciej.",
+            "Zmieniono suwak głośności ścieżki: zatrzymuje się na 100%, a strzałki zmieniają głośność co 1%.",
+            "Dodano wczytywanie napisów z plików .txt i .sub (MicroDVD, MPL2, TMPlayer, SRT).",
+            "Dodano szacowany rozmiar pliku przy automatycznym bitrate na stronie „Eksport”.",
+            "Dodano informację „Na razie 1/2, kopia pełna N%” obok listy jakości podglądu.",
+            "Poprawiono przestój obrazu na cięciach w podglądzie.",
+            "Poprawiono zacinanie po skoku w filmie z rzadkimi klatkami kluczowymi.",
+            "Poprawiono odczyt plików MP4 z uszkodzoną strukturą – podgląd działa od razu, bez kopii.",
+            "Poprawiono podgląd plików z dźwiękiem 5.1 – był o około 8 dB cichszy niż eksport.",
+            "Poprawiono przesuwanie obrazu z pliku graficznego – obraz idzie za ramką w trakcie przeciągania.",
+            "Poprawiono nachodzące na siebie napisy w zakładce „Napisy” → „Wygląd”."
           ],
           "en": [
-            "Preview playback at cuts: the picture of the next clip is made ready before the cut and comes without a pause. Until now the picture stood for 0.1 to 0.5 s after a cut within the same file.",
-            "MP4 files with a damaged structure, for example with data added after the end, are read: the preview uses the original file as soon as it is added, without waiting for a preview copy.",
-            "The full-quality copy is made after the preview copy, not at the same time. Until now both were made at once and the picture of a long file came later.",
-            "Captions can be loaded from .txt and .sub text files in the MicroDVD, MPL2 and TMPlayer formats, and from .txt files written as SRT. “Captions” tab → “Load captions from a file”.",
-            "The export page shows an estimated file size for automatic bitrate. The estimate gets better after every export with automatic bitrate.",
-            "“Captions” tab → “Look”: the label “Highlight colour” no longer lies over its colour field, and the name of the chosen list item ends before the arrow.",
-            "Preview loudness of files with multichannel sound, for example 5.1: the sound is mixed down to stereo the same way as in the export and in media players. Until now the preview of such a file was about 8 dB quieter than the exported film. Sequence preview and source preview.",
-            "Moving a picture from an image file: the picture follows its frame while it is dragged. Until now only the frame moved and the picture jumped when the mouse button was released. Sequence preview → frame of the selected clip.",
-            "The track volume slider dragged with the mouse stops at 100% between 93% and 107%, which makes it easy to return to the original volume. The arrow keys change the volume by 1%. Timeline → track header.",
-            "Added the note “1/2 for now, full copy N%” next to the preview quality list. It is shown while the “Full” quality still uses the half-height copy because the full-quality copy is being made. Sequence preview → “Preview quality” list.",
-            "Playback start after moving to another place of a film with far keyframes: the preview starts at once from the preview copy, and the original takes over when it is ready. Until now the picture stuttered for the first seconds. Sequence preview, “Full” quality."
+            "Make the full-quality copy after the preview copy so long files show a picture sooner",
+            "Make the track volume slider stop at 100% and move by 1% with the arrow keys",
+            "Add loading captions from .txt and .sub files (MicroDVD, MPL2, TMPlayer, SRT)",
+            "Add an estimated file size for automatic bitrate on the “Export” page",
+            "Add the note “1/2 for now, full copy N%” next to the preview quality list",
+            "Fix the picture stopping at cuts in the preview",
+            "Fix stuttering after a jump in videos with far-apart keyframes",
+            "Fix reading MP4 files with a damaged structure so they play at once without a copy",
+            "Fix 5.1 sound playing about 8 dB quieter in the preview than in the export",
+            "Fix pictures from image files jumping instead of following the frame while dragged",
+            "Fix overlapping labels in the “Captions” tab"
           ]
         },
         {
           "version": "0.1.7-beta",
           "date": "2026-12-10",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Wyłączono listę „Mieszanie” dla klipu na najniższej ścieżce wideo, bo nie ma pod nim obrazu."
+              ],
+              "en": [
+                "Turn off “Blending” for clips on the lowest video track, which have no picture beneath them"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono ostrość pomniejszonego obrazu w podglądzie.",
+                "Poprawiono kolor pola „Upuść, żeby dodać” – było zielone.",
+                "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” pojawia się dopiero po zaznaczeniu tej opcji."
+              ],
+              "en": [
+                "Fix the blurry preview when the picture is shown smaller than its size",
+                "Fix the green background of the “Drop to add” field",
+                "Fix “Speech recognition” showing “Second language” before that option is checked"
+              ]
+            }
+          ],
           "pl": [
-            "Poprawiono ostrość podglądu, gdy obraz jest wyświetlany w mniejszym rozmiarze niż w pliku.",
-            "Poprawiono kolor tła pola „Upuść, żeby dodać” – było zielone, jest w kolorach programu.",
-            "Lista „Mieszanie” jest nieaktywna dla klipu na najniższej ścieżce wideo, ponieważ nie ma pod nim obrazu.",
-            "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” jest ukryte, dopóki nie zaznaczono „W nagraniu występuje drugi język”.",
-            "Opisy na liście zmian napisano od nowa."
+            "Wyłączono listę „Mieszanie” dla klipu na najniższej ścieżce wideo, bo nie ma pod nim obrazu.",
+            "Poprawiono ostrość pomniejszonego obrazu w podglądzie.",
+            "Poprawiono kolor pola „Upuść, żeby dodać” – było zielone.",
+            "Poprawiono okno „Rozpoznawanie mowy”: pole „Drugi język” pojawia się dopiero po zaznaczeniu tej opcji."
           ],
           "en": [
-            "The preview is sharper when the picture is shown smaller than it is in the file.",
-            "The “Drop to add” field has the colours of the program, not a green background.",
-            "The “Blending” list is off on the lowest video track, because there is no picture under the clip there.",
-            "Fixed the “Speech recognition” window: the “Second language” field stays hidden until “The recording has a second language” is checked.",
-            "The Polish texts of the list of changes are written in plainer language."
+            "Turn off “Blending” for clips on the lowest video track, which have no picture beneath them",
+            "Fix the blurry preview when the picture is shown smaller than its size",
+            "Fix the green background of the “Drop to add” field",
+            "Fix “Speech recognition” showing “Second language” before that option is checked"
           ]
         },
         {
           "version": "0.1.6-beta",
           "date": "2026-12-09",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono przycisk „Szukaj aktualizacji”: od razu pokazuje „Sprawdzam…”."
+              ],
+              "en": [
+                "Show “Checking…” as soon as “Look for updates” is clicked"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano zmienną prędkość klipu ustawianą klatkami kluczowymi (wiersz „Prędkość %”, klawisz K).",
+                "Dodano tryby mieszania: Mnożenie, Ekran i Nakładka.",
+                "Dodano „Usuń ciszę…” w menu „Edycja” – lista cichych fragmentów do usunięcia.",
+                "Dodano nazwy znaczników i przycisk „Kopiuj rozdziały” do opisu filmu.",
+                "Dodano bezpieczne strefy TikToka, Reels i Shorts w podglądzie kadru 9:16.",
+                "Dodano zapamiętywanie rozmiaru, położenia i maksymalizacji okna.",
+                "Dodano sprawdzanie wolnego miejsca przed przeniesieniem cache na inny dysk."
+              ],
+              "en": [
+                "Add variable clip speed set with keyframes (the “Speed %” row, K key)",
+                "Add the Multiply, Screen and Overlay blend modes",
+                "Add “Remove silence…” to the “Edit” menu with a list of silent parts to remove",
+                "Add marker names and a “Copy chapters” button for video descriptions",
+                "Add TikTok, Reels and Shorts safe zones to the 9:16 preview",
+                "Remember the size, position and maximized state of the window",
+                "Check free space before moving the cache to another drive"
+              ]
+            },
+            {
+              "type": "removed",
+              "pl": [
+                "Usunięto wybór „Wersje” z karty „Aktualizacje”."
+              ],
+              "en": [
+                "Remove the “Versions” choice from “Updates”"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano zmienną prędkość klipu: klip może przyspieszać i zwalniać w trakcie. Ustawia się ją klatkami kluczowymi w wierszu „Prędkość %” panelu klatek kluczowych (klawisz K).",
-            "Dodano tryby mieszania klipu z obrazem na niższych ścieżkach: Mnożenie, Ekran i Nakładka. Zakładka „Klip” → „Krycie i zanikanie” → „Mieszanie”.",
-            "Dodano polecenie „Usuń ciszę…” w menu „Edycja”. Program wyszukuje ciche fragmenty nagrania, pokazuje ich listę i usuwa z filmu tylko zaznaczone.",
-            "Dodano nazwy znaczników i przycisk „Kopiuj rozdziały”, który kopiuje listę rozdziałów do opisu filmu. Zakładka „Sekwencja” → „Znaczniki”.",
-            "Dodano bezpieczne strefy TikToka, Instagram Reels i YouTube Shorts: podgląd pokazuje obszary zasłaniane przez interfejs tych aplikacji. Zakładka „Sekwencja” → „Kadr”, tylko dla kadru 9:16.",
-            "Okno programu zapamiętuje rozmiar, położenie i maksymalizację.",
-            "Przed przeniesieniem cache na inny dysk program sprawdza, czy jest na nim dość wolnego miejsca.",
-            "Przycisk „Szukaj aktualizacji” od razu pokazuje stan „Sprawdzam…”. Usunięto wybór „Wersje” z karty „Aktualizacje”."
+            "Zmieniono przycisk „Szukaj aktualizacji”: od razu pokazuje „Sprawdzam…”.",
+            "Dodano zmienną prędkość klipu ustawianą klatkami kluczowymi (wiersz „Prędkość %”, klawisz K).",
+            "Dodano tryby mieszania: Mnożenie, Ekran i Nakładka.",
+            "Dodano „Usuń ciszę…” w menu „Edycja” – lista cichych fragmentów do usunięcia.",
+            "Dodano nazwy znaczników i przycisk „Kopiuj rozdziały” do opisu filmu.",
+            "Dodano bezpieczne strefy TikToka, Reels i Shorts w podglądzie kadru 9:16.",
+            "Dodano zapamiętywanie rozmiaru, położenia i maksymalizacji okna.",
+            "Dodano sprawdzanie wolnego miejsca przed przeniesieniem cache na inny dysk.",
+            "Usunięto wybór „Wersje” z karty „Aktualizacje”."
           ],
           "en": [
-            "Speed that changes within a clip: the “Speed %” row of the keyframe panel.",
-            "Blending of layers: multiply, screen, overlay.",
-            "“Remove silence…” in the “Edit” menu: the program finds the silent stretches, shows a list and removes only the ones you check.",
-            "Markers with names and “Copy chapters” for the description of a film.",
-            "Safe zones of TikTok, Reels and Shorts in the preview.",
-            "The window remembers its size, its place and whether it was maximised.",
-            "The program checks the free room before it moves the cache.",
-            "“Look for updates” shows “Checking…” at once; the “Versions” choice is gone from “Updates”."
+            "Show “Checking…” as soon as “Look for updates” is clicked",
+            "Add variable clip speed set with keyframes (the “Speed %” row, K key)",
+            "Add the Multiply, Screen and Overlay blend modes",
+            "Add “Remove silence…” to the “Edit” menu with a list of silent parts to remove",
+            "Add marker names and a “Copy chapters” button for video descriptions",
+            "Add TikTok, Reels and Shorts safe zones to the 9:16 preview",
+            "Remember the size, position and maximized state of the window",
+            "Check free space before moving the cache to another drive",
+            "Remove the “Versions” choice from “Updates”"
           ]
         },
         {
           "version": "0.1.5-beta",
           "date": "2026-12-09",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano wybór folderu cache („Opcje” → „Cache” → „Zmień folder”)."
+              ],
+              "en": [
+                "Add a choice of cache folder (“Options” → “Cache” → “Change folder”)"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono język listy zmian – zmienia się razem z językiem programu."
+              ],
+              "en": [
+                "Fix the list of changes not following the language of the program"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano wybór folderu cache. „Opcje” → „Cache” → „Zmień folder” przenosi cały cache do wskazanego folderu.",
-            "Poprawiono listę zmian: zmienia język razem z programem."
+            "Dodano wybór folderu cache („Opcje” → „Cache” → „Zmień folder”).",
+            "Poprawiono język listy zmian – zmienia się razem z językiem programu."
           ],
           "en": [
-            "The cache in a folder you choose: “Options” → “Cache” → “Change folder” moves all of it.",
-            "The list of changes follows the language of the program."
+            "Add a choice of cache folder (“Options” → “Cache” → “Change folder”)",
+            "Fix the list of changes not following the language of the program"
           ]
         },
         {
           "version": "0.1.4-beta",
           "date": "2026-12-09",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano pytanie o pobranie nowej wersji po uruchomieniu, razem z listą zmian."
+              ],
+              "en": [
+                "Ask whether to download a new version at startup and show what changed"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono „Szukaj aktualizacji” – zawsze pokazuje wynik."
+              ],
+              "en": [
+                "Fix “Look for updates” not always showing a result"
+              ]
+            }
+          ],
           "pl": [
-            "Po uruchomieniu program pyta, czy pobrać nową wersję, i pokazuje listę zmian.",
-            "Przycisk „Szukaj aktualizacji” zawsze pokazuje wynik sprawdzenia."
+            "Dodano pytanie o pobranie nowej wersji po uruchomieniu, razem z listą zmian.",
+            "Poprawiono „Szukaj aktualizacji” – zawsze pokazuje wynik."
           ],
           "en": [
-            "After it starts, the program asks whether to download a new version and shows what changed.",
-            "“Look for updates” always shows the result."
+            "Ask whether to download a new version at startup and show what changed",
+            "Fix “Look for updates” not always showing a result"
           ]
         },
         {
           "version": "0.1.3-beta",
           "date": "2026-12-08",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano listę zmian („Opcje” → „Aktualizacje”).",
+                "Dodano pytanie o ponowne uruchomienie po pobraniu nowej wersji."
+              ],
+              "en": [
+                "Add a list of changes (“Options” → “Updates”)",
+                "Ask to restart after a new version is downloaded"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano listę zmian w kolejnych wersjach. „Opcje” → „Aktualizacje” → „Lista zmian”.",
-            "Po pobraniu nowej wersji program pyta, czy uruchomić się ponownie."
+            "Dodano listę zmian („Opcje” → „Aktualizacje”).",
+            "Dodano pytanie o ponowne uruchomienie po pobraniu nowej wersji."
           ],
           "en": [
-            "A list of changes in “Options” → “Updates”.",
-            "After it downloads a new version, the program asks to restart."
+            "Add a list of changes (“Options” → “Updates”)",
+            "Ask to restart after a new version is downloaded"
           ]
         },
         {
           "version": "0.1.2-beta",
           "date": "2026-12-07",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano samodzielne pobieranie FFmpeg, gdy go brakuje."
+              ],
+              "en": [
+                "Download FFmpeg automatically when it is missing"
+              ]
+            }
+          ],
           "pl": [
-            "Program sam pobiera FFmpeg, gdy go brakuje."
+            "Dodano samodzielne pobieranie FFmpeg, gdy go brakuje."
           ],
           "en": [
-            "The program downloads FFmpeg by itself when it is missing."
+            "Download FFmpeg automatically when it is missing"
           ]
         },
         {
           "version": "0.1.1-beta",
           "date": "2026-12-07",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano aktualizacje: program sprawdza nowe wersje i sam się aktualizuje."
+              ],
+              "en": [
+                "Check for new versions and update automatically"
+              ]
+            }
+          ],
           "pl": [
-            "Dodano aktualizacje: program sprawdza, czy jest nowa wersja, i potrafi sam się zaktualizować."
+            "Dodano aktualizacje: program sprawdza nowe wersje i sam się aktualizuje."
           ],
           "en": [
-            "The program checks for new versions and can update itself."
+            "Check for new versions and update automatically"
           ]
         },
         {
           "version": "0.1.0-beta",
           "date": "2026-12-07",
+          "notice_pl": "Pierwsza wersja beta.",
+          "notice_en": "First beta release.",
+          "groups": [
+            {
+              "type": "added",
+              "pl": [
+                "Dodano zaznaczanie, kopiowanie i wklejanie kilku klatek kluczowych naraz.",
+                "Dodano styl napisów z tłem pod wypowiadanym słowem.",
+                "Dodano blokadę ścieżek, stopklatkę i własne skróty klawiszowe."
+              ],
+              "en": [
+                "Add selecting, copying and pasting several keyframes at once",
+                "Add a caption style with a background behind the spoken word",
+                "Add track lock, freeze frame and custom keyboard shortcuts"
+              ]
+            }
+          ],
           "pl": [
             "Pierwsza wersja beta.",
-            "Klatki kluczowe: dodano zaznaczanie kilku naraz, kopiowanie i wklejanie.",
-            "Napisy: dodano tryb, w którym wypowiadane słowo ma własne tło.",
+            "Dodano zaznaczanie, kopiowanie i wklejanie kilku klatek kluczowych naraz.",
+            "Dodano styl napisów z tłem pod wypowiadanym słowem.",
             "Dodano blokadę ścieżek, stopklatkę i własne skróty klawiszowe."
           ],
           "en": [
-            "First beta version.",
-            "Keyframes: select several at once, copy, and paste.",
-            "Captions: a background behind the spoken word.",
-            "Track lock, freeze frame, and your own keyboard shortcuts."
+            "First beta release.",
+            "Add selecting, copying and pasting several keyframes at once",
+            "Add a caption style with a background behind the spoken word",
+            "Add track lock, freeze frame and custom keyboard shortcuts"
           ]
         }
       ]
