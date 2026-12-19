@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.1.11-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.1.12-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -102,9 +102,11 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Znaczniki: `Z` albo przycisk z zakładką dodaje lub usuwa znacznik w miejscu kursora; `,` i `.` skaczą
   do poprzedniego i następnego. Kursor i klipy przyciągają się do znaczników. Znaczniki zapisują się
   z projektem.
-- Właściwości klipu z dźwiękiem: „Wyrównaj głośność” mierzy zaznaczone klipy i ustawia im jednakową
-  głośność (około −16 LUFS), nigdy powyżej poziomu, przy którym najgłośniejszy moment by się przesterował.
-  Żeby wyrównać całą sekwencję, zaznacz wszystko (`Ctrl`+`A`).
+- Właściwości klipu z dźwiękiem (albo menu klipu): „Wyrównaj głośność” mierzy zaznaczone klipy i ustawia im
+  poziom filmów z internetu (około −14 LUFS, najwyżej 400%). Pojedyncze głośniejsze momenty, które przekroczyłyby
+  pełną skalę, przycisza na chwilę ogranicznik – w podglądzie i w eksporcie tak samo. Żeby wyrównać całą sekwencję,
+  zaznacz wszystko (`Ctrl`+`A`). Gdy odtwarzany klip jest dużo cichszy niż filmy z internetu (poniżej około
+  −20 LUFS), raz na plik pojawia się podpowiedź „Ten klip jest cichy” z przyciskiem „Wyrównaj”.
 - Właściwości klipu z obrazem, „Ułożenie obrazu”: Pozycja (poziomo i pionowo), Skala, Szerokość (po
   wyłączeniu „Proporcje”), Obrót (dowolny kąt, wokół środka obrazu) i Kadrowanie. Wartości to same liczby:
   przeciąga się je w lewo lub w prawo (`Shift` – dziesięć razy szybciej, `Ctrl` – dziesięć razy dokładniej),
@@ -238,7 +240,7 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   myszy przesuwa obraz.
 - Jakość: „Pełna” (oryginał – pełny rozmiar i liczba klatek; plik, którego okno nie umie odtworzyć, dostaje
   osobną kopię do 1080p i 60 kl./s, robioną w tle przy pierwszym wyborze „Pełnej” – do tego czasu obraz jest
-  w „1/2”, a obok listy stoi informacja „Na razie 1/2, kopia pełna N%”), „1/2” (kopia podglądu; zanim powstanie – oryginał), „1/4” (jej mniejsza wersja). Dotyczy tylko
+  w „1/2”, a obok listy stoi informacja „Na razie 1/2, kopia pełna N%”), „1/2” i „1/4” (plik, który karta graficzna dekoduje i odtwarza płynnie, gra z oryginału; kopia podglądu 540 linii – przy „1/4” jej mniejsza wersja – powstaje, gdy oryginał nie nadąża, gdy karta pliku nie dekoduje albo do przewijania filmu z rzadkimi klatkami kluczowymi). Dotyczy tylko
   podglądu, nie eksportu. Kopia pełna powstaje tylko przy wybranej jakości „Pełna”: po zmianie jakości na inną
   albo po usunięciu pliku z projektu jej przygotowanie jest zatrzymywane. Powstaje w tle, jedna naraz, z niskim
   priorytetem i nie wstrzymuje kopii podglądu innych plików.
@@ -282,8 +284,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   wiele ścieżek w „Pełnej”), obraz przechodzi do najbliższej klatki kluczowej zamiast stawać. Dźwięk każdej
   ścieżki składa osobny odtwarzacz w wątku dźwięku – kawałki łączą się co do próbki.
 - Głośność aplikacji u góry okna: 0–100% i przycisk wyciszenia (`M`). Nie wpływa na eksport. Domyślnie 100% – dźwięk
-  filmu ma wtedy ten sam poziom co w pliku i w odtwarzaczach (do 0.1.10 domyślnie było 80%). Kliknięcie w pasek suwaka
-  ustawia głośność w tym miejscu.
+  filmu ma wtedy ten sam poziom co w pliku (do 0.1.10 domyślnie było 80%). Kliknięcie w pasek suwaka ustawia głośność
+  w tym miejscu. Cichy film podgłaśnia się przyciskiem „Wyrównaj głośność” (wyżej), nie tym suwakiem.
 - Dźwięk przy przewijaniu: przy przeciąganiu kursora i przechodzeniu o klatkę słychać krótki fragment (80 ms)
   z miejsca kursora. Wyłącza się w „Opcjach” → „Podgląd” → „Dźwięk przy przewijaniu”.
 - Gdy podgląd nie nadąża (przez 10 s odtwarzania ponad jedna trzecia klatek spóźniona; pauzy i pierwsze 2 s po
@@ -506,6 +508,42 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Okno: min. 1120 × 700.
 
 ## Zmiany w beta_0.1.0
+
+Clip Snapper 0.1.12-beta – cichy film (17.12: „dałem to na 100% i nadal było za cicho”):
+- **Przyczyna.** Film z logu ma około −23 LUFS (zmierzone z dźwięku podglądu; szczyty do −6 dBFS), typowe filmy około
+  −14 LUFS – różnica około 9 dB. Program odtwarzał go 1:1, a stary „Wyrównaj” podnosił go tylko o kilka dB (niżej).
+- **„Wyrównaj głośność” do −14 LUFS.** Dotąd celem było −16 LUFS i nigdy powyżej poziomu, przy którym najgłośniejsza
+  próbka pliku by się przesterowała – w długim nagraniu jeden głośny moment zostawiał cały klip prawie tak cichy jak był.
+  Teraz klip dostaje −14 LUFS (najwyżej 400%, +12 dB), a to, co przekroczy pełną skalę, przycisza ogranicznik. W logu:
+  `loudness: clip N … LUFS (peak … dBFS) -> volume N%`.
+- **Ogranicznik w podglądzie i w eksporcie.** Podgląd: procesor w wątku dźwięku (`mimban-limit`) między miksem ścieżek
+  a suwakiem głośności, 3 ms wyprzedzenia, puszczanie 50 ms; eksport: `alimiter` ffmpeg z tymi samymi czasami na końcu
+  miksu. Próg 0 dBFS: poniżej pełnej skali nic nie zmieniają (eksport sprawdzony próbka w próbkę), a ten sam sygnał
+  podgłośniony o 10 dB daje w obu tę samą głośność. Po zatrzymaniu w logu: `sound: the limiter turned down N ms…`.
+- **Pomiar z dźwięku podglądu.** Głośność liczona według ITU-R BS.1770 (filtr K, bloki 400 ms, bramki −70 LUFS i −10 LU)
+  z gotowego dźwięku podglądu zamiast ponownego dekodowania filmu; długi plik z próbek rozłożonych po całości – sekundy
+  zamiast minut; raz na plik (log z 18.12: każdy plik był mierzony dwa razy, wykład dwa razy naraz). Zgodność z `ebur128`
+  ffmpeg do 0,1 LU. Po przygotowaniu pliku w logu: `loudness about … LUFS`.
+- **Dekodowanie na karcie graficznej przy kopiach podglądu (log ze słabszego komputera z 18.12: GTX 960, HEVC 10-bit).**
+  Pomiar z 0.1.11 („Program sam ustala, czym dekodować”) zostawiał ffmpeg wybór formatu pobieranych klatek z listy;
+  ffmpeg wybierał `yuv420p`, którego żadna karta nie oddaje, więc cuda, d3d11va i dxva2 kończyły się błędem
+  `Invalid output format yuv420p for hwframe download`, a kopie robił procesor. Teraz format jest podany wprost
+  (`nv12` dla 8 bitów; `p010le`, a gdy nie przejdzie – `p016le` dla 10 bitów), a wyniki zapisane przez wcześniejszy
+  pomiar (`decoding.json`) są mierzone od nowa. Wynik w logu: `decoding … on this computer: … – preview copies use …`.
+- **„1/2” i „1/4” bez zbędnych kopii (logi z 18.12).** Plik, który karta graficzna dekoduje, gra przy tych jakościach
+  z oryginału – jak rozdzielczość odtwarzania w Premiere, niższa jakość nie jest powodem do robienia kopii. Dotąd
+  nagranie z gry 56 kl./s grało przy „1/2” z kopii 540p w 30 kl./s, choć karta odtwarzała oryginał bez spóźnionej
+  klatki, a na słabszym komputerze kopia dwugodzinnego filmu zajęła procesor na 10 minut. Kopia powstaje: gdy oryginał
+  nie nadąża (dwa razy po 5 s z ponad 35% klatek spóźnionych – od razu, z komunikatem „Podgląd przechodzi na lżejszą
+  kopię…”, zamiast propozycji niższej jakości; po „Przełącz na 1/2” z „Pełnej” też od razu), gdy karta pliku nie
+  dekoduje, i jak dotąd do przewijania filmu z klatkami kluczowymi rzadziej niż co 1,2 s. W logu: `… does not keep up
+  from the original (N% of the pictures late) – it plays from its preview copy at quality half`.
+- **Kopia zamówiona później nie czyta pliku drugi raz.** Dotąd prośba podglądu o kopię uruchamiała całe przygotowanie
+  pliku od nowa (sprawdzenie pliku i wpisy w logu dwa razy). W logu: `its preview copy is made now (the preview asked
+  for it; the file was read already)`.
+- **Podpowiedź przy cichym klipie.** Gdy przy starcie odtwarzania klip pod kursorem gra ciszej niż około −20 LUFS, raz na
+  plik: „Ten klip jest cichy” z przyciskiem „Wyrównaj” (wyrównuje wszystkie klipy dźwięku tego pliku; `Ctrl`+`Z`
+  cofa).
 
 Clip Snapper 0.1.11-beta – obraz wkrótce po kliknięciu w długim pliku (log z 16.12, FilmCraft 0.21.1):
 - **Głośność podglądu domyślnie 100%.** Dotąd 80%, więc film w programie był cichszy niż w odtwarzaczu (log z 17.12:

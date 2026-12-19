@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.12-beta (2026-12-17)
+
+- Changed “Even out loudness” (clip menu, sound properties): the clip gets the level of films on the internet (about −14 LUFS, up to 400%). One loud moment in the file no longer blocks it – the limiter turns it down. Clip properties → Sound.
+- Added a limiter at the output of the preview and the export: sound that would go over full scale (a clip turned up, several tracks at once) is turned down for a moment instead of distorting. Below full scale it changes nothing.
+- Added a hint for a quiet clip: when the clip playing is much quieter than typical films (below about −20 LUFS), a notice with an “Even out” button appears once per file. Timeline → playback.
+- Changed the loudness measurement: it is counted once per file from the preview sound already made, so a long file is measured in seconds instead of minutes.
+- Fixed the measurement of decoding on the graphics card: every interface was turned down over the format of the frames, so preview copies were always made on the processor (log of 18.12, GTX 960, HEVC 10-bit). Earlier results are measured again.
+- Changed the “1/2” and “1/4” preview quality: a file the graphics card decodes and plays smoothly plays from the original, with no copy made. A copy is made when the original does not keep up – then at once. Under the preview → quality list.
+- Fixed asking for a preview copy: the file is no longer read and described in the log a second time.
+
 ## 0.1.11-beta (2026-12-17)
 
 - Added pictures straight from the film: a file the window does not play by itself (e.g. HEVC in MKV) shows and plays its picture at once at any place, without waiting for the preview copy. The copy goes on being made in the background. A moving cursor shows keyframes on the way. Sequence preview.
