@@ -1,6 +1,6 @@
 # Clip Snapper beta_0.1.0
 
-`ClipSnapper.exe` (wersja 0.2.0-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.2.1-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
 
 ## Zasady
 
@@ -255,7 +255,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   ma plik widoczny w podglądzie, potem pierwszy kawałek każdego nowego pliku, a na końcu reszta: kopia innego pliku
   ustępuje po kawałku, który właśnie robi, i wraca do pracy później. Każdy gotowy kawałek można od razu oglądać
   i odtwarzać, w każdej jakości podglądu. Gdy wszystkie kawałki są gotowe, program składa je w jeden plik kopii
-  (bez ponownego kodowania) i dodaje dźwięk; kawałki są wtedy usuwane. Krótsze pliki dostają kopię w jednym kawałku.
+  (bez ponownego kodowania) i dodaje dźwięk; kawałki są wtedy usuwane. Dźwięk kopii program koduje w tle, gdy tylko
+  jest gotowy dźwięk podglądu – równolegle z kawałkami – więc samo składanie to kopiowanie (od 0.2.1-beta). Krótsze pliki dostają kopię w jednym kawałku.
 - Do dekodowania przy kopiach podglądu i przy obrazie prosto z filmu program używa karty graficznej, gdy ta jest
   wyraźnie szybsza od procesora; sprawdza to sam, raz dla każdego rodzaju pliku, i zapisuje wynik w logu. Pojedyncza
   klatka (pauza, przesuwany kursor) jest zawsze dekodowana procesorem – uruchomienie dekodera karty trwa dłużej.
@@ -424,7 +425,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   krótkim zdaniu na zmianę.
 - Okno programu zapamiętuje rozmiar, położenie i maksymalizację. Gdy ekranu, na którym stało, już nie ma,
   otwiera się na środku.
-- Gdy brakuje `bin\ffmpeg.exe`, u góry okna jest pasek z przyciskiem „Pobierz”; program pobiera FFmpeg sam.
+- Gdy brakuje `bin\ffmpeg.exe`, po uruchomieniu pojawia się okno „Program potrzebuje FFmpeg” z przyciskami „Pobierz (… MB)”
+  i „Później” (od 0.2.0-beta; raz na uruchomienie, gdy na ekranie jest inne okno – zaraz po nim). Do tego u góry okna
+  jest pasek z przyciskiem „Pobierz” i postępem pobierania. Program pobiera FFmpeg sam, ale nigdy bez kliknięcia.
 
 **Sekwencje i projekt**
 
@@ -533,6 +536,32 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 
 ## Zmiany w beta_0.1.0
 
+Clip Snapper 0.2.1-beta – szybsze składanie kopii, ukryte „Źródło”, pełniejszy log (logi z 19–20.12 z dwóch komputerów):
+- **Składanie kopii podglądu.** Na wolniejszym komputerze (i5-6400) składanie 3818 kawałków dwugodzinnego filmu trwało
+  160 s – prawie tyle, co ich zrobienie (185 s). Pomiar tego samego przypadku: z 88 s składania 80 s to kodowanie
+  dźwięku, a zapisanie kawałków jeden za drugim – 11 s. Dźwięk kopii jest teraz kodowany w tle (najniższy priorytet),
+  gdy tylko powstanie dźwięk podglądu, a składanie go tylko dołącza. W teście (film 20 min): składanie 2,4 s. Gdy
+  dźwięku podglądu nie ma na czas, składanie koduje dźwięk jak dotąd. Log: `pieces joined in N s (N pieces, N MB;
+  sound encoded meanwhile in N s, waited for N s)`.
+- **Ukryty podgląd „Źródło”.** Gdy na ekranie był tylko podgląd sekwencji, zatrzymanie odtwarzania sekwencji ustawiało
+  ukrytemu „Źródłu” przypadkowy czas i uruchamiało dla niego dekodowanie filmu (3 starty ffmpeg za każdym razem – log
+  z 19.12). „Źródło” prosi teraz o obraz tylko wtedy, gdy jest widoczne. Przy przesuwaniu kursora klatka kluczowa
+  danego miejsca jest zamawiana raz (bywała dwa razy).
+- **Log – sposób dekodowania przy każdym pliku.** Pomiar „procesor czy karta” jest robiony raz na rodzaj filmu
+  i zapamiętywany, więc log z późniejszego dnia nie mówił, jak dekodowane są jego pliki. Teraz przy każdym pliku, raz
+  na uruchomienie, jest wiersz `[decoding] <id> decoding … – preview copies use … (measured DATA, remembered)` – także
+  gdy kopia jest już gotowa; przy starcie pierwszego pomiaru: `remembered from earlier starts (decoding.json): …`.
+  Przyczyny niedziałania interfejsu karty są poprzedzone wyjaśnieniem (np. „this interface does not decode this kind
+  of film on this card”).
+- **Log – więcej danych.** `what took the time: …` (czasy etapów przygotowania pliku w jednej linii: miniatury, dźwięk
+  podglądu, fale, pierwszy kawałek, wszystkie kawałki, dźwięk kopii, składanie); wiersz `[load]` co 20 s podaje też,
+  ile procesów roboczych programu (ffmpeg, rozpoznawanie mowy) działa, ile procesora zużyły i ile jest wolnej pamięci;
+  `live exec (for …)` i `played straight from the film … for …` mówią, kto prosił o obraz (ścieżka sekwencji, „Źródło”,
+  przed cięciem, kursor w ruchu, pełny rozmiar w pauzie); przy starcie okna: `window engine: WebView2 WERSJA …` oraz
+  `the window decodes by itself (1080p): H.264 …; HEVC 8-bit …; HEVC 10-bit …; AV1 …; VP9 …`; `window: stood still N
+  time(s) …` – gdy okno nie odpowiadało dłużej niż 0,2 s. Ostrzeżenie ffmpeg „Last message repeated” po znanym,
+  nieszkodliwym komunikacie nie trafia już do logu samo, bez treści.
+
 Clip Snapper 0.2.0-beta – nowy folder `mimban_process_beta_0.2.0`, nowa strona eksportu, karta „Sekwencja”
 jak „Klip” (19.12, 18:03), oraz wszystko z niewydanej 0.1.13 (lista zmian od nowa, 15:08; cache, język, teksty, 15:27):
 - **Okno eksportu** w trzech kolumnach z paskiem na dole (opis wyżej, „Eksport”). Nowe: eksport kilku zaznaczonych
@@ -553,6 +582,9 @@ jak „Klip” (19.12, 18:03), oraz wszystko z niewydanej 0.1.13 (lista zmian od
   kopii – mniejszą i z siatki 30 kl./s, czyli czasem wcześniejszą – a potem znów oryginał. Teraz program pamięta,
   że dokładny obraz tego miejsca już jest na ekranie, i go zostawia; kopia pojawia się tylko przy przesuwaniu kursora.
 - **Pliki źródłowe:** program zapamiętuje częstotliwość i kanały dźwięku (z analizy ffmpeg) – dla opisu „Źródło”.
+- **Brakujący FFmpeg** (19.12, 22:15: „powinien wyskoczyć taki pop up jak z aktualizacją żeby nie dało się go
+  przeoczyć”): okno z pytaniem jak przy nowej wersji (opis wyżej, „Pobierz” albo „Później”); domyślnie zaznaczone
+  „Później”, żeby `Enter` niczego nie pobierał.
 - **Poprawki po pierwszym uruchomieniu 0.2.0 (19.12, 20:18–20:21):** listy „Format” i „Klatki/s (FPS)” w karcie
   „Sekwencja” dochodziły do krawędzi panelu albo wychodziły poza nią (zrzut użytkownika; w teście przy oknie
   1684 px) – teraz mieszczą się przy każdej szerokości panelu i mają
@@ -1461,6 +1493,10 @@ komunikat błędu, podsumowanie każdej konwersji, błędy interfejsu oraz ślad
 pobocznych). Na początku: czasy etapów startu i uwaga, gdy poprzednia sesja nie zamknęła się poprawnie; na końcu:
 podsumowanie sesji. Szybkie szukanie problemów: wyszukaj `ERROR`, `WARN`, `FAILED`, `USER MARK` (znacznik
 z `Ctrl`+`Shift`+`M` w Clip Snapperze) albo `previous session`.
+Wydajność (od 0.2.1-beta): `what took the time` (etapy przygotowania pliku), `[load]` (obciążenie procesora, procesy
+robocze, wolna pamięć), `[decoding]` (czym dekodowany jest dany rodzaj filmu – przy każdym pliku), `the window decodes
+by itself` (które rodzaje filmu okno odtwarza bez kopii), `live exec (for …)` (kto prosił o obraz prosto z filmu),
+`stood still` (okno nie odpowiadało).
 
 **Tryb debugowania** („Opcje” → „Logi” → „Tryb debugowania”) jest **domyślnie wyłączony** – nowa instalacja i nowy folder
 zaczynają bez niego (sprawdza to test `t_c2dbg.py`). Włączony dopisuje do logu wiersze `act …` (kliknięcia, zmiany pól)

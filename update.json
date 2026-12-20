@@ -2,32 +2,52 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.2.0-beta",
-      "date": "2026-12-19",
+      "version": "0.2.1-beta",
+      "date": "2026-12-20",
       "notes": [
-        "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
-        "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
-        "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
-        "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian.",
-        "Dodano opis, co się dzieje po przekroczeniu limitu cache, i ostrzeżenie, gdy kopie otwartych plików są większe niż limit.",
-        "Dodano eksport kilku zaznaczonych sekwencji naraz, każdej z jej własnym zakresem { }.",
-        "Dodano na stronie eksportu podgląd sekwencji oraz opis źródła i pliku, który powstanie.",
-        "Poprawiono przeskakiwanie obrazu w podglądzie po kliknięciu w inną kartę albo opcję."
+        "Przyspieszono przygotowanie kopii podglądu długich filmów: dźwięk kopii powstaje w tle, a nie na samym końcu.",
+        "Poprawiono ukryty podgląd „Źródło”: nie dekoduje już filmu po zatrzymaniu odtwarzania sekwencji."
       ],
       "notes_en": [
-        "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
-        "Turn the frame width and height into numbers you can drag, like Position",
-        "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
-        "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is",
-        "Add a note on what happens over the cache limit and a warning when open files alone exceed it",
-        "Add export of several ticked sequences at once, each with its own { } range",
-        "Add a preview of the sequence and a summary of the source and the output file to the export page",
-        "Fix the preview picture jumping after a click on another tab or option"
+        "Speed up preview copies of long films: the copy's sound is made in the background, not at the very end",
+        "Stop the hidden “Source” preview from decoding the film after the sequence stops playing"
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "7bdc1d7a54a15ba58b3e57282dbf54ebe7efcec44e1216bd3644f6583c771c5a",
-      "size": 10875392,
+      "sha256": "247e23a0bbcb772fb85f4ae854bb3c7039a658c295df330c4fb19184e0f81891",
+      "size": 10902528,
       "changes": [
+        {
+          "version": "0.2.1-beta",
+          "date": "2026-12-20",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Przyspieszono przygotowanie kopii podglądu długich filmów: dźwięk kopii powstaje w tle, a nie na samym końcu."
+              ],
+              "en": [
+                "Speed up preview copies of long films: the copy's sound is made in the background, not at the very end"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono ukryty podgląd „Źródło”: nie dekoduje już filmu po zatrzymaniu odtwarzania sekwencji."
+              ],
+              "en": [
+                "Stop the hidden “Source” preview from decoding the film after the sequence stops playing"
+              ]
+            }
+          ],
+          "pl": [
+            "Przyspieszono przygotowanie kopii podglądu długich filmów: dźwięk kopii powstaje w tle, a nie na samym końcu.",
+            "Poprawiono ukryty podgląd „Źródło”: nie dekoduje już filmu po zatrzymaniu odtwarzania sekwencji."
+          ],
+          "en": [
+            "Speed up preview copies of long films: the copy's sound is made in the background, not at the very end",
+            "Stop the hidden “Source” preview from decoding the film after the sequence stops playing"
+          ]
+        },
         {
           "version": "0.2.0-beta",
           "date": "2026-12-19",
@@ -36,12 +56,14 @@
               "type": "changed",
               "pl": [
                 "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+                "Zmieniono pytanie o brakujący FFmpeg: pojawia się w oknie, jak pytanie o aktualizację, a nie tylko na pasku u góry.",
                 "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
                 "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
                 "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian."
               ],
               "en": [
                 "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+                "Ask about a missing FFmpeg in a window, like the update question, not only in the bar at the top",
                 "Turn the frame width and height into numbers you can drag, like Position",
                 "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
                 "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is"
@@ -72,6 +94,7 @@
           ],
           "pl": [
             "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+            "Zmieniono pytanie o brakujący FFmpeg: pojawia się w oknie, jak pytanie o aktualizację, a nie tylko na pasku u góry.",
             "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
             "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
             "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian.",
@@ -82,6 +105,7 @@
           ],
           "en": [
             "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+            "Ask about a missing FFmpeg in a window, like the update question, not only in the bar at the top",
             "Turn the frame width and height into numbers you can drag, like Position",
             "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
             "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is",
@@ -665,32 +689,52 @@
       ]
     },
     "stable": {
-      "version": "0.2.0-beta",
-      "date": "2026-12-19",
+      "version": "0.2.1-beta",
+      "date": "2026-12-20",
       "notes": [
-        "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
-        "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
-        "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
-        "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian.",
-        "Dodano opis, co się dzieje po przekroczeniu limitu cache, i ostrzeżenie, gdy kopie otwartych plików są większe niż limit.",
-        "Dodano eksport kilku zaznaczonych sekwencji naraz, każdej z jej własnym zakresem { }.",
-        "Dodano na stronie eksportu podgląd sekwencji oraz opis źródła i pliku, który powstanie.",
-        "Poprawiono przeskakiwanie obrazu w podglądzie po kliknięciu w inną kartę albo opcję."
+        "Przyspieszono przygotowanie kopii podglądu długich filmów: dźwięk kopii powstaje w tle, a nie na samym końcu.",
+        "Poprawiono ukryty podgląd „Źródło”: nie dekoduje już filmu po zatrzymaniu odtwarzania sekwencji."
       ],
       "notes_en": [
-        "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
-        "Turn the frame width and height into numbers you can drag, like Position",
-        "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
-        "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is",
-        "Add a note on what happens over the cache limit and a warning when open files alone exceed it",
-        "Add export of several ticked sequences at once, each with its own { } range",
-        "Add a preview of the sequence and a summary of the source and the output file to the export page",
-        "Fix the preview picture jumping after a click on another tab or option"
+        "Speed up preview copies of long films: the copy's sound is made in the background, not at the very end",
+        "Stop the hidden “Source” preview from decoding the film after the sequence stops playing"
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban/main/ClipSnapper.exe",
-      "sha256": "7bdc1d7a54a15ba58b3e57282dbf54ebe7efcec44e1216bd3644f6583c771c5a",
-      "size": 10875392,
+      "sha256": "247e23a0bbcb772fb85f4ae854bb3c7039a658c295df330c4fb19184e0f81891",
+      "size": 10902528,
       "changes": [
+        {
+          "version": "0.2.1-beta",
+          "date": "2026-12-20",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Przyspieszono przygotowanie kopii podglądu długich filmów: dźwięk kopii powstaje w tle, a nie na samym końcu."
+              ],
+              "en": [
+                "Speed up preview copies of long films: the copy's sound is made in the background, not at the very end"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Poprawiono ukryty podgląd „Źródło”: nie dekoduje już filmu po zatrzymaniu odtwarzania sekwencji."
+              ],
+              "en": [
+                "Stop the hidden “Source” preview from decoding the film after the sequence stops playing"
+              ]
+            }
+          ],
+          "pl": [
+            "Przyspieszono przygotowanie kopii podglądu długich filmów: dźwięk kopii powstaje w tle, a nie na samym końcu.",
+            "Poprawiono ukryty podgląd „Źródło”: nie dekoduje już filmu po zatrzymaniu odtwarzania sekwencji."
+          ],
+          "en": [
+            "Speed up preview copies of long films: the copy's sound is made in the background, not at the very end",
+            "Stop the hidden “Source” preview from decoding the film after the sequence stops playing"
+          ]
+        },
         {
           "version": "0.2.0-beta",
           "date": "2026-12-19",
@@ -699,12 +743,14 @@
               "type": "changed",
               "pl": [
                 "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+                "Zmieniono pytanie o brakujący FFmpeg: pojawia się w oknie, jak pytanie o aktualizację, a nie tylko na pasku u góry.",
                 "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
                 "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
                 "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian."
               ],
               "en": [
                 "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+                "Ask about a missing FFmpeg in a window, like the update question, not only in the bar at the top",
                 "Turn the frame width and height into numbers you can drag, like Position",
                 "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
                 "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is"
@@ -735,6 +781,7 @@
           ],
           "pl": [
             "Przebudowano stronę eksportu: wybór sekwencji, ustawienia i podgląd są widoczne jednocześnie.",
+            "Zmieniono pytanie o brakujący FFmpeg: pojawia się w oknie, jak pytanie o aktualizację, a nie tylko na pasku u góry.",
             "Zamieniono pola szerokości i wysokości kadru na liczby do przeciągania, tak jak „Pozycja”.",
             "Zamieniono listę bezpiecznych stref na przełącznik i ikony aplikacji, widoczne tylko przy kadrze 9:16.",
             "Ustawiono domyślny limit cache na 20 GB. Wybrane wcześniej „Bez limitu” zostaje bez zmian.",
@@ -745,6 +792,7 @@
           ],
           "en": [
             "Rebuild the export page: the sequences, the settings and the preview are visible at the same time",
+            "Ask about a missing FFmpeg in a window, like the update question, not only in the bar at the top",
             "Turn the frame width and height into numbers you can drag, like Position",
             "Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame",
             "Set the default cache limit to 20 GB; a chosen “No limit” stays as it is",

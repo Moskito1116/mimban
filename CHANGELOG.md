@@ -1,10 +1,21 @@
 # Changelog
 
+## 0.2.1-beta - 2026-12-20
+
+### Changed
+
+- Speed up preview copies of long films: the copy's sound is made in the background, not at the very end
+
+### Fixed
+
+- Stop the hidden “Source” preview from decoding the film after the sequence stops playing
+
 ## 0.2.0-beta - 2026-12-19
 
 ### Changed
 
 - Rebuild the export page: the sequences, the settings and the preview are visible at the same time
+- Ask about a missing FFmpeg in a window, like the update question, not only in the bar at the top
 - Turn the frame width and height into numbers you can drag, like Position
 - Replace the safe zones list with a switch and app icons, shown only for a 9:16 frame
 - Set the default cache limit to 20 GB; a chosen “No limit” stays as it is
