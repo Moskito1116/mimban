@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.3.0-beta - 2026-12-23
+
+### Changed
+
+- Give the program a new look: new colours, icons and typeface, and one way of marking what is chosen
+- Play MKV files from the original at once, without a copy, when the card decodes the codec
+- Skip the preview copy of HEVC and AV1 in MP4 when the window decodes the film on the card
+- Let more files be added while an export runs; the export page is no longer locked
+- Take the system language on the first start: Polish on a Polish system, English otherwise
+- Move the estimate of the export: “Expected size” is now below the preview
+- Show each version in its own box on the “What changed” list
+
+### Added
+
+- Add an introduction at the first start: language, needed files, a place for the cache and animations on how to begin
+- Add a choice of the file's sound track: one track or all together (menu of a working file)
+- Add MP4 export in HEVC and AV1; H.264 stays the default codec
+- Add the export settings “Picture quality” and “Speed”
+- Add the export queue: the settings of each file and removing single files from the queue
+- Add the “Transcript” tab: search a file for words and build the sequence from chosen lines
+- Add multicam: match recordings by their sound and switch cameras with keys 1–9
+- Add beat detection for music: beat marks on the clip and snapping to them
+- Add a description of working files (scene, take, good take, note) that the search looks through
+- Add “Find missing files” for files of a project that were moved elsewhere
+- Add seven skins of the program, from graphite and black to neon (“Options” → “Appearance”)
+- Show a message after linking and unlinking picture and sound
+- Add “Accessibility” to “Options”: colours of clips and markers for seven kinds of colour vision
+- Add the interface scale and the text size (“Options” → “Accessibility”)
+- Add two palettes of clip colours, “Calm” and “High contrast” (“Options” → “Appearance”)
+- Add flags next to the languages in the language list
+- Add a “Major release” badge to versions that open a new line of the program (e.g. 0.2.0)
+- Add “Montage to Premiere” on the export page: a folder with the sequence and its captions to go on with
+
+### Fixed
+
+- Fix the long wait for the folder window when the last folder is on a sleeping or disconnected drive
+
 ## 0.2.1-beta - 2026-12-20
 
 ### Changed

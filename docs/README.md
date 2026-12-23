@@ -1,6 +1,7 @@
-# Clip Snapper beta_0.1.0
+# Clip Snapper
 
-`ClipSnapper.exe` (wersja 0.2.1-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy i eksport klipów.
+`ClipSnapper.exe` (wersja 0.3.0-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
+a od 0.3.0 także narzędzia do dłuższych prac: transkrypt pliku, multicam po dźwięku, rytm muzyki, opis ujęć.
 
 ## Zasady
 
@@ -15,12 +16,13 @@
 - „Opcje” (u góry okna) otwierają okno ustawień: po lewej lista kategorii, po prawej zawartość wybranej
   kategorii. Kategorię wybiera kliknięcie albo strzałki góra/dół (`Home`/`End` – pierwsza/ostatnia).
   Okno zamyka krzyżyk w prawym górnym rogu, `Esc` albo kliknięcie obok okna. Kategorie to między innymi
-  „Ogólne”, „Logi”, „Wygląd” (rozmiary paneli, kolory klipów, pasek narzędzi osi czasu), „Podgląd”, „Eksport”,
-  „Skróty”, „Rozpoznawanie mowy”, „Cache” i „Aktualizacje”.
+  „Ogólne”, „Logi”, „Wygląd” (skórka, rozmiary paneli, kolory klipów, pasek narzędzi osi czasu), „Podgląd”, „Eksport”,
+  „Dostępność” (skala interfejsu, wielkość tekstu, widzenie kolorów), „Skróty”, „Rozpoznawanie mowy”, „Cache” i „Aktualizacje”.
   W kategorii wiersze: opis po lewej, przycisk, lista lub przełącznik po prawej. Wynik akcji
   (np. ile plików usunięto) pokazuje się pod nagłówkiem.
-- „Opcje” → „Ogólne” → „Język programu”: lista (Polski / English). Zmiana działa od razu
-  (plik `%LOCALAPPDATA%\Mimban\settings.json`).
+- „Opcje” → „Ogólne” → „Język programu”: lista z flagami (Polski / English). Zmiana działa od razu
+  (plik `%LOCALAPPDATA%\Mimban\settings.json`). Dopóki nikt nie wybrał języka, program przyjmuje język systemu:
+  polski w polskim Windows, angielski w każdym innym (od 0.3.0-beta; wybór z listy ma pierwszeństwo i jest zapisywany).
 - „Opcje” → „Logi”: ile miejsca zajmują logi, folder z przyciskiem „Pokaż folder”
   i „Wyczyść logi” (zostaje log bieżącej sesji).
   „Czyść logi przy zamykaniu” zostawia 3 ostatnie sesje i każdą, w której był błąd, ostrzeżenie
@@ -124,7 +126,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   a odznaczenie – z powrotem na „Sekwencja”.
 - Kolory klipów: kolor klipu ustawia się w menu klipu (prawy przycisk → „Kolor klipu”: 16 kolorów albo „Domyślny”).
   Klipy wideo i audio mają kolory osobno – kolor wybrany na klipie wideo nie zmienia połączonego z nim dźwięku.
-  Kolory domyślne klipów wideo i audio ustawia się w „Opcjach” → „Wygląd” → „Kolory klipów”.
+  Kolory domyślne klipów wideo i audio ustawia się w „Opcjach” → „Wygląd” → „Domyślne kolory klipów”. Tam też wybiera
+  się paletę: „Stonowana” (domyślna) uspokaja oś czasu, „Kontrastowa” ułatwia odróżnianie klipów. Obie mają te same
+  16 kolorów w innych odcieniach, więc wybór zrobiony na klipach zostaje.
 - Menu klipu: prawy przycisk myszy na klipie na osi czasu (albo `Shift`+`F10` na zaznaczonym klipie).
   Polecenia: Wytnij, Kopiuj, Wklej, Połącz obraz z dźwiękiem / Rozłącz obraz i dźwięk, Wyrównaj głośność,
   Kanały audio (rozwijana lista: Oba kanały, Lewy kanał w obu głośnikach, Prawy kanał w obu głośnikach, Tylko lewy głośnik, Tylko prawy głośnik),
@@ -163,7 +167,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Napisy: przycisk z ikoną napisów na pasku osi czasu, `Shift`+`T` albo dwuklik na ścieżce napisów dodaje napis
   w miejscu kursora (2 s albo do następnego napisu). Ścieżki napisów N1–N6 leżą nad wideo (dodaje się je też
   w menu „+” nad nagłówkami ścieżek); napis przesuwa się, skraca, tnie (`S`), kopiuje i usuwa jak każdy klip.
-  Zakładka „Napisy” we Właściwościach (otwiera się po zaznaczeniu napisu albo kliknięciu nazwy ścieżki):
+  Zakładka „Napisy” we Właściwościach (otwiera się po zaznaczeniu napisu albo kliknięciu nazwy ścieżki): u góry
+  lista „Ścieżka” wybiera ścieżkę napisów (jej ostatnia pozycja dodaje nową), niżej
   lista napisów z polem tekstu i czasami do wpisania (np. `1:02.50`), podświetlony napis pod kursorem,
   ostrzeżenia (ponad 20 znaków na sekundę, więcej niż 2 wiersze, krócej niż 0,8 s), podział w miejscu kursora,
   łączenie z następnym, usuwanie, `Ctrl`+`Enter` – następny napis (na końcu nowy), szukaj i zamień,
@@ -249,7 +254,15 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   wprost z filmu w pełnej rozdzielczości, z kolorami klipu; odtwarzanie w 1/2, pauza w pełnej
   jakości. Obok listy jakości stoi wtedy „Odtwarzanie 1/2, w pauzie pełna”. Gotowa kopia pełna z wcześniejszej
   sesji jest używana.
-- Kopia podglądu długiego pliku, którego okno nie odtwarza samo (na przykład HEVC albo MKV, od 45 sekund), powstaje
+- **MKV bez kopii (od 0.3.0-beta).** Plik MKV z obrazem H.264, HEVC albo AV1 gra od razu z oryginału, tak jak MP4:
+  program raz czyta plik, żeby znaleźć jego klatki (spis trafia do cache, plik `…_vidx.gob`; kolejne otwarcie jest
+  natychmiastowe), a okno dekoduje je na karcie graficznej. Kopia podglądu nie powstaje i nie zajmuje dysku.
+  Warunek: karta dekoduje kodek pliku. Okno mówi to programowi przy starcie; gdy karta kodeka nie dekoduje
+  (np. HEVC na starszej karcie), plik dostaje kopię jak dotąd. To samo dotyczy HEVC i AV1 w MP4: gdy okno
+  dekoduje je na karcie, kopia nie jest już robiona w tle „na wszelki wypadek”. Kopia powstaje nadal, gdy
+  oryginał nie nadąża albo ma klatki kluczowe co kilka sekund (przewijanie). Pliki MKV zapisane nietypowo
+  (skompresowana ścieżka, klatki sklejone w paczki, kodek inny niż trzy wymienione) dostają kopię.
+- Kopia podglądu długiego pliku, którego okno nie odtwarza samo (na przykład AVI albo HEVC bez dekodowania na karcie, od 45 sekund), powstaje
   w kawałkach po około 2 sekundy (pliki `…_e5t00000.mp4`, `…_e5t00001.mp4`…). Pierwszy jest początek filmu, potem kawałek spod kursora i kolejne za nim; po
   przejściu w inne miejsce filmu jego kawałek powstaje jako następny. Gdy powstają kopie kilku plików, pierwszeństwo
   ma plik widoczny w podglądzie, potem pierwszy kawałek każdego nowego pliku, a na końcu reszta: kopia innego pliku
@@ -422,7 +435,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - „Opcje” → „Aktualizacje”: „Szukaj aktualizacji” (zawsze pokazuje wynik), „Aktualizuj automatycznie”,
   „Powiadamiaj o nowej wersji” (wyłączenie obu wyłącza sprawdzanie) i „Lista zmian” w języku programu. Lista zmian
   pokazuje przy każdej wersji datę (RRRR-MM-DD) i grupy „Zmieniono”, „Dodano”, „Usunięto”, „Poprawiono” – po jednym
-  krótkim zdaniu na zmianę.
+  krótkim zdaniu na zmianę. Każda wersja jest w osobnej ramce; wersje, które otwierają nową linię programu (x.y.0,
+  np. 0.2.0), mają znaczek „Duże wydanie” i wyróżnioną ramkę (od 0.3.0-beta).
 - Okno programu zapamiętuje rozmiar, położenie i maksymalizację. Gdy ekranu, na którym stało, już nie ma,
   otwiera się na środku.
 - Gdy brakuje `bin\ffmpeg.exe`, po uruchomieniu pojawia się okno „Program potrzebuje FFmpeg” z przyciskami „Pobierz (… MB)”
@@ -462,15 +476,15 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   do eksportu (dopóki niczego nie zaznaczysz, eksportuje się sekwencja widoczna w podglądzie; „Zaznacz wszystkie”
   zaznacza wszystkie), kliknięcie nazwy pokazuje sekwencję w podglądzie. Pod listą „Eksportuj jako” i „Pliki do
   wyeksportowania” (nazwa, długość, szacowany rozmiar, stan). **W środku**: „Ustawienia eksportu” – nazwa pliku
-  sekwencji z podglądu, folder (kliknięcie zmienia folder), preset (obok ikona zapisu własnego presetu), format i
+  sekwencji z podglądu, folder (pole z ikoną folderu i napisem „Zmień”), preset (obok ikona zapisu własnego presetu), format i
   grupy „Obraz”, „Jakość i rozmiar pliku”, „Dźwięk”, „Napisy” (tylko gdy w projekcie są napisy). **Po prawej**:
   podgląd sekwencji (ten sam obraz co na „Montażu”), pasek czasu z zakresem eksportu, „Zakres” („Cała sekwencja”
   albo „Zakres eksportu { }”), przyciski `{` (początek zakresu, `I`), klatka wstecz, odtwarzanie (`Spacja`), klatka
   naprzód, `}` (koniec zakresu, `O`), powiększenie i pełny ekran (`Esc` wraca); pod spodem „Źródło” (rozmiar i FPS
   sekwencji, częstotliwość i kanały dźwięku pierwszego pliku) i „Plik wynikowy” (format, kodek, rozmiar, FPS; dźwięk
-  zawsze 48 kHz stereo). **Na dole**: liczba plików, łączny czas i rozmiar, postęp eksportu, „Wróć do montażu”,
+  zawsze 48 kHz stereo) oraz „Przewidywany rozmiar”. **Na dole**: liczba plików, łączny czas i rozmiar, postęp eksportu, „Wróć do montażu”,
   „Eksportuj”.
-- „Eksportuj jako”: „Jeden plik na sekwencję” – cała sekwencja (albo jej zakres { }); „Każdy klip osobno” – każdy klip
+- „Eksportuj jako”: „Każda sekwencja osobno” – cała sekwencja (albo jej zakres { }); „Każdy klip osobno” – każdy klip
   jako osobny plik o nazwie sekwencji z dopiskiem `_01`, `_02`… (w sekwencji z podziałem decydują klipy pierwszego
   zajętego boksu; zakres nie działa).
 - Nazwę każdego pliku można zmienić na liście „Pliki do wyeksportowania” (albo w polu „Nazwa pliku” dla sekwencji z
@@ -484,8 +498,8 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   opis limitu; przy X program ostrzega, gdy plik jest dłuższy niż 2:20. Limity sprawdzone 15.11.2026 –
   serwisy je zmieniają, więc w razie odrzucenia pliku warto sprawdzić aktualny limit.
 - Bitrate wideo: automatyczny albo własny (suwak i pole w Mb/s). W obu przypadkach widać szacowany rozmiar:
-  pod „Bitrate” dużym napisem „Około …” – rozmiar tego, co powstanie (przy kilku plikach łącznie i największy plik), a
-  pod nim mniejszym rozmiar na minutę; poza tym przy każdym pliku na liście „Pliki do wyeksportowania” i na dole strony. Przy własnym bitrate rozmiar wynika z ustawienia. Przy automatycznym jest to szacunek:
+  pod podglądem w polu „Przewidywany rozmiar” („Około 19 MB”) – rozmiar tego, co powstanie (przy kilku plikach łącznie
+  i największy plik), a pod nim rozmiar na minutę; poza tym przy każdym pliku na liście „Pliki do wyeksportowania” i na dole strony. Przy własnym bitrate rozmiar wynika z ustawienia. Przy automatycznym jest to szacunek:
   rozmiar zależy od obrazu (ruch, szczegóły), więc program liczy go z tego, ile bitów na piksel klatki zajęły
   poprzednie eksporty z automatycznym bitrate, i poprawia tę liczbę po każdym takim eksporcie (przed pierwszym
   eksportem: 0,1 bita na piksel dla MP4). Rzeczywisty plik może się różnić o kilkadziesiąt procent, zwłaszcza
@@ -495,14 +509,141 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   powtarza się na procesorze („Opcje” → „Eksport” → „Mały limit rozmiaru: koduj dokładniej, ale wolniej” pozwala
   małe limity od razu kodować na procesorze). Gdy karta odmówi, ten sam plik koduje procesor (wpis w logach). Kopie podglądu („1/2”, „1/4”) też
   powstają na karcie, jeśli się da.
-- **Limit rozmiaru pliku**: domyślnie wyłączony (bez limitu). Po włączeniu przełącznika wpisujesz rozmiar w MB
+- **Limit rozmiaru**: domyślnie wyłączony (bez limitu). Po włączeniu przełącznika wpisujesz rozmiar w MB
   i żaden plik go nie przekroczy. Pliki, które
   i tak są mniejsze, zostają bez zmian; pozostałym program obniża bitrate (w razie potrzeby kodując
   dwuprzebiegowo, co trwa dłużej). Jeśli limit jest za mały nawet na sam dźwięk, plik dostaje błąd
   z wyjaśnieniem zamiast przekroczyć limit.
-- Folder docelowy jest pokazany w ramce tuż nad przyciskiem „Eksportuj” („Zmień folder”). Domyślnie:
-  Pulpit; inny folder ustawia „Zmień folder” (tu albo w „Opcjach” → „Eksport”, gdzie jest też powrót do Pulpitu). Istniejące pliki nie są nadpisywane.
+- Folder docelowy jest w polu „Folder” pod nazwą pliku; „Zmień” (albo kliknięcie pola) wybiera inny. Domyślnie Pulpit;
+  folder można też ustawić w „Opcjach” → „Eksport”, gdzie jest powrót do Pulpitu. Istniejące pliki nie są nadpisywane.
+- **Okna wyboru pliku i folderu** otwierają się w ostatnio używanym miejscu, ale tylko gdy dysk odpowie w 0,7 s. Gdy nie
+  odpowie (dysk uśpiony albo odłączony), okno otwiera się na Pulpicie. Log: `window … opens in …`, `dialog closed after … s`.
 - Przerwy między klipami i puste boksy wychodzą jako czarny obraz i cisza.
+- **Kodek (od 0.3.0-beta).** Grupa „Obraz” → „Kodek” (tylko MP4): „H.264 – działa wszędzie” (domyślny), „HEVC (H.265)”
+  i „AV1”. Dwa nowe kodeki dają mniejszy plik przy tym samym obrazie, ale nie każde urządzenie i nie każdy program
+  je odtworzy – pod listą stoi o tym uwaga. Kodek jest ustawieniem jawnym:
+  - program nigdy nie zapisze innego kodeka niż wybrany; po eksporcie sprawdza kodek gotowego pliku;
+  - wybranie presetu z listy zawsze wraca do H.264 (własny preset pamięta swój kodek);
+  - kodek widać w trzech miejscach: w podsumowaniu na dole („MP4 (HEVC), łącznie…”), w opisie wyniku pod
+    podglądem i przy pliku w kolejce;
+  - kodek, którego ten komputer nie zakoduje, jest na liście wyszarzony; gdy projekt z innego komputera ma taki
+    kodek, eksport jest zablokowany z komunikatem.
+  „Kodowanie” działa jak dotąd („Karta graficzna, gdy jest dostępna” albo „Procesor”): HEVC i AV1 koduje karta
+  NVIDIA, gdy to umie, inaczej procesor – zawsze w wybranym kodeku. Z limitem rozmiaru HEVC i AV1 są
+  dopasowywane kolejnymi podejściami z niższym bitrate na tym samym koderze.
+- **„Jakość obrazu” i „Szybkość” (od 0.3.0-beta).** „Jakość obrazu” (przy bitrate „Automatyczny”):
+  „Najwyższa”, „Wysoka”, „Standardowa” (jak dotąd), „Niższa”. „Szybkość”: „Niższa” (wolniej, mniejszy
+  plik), „Standardowa” (jak dotąd), „Wyższa”. Przy obu ustawieniach „Standardowa” H.264 i WebM
+  wychodzą dokładnie tak jak w poprzednich wersjach.
+- **Kolejka eksportu (od 0.3.0-beta).** W trakcie eksportu strona nie jest zablokowana: można zmienić ustawienia,
+  zaznaczyć inne sekwencje i kliknąć „Dodaj do kolejki” – pliki dołączą z ustawieniami z chwili dodania. Pod
+  „Plikami do wyeksportowania” jest lista „Kolejka eksportu”: nazwa, długość, ustawienia (np. „MP4, HEVC, 1080p”),
+  stan. Krzyżyk przy pliku usuwa go z kolejki albo przerywa tylko jego; „Anuluj wszystko” zatrzymuje całość.
+  Postęp widać też przy zakładce „Eksport” u góry, więc w tym czasie można wrócić do montażu. „Wyczyść listę”
+  chowa zakończoną kolejkę.
+
+**Ścieżki dźwięku pliku** (od 0.3.0-beta)
+
+- Plik może mieć kilka ścieżek dźwięku: nagranie z grą i mikrofonem osobno, film w kilku językach. Dotąd program
+  brał zawsze pierwszą. Przy takim pliku na liście „Pliki robocze” jest przycisk z falą; otwiera menu pliku, w
+  którym „Dźwięk pliku” wymienia ścieżki (numer, nazwa, język, kodek, układ kanałów) i „Wszystkie ścieżki razem”.
+- Wybór dotyczy całego pliku: podglądu, obrazu dźwięku na osi czasu, pomiaru głośności, rozpoznawania mowy
+  i eksportu. Jest zapisywany w projekcie. „Wszystkie ścieżki razem” miesza ścieżki bez ściszania.
+- Dźwięk każdego wyboru zostaje w cache, więc powrót do poprzedniej ścieżki nie dekoduje filmu od nowa.
+
+**Rytm muzyki** (od 0.3.0-beta; menu pliku roboczego → „Wykryj rytm”)
+
+- Program analizuje dźwięk pliku: tempo (uderzenia na minutę) i miejsce każdego uderzenia. Na klipach audio tego
+  pliku pojawiają się kreski uderzeń; dłuższa i jaśniejsza kreska zaczyna takt (co cztery uderzenia, licząc od
+  uderzenia z najmocniejszym basem). Przy małym powiększeniu widać same takty.
+- Z włączonym przyciąganiem (`N`) klipy, krawędzie i cięcia przyciągają się do uderzeń tak jak do krawędzi klipów.
+- „Ukryj rytm” wyłącza kreski i przyciąganie dla pliku. Gdy plik nie ma równego rytmu (mowa, szum), program to mówi.
+- Ograniczenia: jedno tempo na cały plik (utwór, który wyraźnie zwalnia albo przyspiesza, będzie się rozjeżdżał);
+  takt liczony zawsze po cztery; części utworu (zwrotka, refren) nie są rozpoznawane. Klipy ze zmienną prędkością
+  nie pokazują kresek.
+
+**Multicam – kilka nagrań tego samego wydarzenia** (od 0.3.0-beta)
+
+- Zaznacz na liście „Pliki robocze” co najmniej dwa pliki z dźwiękiem (`Ctrl` + kliknięcie), w tym jeden z obrazem,
+  i wybierz z menu „Zsynchronizuj po dźwięku”. Program porównuje dźwięk plików i ustawia je na wspólnej osi czasu
+  (w teście: do 20 ms). Plik, którego dźwięk nie pasuje do pozostałych, jest wymieniony w komunikacie i pominięty.
+- Powstaje nowa sekwencja „Multicam”: na V1 kamera 1, na A1 dźwięk – z osobnego rejestratora, jeśli był wśród
+  plików, inaczej z kamery 1. Nad osią czasu jest pasek kamer: miniatura, numer i nazwa każdej kamery.
+- Przełączanie: klawisze `1`–`9` albo kliknięcie kamery na pasku tną w miejscu kursora i od tego miejsca obraz
+  pochodzi z wybranej kamery, zsynchronizowany z resztą. Działa też w trakcie odtwarzania. Powrót do kamery, która
+  jest po drugiej stronie cięcia, skleja kawałki. Kamera, która w danym miejscu nie nagrywała, jest przygaszona
+  i program odmawia z komunikatem.
+- „Dźwięk” po prawej stronie paska wybiera, z którego nagrania pochodzi dźwięk całej sekwencji.
+- Kawałki na V1 to zwykłe klipy: można je przesuwać, przycinać i kolorować jak inne.
+- Ograniczenie: miniatury na pasku kamer pochodzą z miniatur osi czasu (jedna na 2 s) – to nie jest podgląd na żywo
+  wszystkich kamer naraz.
+
+**Transkrypt pliku** (od 0.3.0-beta; „Właściwości” → „Napisy” → zakładka „Transkrypt”, obok „Lista” i „Wygląd”; także menu pliku → „Transkrypt pliku”)
+
+- Transkrypt należy do pliku, nie do sekwencji: zakładka pokazuje transkrypt pliku wybranego w „Plikach roboczych”,
+  a gdy żaden nie jest wybrany – pliku klipu zaznaczonego na osi czasu. „Rozpoznaj mowę w pliku” otwiera to samo okno
+  rozpoznawania mowy co przy napisach (język, model, mówcy), ale rozpoznaje cały plik, nie sekwencję.
+- Transkrypt to wypowiedzi z czasem i numerem mówcy. Słowo wypowiadane właśnie w „Źródle” jest podkreślone.
+- Kliknięcie słowa przenosi „Źródło” do tego słowa. Kliknięcie czasu przy wypowiedzi zaznacza ją całą; przeciągnięcie
+  po słowach albo `Shift` + kliknięcie zaznacza dowolny fragment. Pod listą pojawia się zakres i jego długość.
+- „Wstaw do sekwencji” dokłada zaznaczony fragment pliku na koniec sekwencji (z zapasem 0,1 s) – sekwencję można
+  złożyć z wybranych zdań; panel zostaje przy tym na transkrypcie. „Ustaw zakres” ustawia ten fragment jako zakres w „Źródle”.
+- Szukanie: pole u góry, `Enter` – następne wystąpienie, `Shift+Enter` – poprzednie. Wielkość liter, polskie znaki
+  i interpunkcja nie mają znaczenia; kilka słów szuka słów stojących obok siebie. „Także podobnie brzmiące”
+  znajduje też słowa pisane inaczej, a brzmiące podobnie (może / morze, ó / u, rz / ż, ch / h) i różniące się
+  jedną literą.
+- Transkrypt jest zapisywany w projekcie.
+
+**Opis plików i brakujące pliki** (od 0.3.0-beta)
+
+- Menu pliku roboczego → „Opis pliku…”: scena, ujęcie, „Dobre ujęcie” i notatka (przy kilku zaznaczonych plikach
+  – dla wszystkich naraz). Opis stoi pod nazwą pliku, dobre ujęcie ma gwiazdkę. Pole „Szukaj…” nad listą szuka
+  także po opisie.
+- Gdy projekt ma pliki, których nie ma już w zapisanym miejscu, program mówi o tym po otwarciu. Prawy przycisk
+  myszy na pustym miejscu listy plików → „Znajdź brakujące pliki…”: wskazujesz folder, program szuka w nim
+  (i w podfolderach) plików o tych samych nazwach i podpina je do klipów, opisów i transkryptów.
+
+**Montaż do Premiere** (od 0.3.0-beta; przycisk na stronie „Eksport”, obok „Eksportuj”)
+
+Zapisuje zaznaczone sekwencje do dalszej pracy w Premiere. Powstaje nowy folder `<nazwa>_Premiere`; filmy zostają na swoim
+miejscu, montaż tylko na nie wskazuje. Działa też w trakcie eksportu.
+
+| Plik | Do czego |
+|---|---|
+| `<sekwencja>.xml` | montaż: w Premiere **File → Import** |
+| `<sekwencja>_N1.srt`, `_N2.srt`… | napisy każdej widocznej ścieżki; przeciągnij plik na początek sekwencji |
+| `<sekwencja>_N2_slowa.mov` | „Napisy słowo po słowie jako wideo”: przezroczyste tło, już wstawione na najwyższą ścieżkę |
+| `filmy\` | „Zapisz też kopie plików MKV, FLV i WebM”: ten sam obraz w pliku MOV albo MP4 (Premiere nie otwiera tamtych) |
+| `teksty\`, `<sekwencja>_teksty.srt` | ramki tekstowe jako obrazy oraz ich treść |
+| `kolory\*.cube` | kolory klipów jako tabele LUT |
+| `Raport.txt` | co ustawić ręcznie i jak wczytać całość |
+
+- Przenoszą się: cięcia, ścieżki, połączenie obrazu z dźwiękiem, położenie, skala, obrót, kadrowanie, krycie, zanikanie,
+  głośność, klatki kluczowe, stała prędkość, podział kadru, wybrana ścieżka dźwięku pliku (kilka naraz – każda na osobnej
+  ścieżce), znaczniki i zakres eksportu. Ukryte i wyciszone ścieżki są pomijane, tak jak w filmie.
+- Raport wymienia to, czego nie da się przenieść: kolory (zapisane jako LUT), prędkość zmienną w trakcie klipu (zostaje
+  średnia), tryby mieszania, zaokrąglone rogi kamery, głośność ponad 398%.
+- Napisy jako grafiki: w Premiere zaznacz je na ścieżce i wybierz **Graphics and Titles → Upgrade Caption to Graphic**.
+- Wideo z napisami zajmuje dużo miejsca: w próbach 1080p ok. 150–250 MB na minutę. Kopie filmów są co najmniej tak duże jak
+  oryginały. Obrazu WebM w VP9 lub VP8 nie da się skopiować bez kodowania – taki plik jest wymieniony w raporcie.
+- Sprawdzone w Premiere (23.12, jeden montaż z pliku MP4 60 kl./s): cięcia, obraz, kolory i głośność takie same jak w filmie
+  z Clip Snappera. Klipy były o 2 klatki późniejsze, bo obraz nagrania zaczyna się 33 ms po dźwięku, a Premiere liczy czas od
+  pierwszego obrazu. Program uwzględnia teraz tę różnicę (sprawdzone testem, nie w samym Premiere).
+
+**Wprowadzenie przy pierwszym uruchomieniu** (od 0.3.0-beta)
+
+Okno otwiera się samo na komputerze, na którym program nie ma jeszcze ustawień. Później jest w „Pomoc” (`F1`) → „Jak zacząć” →
+„Pokaż wprowadzenie”.
+
+1. **Start** – czym jest program i wybór języka (domyślnie język systemu).
+2. **Potrzebne pliki** – pobranie FFmpeg i sprawdzenie, czy jest nowsza wersja. Pobieranie trwa w tle; po ponownym uruchomieniu
+   z nową wersją wprowadzenie wraca do tego samego kroku. Inne pytania programu czekają, aż okno się zamknie.
+3. **Cache** – folder, wolne miejsce na dysku i limit rozmiaru.
+4. **Jak zacząć** – pięć zakładek (dodaj pliki, potnij nagranie, ułóż obraz, dodaj napisy, zapisz film) z animacją interfejsu.
+   Animację można zatrzymać, a kliknięcie opisu przenosi ją do tego miejsca. Gdy w Windows wyłączone są efekty animacji,
+   nie rusza sama.
+
+„Pomiń wprowadzenie” i `Esc` zamykają okno.
 
 **Dobrze wiedzieć**
 
@@ -532,9 +673,61 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Plik podmieniony na dysku, gdy jest otwarty w projekcie, jest wykrywany po powrocie do okna programu
   i przed eksportem: podgląd, miniatury i długość odświeżają się same.
 - Jakość „1/4” powstaje w tle przy pierwszym użyciu; do tego czasu widać zwykłą kopię.
-- Okno: min. 1120 × 700.
+- Okno: min. 1120 × 700; przy innej skali interfejsu najmniejsze okno zmienia się razem z nią, najwyżej do wielkości ekranu.
 
-## Zmiany w beta_0.1.0
+## Zmiany
+
+Clip Snapper 0.3.0-beta – nowy folder `mimban_process_beta_0.3.0` (20.12):
+- **Nowy wygląd (23.12).** Stonowany granat, pełne ikony i krój Roboto. Zasady wspólne dla wszystkich ekranów: niebieski
+  oznacza to, co wybrane (zakładki, narzędzia, wiersze list i menu); pola do wpisywania są ciemne i wklęsłe, przyciski
+  jaśniejsze i wypukłe; usuwanie to zawsze kosz; aktualny napis i klatki kluczowe są żółte, kursor – koralowy. Odtwarzanie
+  stoi na środku pod podglądem („Źródło”, „Sekwencja”, „Eksport”). Podpowiedź pokazuje skrót jako osobny klawisz. Ścieżkę
+  napisów wybiera się z listy „Ścieżka”. „Utnij” ma przyciski „Do kursora” i „Od kursora”. Okna, które usuwają pliki albo
+  sekwencje, mają czerwony przycisk. Style nowego wyglądu są w `web/look.css`, test w `tests/t_770.py` (kontrast tekstu
+  co najmniej 4,5 : 1, napisy przycisków i list mieszczą się po polsku i po angielsku). Oś czasu
+  ma jeden kolor tła (#080a10), panele – #131722; ścieżki dzieli cienka linia, a kreski czasu są tylko na podziałce.
+- **Skórki (23.12).** „Opcje” → „Wygląd” → „Skórka”: Granatowa (domyślna), Grafitowa, Czarna, Fioletowa, Neonowa, Szmaragdowa
+  i Miedziana, w dwóch grupach: domyślne i kolorowe. Skórka zmienia od razu kolory całego programu i paska tytułu okna (Windows 11), nie zmienia filmu ani kolorów
+  klipów. Program ją pamięta, także w nowych projektach. Kolory są w `web/skins.css`, zapisuje je `tools/skins.py`; test `tests/t_780.py`
+  mierzy kontrast w każdej skórce.
+- **Wielkość interfejsu i tekstu (23.12).** „Opcje” → „Dostępność” → „Wielkość”. „Skala interfejsu” (80–200%) zmienia cały program:
+  tekst, przyciski, panele i oś czasu. Lista pokazuje tylko skale, które mieszczą się na ekranie z oknem, np. do 150% na Full HD
+  bez skalowania w Windows. „Wielkość tekstu” (90–130%) zmienia sam tekst, a panele boczne poszerzają się razem z nim. Obie
+  działają od razu, można je łączyć i program je pamięta. Film w podglądzie i w eksporcie się nie zmienia. Test: `tests/t_790.py`.
+- **Widzenie kolorów (23.12).** „Opcje” → „Dostępność” → „Rodzaj”: deuteranomalia, deuteranopia, protanomalia, protanopia,
+  tritanomalia, tritanopia i achromatopsja. Program zmienia wtedy 16 kolorów klipów, znaczniki, kursor i „Solo” na takie, które
+  przy danym widzeniu da się odróżnić; próbka jest pod wyborem. Paleta klipów w „Wyglądzie” jest w tym czasie wyłączona. Obraz
+  w podglądzie i w eksporcie się nie zmienia. Kolory liczy `tools/cvd.py` (symulacja Machado, Oliveira i Fernandes 2009). Przy
+  achromatopsji kolory różnią się tylko jasnością, więc 16 kolorów klipów jest mniej odległych niż przy innych rodzajach.
+- **Drobne poprawki wyglądu (23.12).** Pole zmiany nazwy sekwencji nie zasłania opisu pod nim; kółko przełączników stoi na środku;
+  „Debug” na górnym pasku wygląda jak „Wyczyść” w „Logach”, tylko z żółtą ramką i napisem, bez wypełnienia; po połączeniu i rozłączeniu obrazu z dźwiękiem widać komunikat.
+- **Palety kolorów klipów (23.12).** „Opcje” → „Wygląd” → „Paleta”: „Stonowana” albo „Kontrastowa”.
+- **Wprowadzenie przy pierwszym uruchomieniu (23.12).** Cztery kroki w jednym oknie; animacje rysuje program (bez plików wideo).
+- **Montaż do Premiere (23.12).** Nowy przycisk na stronie „Eksport”: folder z sekwencją, napisami i raportem do dalszej pracy.
+- **Okna wyboru folderu (23.12).** Otwarcie okna przy folderze z nieaktywnego dysku trwało w logu 30 s. Program sprawdza teraz,
+  czy folder odpowiada, i w razie czego otwiera Pulpit.
+- **Strona „Eksport” (23.12).** Krótsza grupa „Jakość i rozmiar pliku”, pole folderu z napisem „Zmień”; menu „Widok” z ikonami układów.
+- **MKV bez kopii podglądu.** Nowy spis klatek dla plików MKV (H.264, HEVC, AV1), porównany w testach z ffprobe klatka
+  po klatce (bajty, czas, klatki kluczowe). Okno mówi programowi, co dekoduje na karcie; takie pliki w MP4, MOV i MKV
+  nie dostają kopii. Log: `frames of the MKV found in N s (N frames, N keyframes, …)`.
+- **Ścieżki dźwięku pliku.** Lista ścieżek czytana przy dodaniu pliku, wybór w menu pliku, zapis w projekcie.
+  Log: `N sound tracks (…) – used: […]`.
+- **Eksport: HEVC i AV1, jakość, szybkość.** Kodery: karta NVIDIA (`hevc_nvenc`, `av1_nvenc`, sprawdzane próbą przy
+  starcie) albo procesor (`libx265`, `libsvtav1` lub `libaom-av1` – zależnie od ffmpeg). Kodek gotowego pliku jest
+  sprawdzany.
+- **Kolejka eksportu.** Eksport uruchomiony w trakcie innego dołącza do kolejki; pojedynczy plik można usunąć.
+- **Rytm muzyki, multicam, transkrypt, opis plików, brakujące pliki** – opisane wyżej.
+- Zmiany przygotowane jako 0.2.2-beta (nieopublikowana) weszły do tej wersji:
+
+Clip Snapper 0.2.2-beta – język i lista zmian (20.12, 16:01):
+- **Flagi przy językach.** Lista „Język programu” pokazuje flagę przy każdym języku i przy wybranym (rysowane
+  w programie – znaki flag nie wyświetlają się w Windows).
+- **Język systemu przy pierwszym uruchomieniu.** Bez zapisanego wyboru program pyta system o język interfejsu
+  (Windows: `GetUserDefaultUILanguage`): polski → polski, każdy inny → angielski. Wybór z „Opcji” jest zapisywany
+  i ma pierwszeństwo; kto już używał programu, ma swój język bez zmian. W logu: `language: en (from the system,
+  "en-US"; none chosen yet; …)` albo `(chosen in the options; …)`.
+- **Lista zmian w ramkach.** Każda wersja w osobnej ramce z odstępem; znaczek „Duże wydanie” przy wersjach x.y.0
+  obok znaczków „Nowa” i „Zainstalowana”.
 
 Clip Snapper 0.2.1-beta – szybsze składanie kopii, ukryte „Źródło”, pełniejszy log (logi z 19–20.12 z dwóch komputerów):
 - **Składanie kopii podglądu.** Na wolniejszym komputerze (i5-6400) składanie 3818 kawałków dwugodzinnego filmu trwało
@@ -927,7 +1120,7 @@ Clip Snapper 6.0.0 (folder `mimban_process_v9`; Audio i Video Batch Processor be
 - **Jeszcze nie w tej wersji:** panel klatek kluczowych (skala, pozycja, krycie, głośność w czasie) i ręczne
   czasy słów w napisach – następne wydania v9.
 
-## Zmiany w v8
+## Zmiany w v8 (archiwalne)
 
 Clip Snapper 5.0.10:
 - Wersja angielska: komunikaty po wyborze czcionki („Caption font: …”, „Text frame font: …”) i po włączeniu
@@ -1512,7 +1705,8 @@ Windows 10/11 x64, Microsoft Edge WebView2 Runtime (wbudowany w Windows 11).
 - FFmpeg: GPL v3 (`bin\FFMPEG_LICENSE.txt`) – osobny program uruchamiany przez Clip Snappera.
 - sherpa-onnx (github.com/k2-fsa/sherpa-onnx), Apache 2.0, z modelami pyannote segmentation 3.0 (MIT) i 3D-Speaker CAM++ (Apache 2.0) – pobierane osobno na życzenie.
 - whisper.cpp (github.com/ggml-org/whisper.cpp), MIT, i modele Whisper (OpenAI), MIT – pobierane osobno na życzenie, nie są częścią paczki.
-- Ikony: Lucide (lucide.dev), ISC. Krój pisma: Plus Jakarta Sans, SIL OFL.
+- Ikony: Phosphor Fill (phosphoricons.com), MIT, i ikony narysowane dla programu; w oknie „Opcje” zapasowo Lucide (lucide.dev), ISC.
+- Kroje pisma: Roboto (okno programu), SIL OFL, i Plus Jakarta Sans (napisy i ramki tekstowe w filmie), SIL OFL.
 - go-webview2 (github.com/jchv/go-webview2), MIT – z dopisaną obsługą przeciągania plików.
 
 ## Budowanie ze źródeł
