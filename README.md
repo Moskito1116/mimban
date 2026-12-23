@@ -1,4 +1,4 @@
-# Clip Snapper
+# Mimban Clip Snapper
 
 A small video editor for Windows. Cut clips, add captions, and export.
 
