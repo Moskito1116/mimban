@@ -2,52 +2,119 @@
   "app": "clipsnapper",
   "channels": {
     "beta": {
-      "version": "0.3.1-beta",
+      "version": "0.3.2-beta",
       "date": "2026-12-24",
       "notes": [
-        "Zmieniono układ „Montażowy”: „Właściwości” są stale otwarte obok podglądów.",
-        "Zmieniono cięcie: zaznaczony klip zostaje zaznaczony po przecięciu, więc następne cięcie nie rusza innych ścieżek.",
-        "Zmieniono wprowadzenie: kroki mają numery, a nazwa i opis kroku animacji stoją nad obrazem.",
-        "Zmieniono krok „Cache” we wprowadzeniu: wyjaśnia, że cache zajmuje miejsce na dysku i jak je zwolnić.",
-        "Zmieniono nazwę pola „Początek s” na „Miejsce na osi”.",
-        "Zmieniono przyciski „Do kursora” i „Od kursora”: mają ikony.",
-        "Dodano „Przyciąganie do rytmu” na pasku osi czasu: klipy, cięcia i kursor trafiają w uderzenia muzyki.",
-        "Dodano „Wykryj rytm” w menu klipu audio na osi czasu.",
-        "Dodano klatki kluczowe obrotu i szerokości obrazu.",
-        "Dodano panel powiadomień pod dzwonkiem: zbiera komunikaty programu i pokazuje, co teraz trwa.",
-        "Dodano skórkę „Ciemny granat”.",
-        "Dodano siedem trybów mieszania obrazu, między innymi „Różnica” i „Ostre światło”.",
-        "Dodano we wprowadzeniu zakładki o miejscu na dysku, cięciu do rytmu i animowaniu obrazu.",
-        "Naprawiono dodawanie pliku przy włączonym „Nadpisywaniu”: klip trafia w wybrane miejsce, a nie na koniec.",
-        "Naprawiono „Mieszanie”: lista jest wyłączona, gdy pod klipem nie ma innego obrazu.",
-        "Naprawiono skróty klawiszowe w dymkach: klawisz jest czytelny.",
-        "Naprawiono dymki: jednoliterowe słowa nie zostają na końcu wiersza.",
-        "Naprawiono odstęp pod przełącznikiem „Montaż / Eksport”: jest taki sam jak między panelami."
+        "Zmieniono wskaźnik głośności ścieżki: pokazuje decybele.",
+        "Zmieniono pole głośności klipu: obok procentów widać decybele, także w nazwie klipu na osi czasu.",
+        "Dodano linię głośności na klipach audio: przeciągnięcie zmienia głośność, Ctrl + kliknięcie stawia klatkę kluczową.",
+        "Dodano „Ścisz muzykę pod mową”: muzyka schodzi niżej tam, gdzie na innej ścieżce słychać mowę.",
+        "Dodano „Automatyczny miks”: mowa dostaje równą głośność, a muzyka jest cichsza i schodzi niżej pod mową.",
+        "Dodano „Montaż do rytmu”: z zaznaczonych plików i muzyki powstaje sekwencja z ujęciami zmienianymi na uderzeniach.",
+        "Dodano klatki kluczowe przycięcia i kolorów klipu, w podglądzie i w eksporcie.",
+        "Dodano „Sprawdź film”: lista przerw, czarnych i stojących klatek, brakujących plików, pomyłek w napisach i głośności.",
+        "Dodano sprawdzanie osi czasu przed każdym eksportem (do włączenia w oknie „Sprawdź film”).",
+        "Dodano menu „Co pokazuje oś czasu”: miniatury, wykres dźwięku, linia głośności, nazwy, uderzenia rytmu i znaczniki.",
+        "Dodano „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”.",
+        "Naprawiono eksport z plików AVI, FLV i TS: klip nie zaczyna się już w złym miejscu ani bez obrazu."
       ],
       "notes_en": [
-        "Keep “Properties” open beside the monitors in the “Cutting” layout",
-        "Keep a selected clip selected after a cut, so the next cut leaves the other tracks alone",
-        "Number the steps of the introduction and show the name and text of an animation step above the picture",
-        "Explain in the “Cache” step that the cache takes up disk space and how to free it",
-        "Rename the “Start s” field to “Place on timeline”",
-        "Add icons to the “Before” and “After” cut buttons",
-        "Add “Snap to the beats” to the timeline bar: clips, cuts and the playhead go to the beats of the music",
-        "Add “Find the beats” to the menu of an audio clip on the timeline",
-        "Add keyframes for the rotation and the width of the picture",
-        "Add a notifications panel under the bell: it keeps the program's messages and shows what is running",
-        "Add the “Dark navy” skin",
-        "Add seven blend modes, among them “Difference” and “Hard light”",
-        "Add tabs about disk space, cutting to the beat and animating the picture to the introduction",
-        "Put a dropped file where it was dropped when “Overwrite” is on, not at the end",
-        "Turn the “Blending” list off when there is no other picture under the clip",
-        "Make the key in tooltips readable",
-        "Keep one-letter words off the end of a tooltip line",
-        "Make the gap under the “Edit / Export” switch match the gap between the panels"
+        "Show the track volume in decibels",
+        "Show decibels beside the clip volume and in the clip name on the timeline",
+        "Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe",
+        "Add “Turn the music down under speech”: music goes lower where speech sounds on another track",
+        "Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech",
+        "Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats",
+        "Add keyframes for the crop and the colours of a clip, in the preview and in the export",
+        "Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness",
+        "Add a timeline check before every export (turned on in the “Check the film” window)",
+        "Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers",
+        "Add “Minimise all tracks” and “Expand all tracks”",
+        "Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture"
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban-clip-snapper/main/ClipSnapper.exe",
-      "sha256": "704cc509781fc451bef34e0eae93d391af775149fe7a4bb746665f1c94785dd2",
-      "size": 11905536,
+      "sha256": "aacb65eee1d7429f8d071e6c9501287fed686fdfbca5e4d54bb650e87f7271a6",
+      "size": 12018176,
       "changes": [
+        {
+          "version": "0.3.2-beta",
+          "date": "2026-12-24",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono wskaźnik głośności ścieżki: pokazuje decybele.",
+                "Zmieniono pole głośności klipu: obok procentów widać decybele, także w nazwie klipu na osi czasu."
+              ],
+              "en": [
+                "Show the track volume in decibels",
+                "Show decibels beside the clip volume and in the clip name on the timeline"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano linię głośności na klipach audio: przeciągnięcie zmienia głośność, Ctrl + kliknięcie stawia klatkę kluczową.",
+                "Dodano „Ścisz muzykę pod mową”: muzyka schodzi niżej tam, gdzie na innej ścieżce słychać mowę.",
+                "Dodano „Automatyczny miks”: mowa dostaje równą głośność, a muzyka jest cichsza i schodzi niżej pod mową.",
+                "Dodano „Montaż do rytmu”: z zaznaczonych plików i muzyki powstaje sekwencja z ujęciami zmienianymi na uderzeniach.",
+                "Dodano klatki kluczowe przycięcia i kolorów klipu, w podglądzie i w eksporcie.",
+                "Dodano „Sprawdź film”: lista przerw, czarnych i stojących klatek, brakujących plików, pomyłek w napisach i głośności.",
+                "Dodano sprawdzanie osi czasu przed każdym eksportem (do włączenia w oknie „Sprawdź film”).",
+                "Dodano menu „Co pokazuje oś czasu”: miniatury, wykres dźwięku, linia głośności, nazwy, uderzenia rytmu i znaczniki.",
+                "Dodano „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”."
+              ],
+              "en": [
+                "Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe",
+                "Add “Turn the music down under speech”: music goes lower where speech sounds on another track",
+                "Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech",
+                "Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats",
+                "Add keyframes for the crop and the colours of a clip, in the preview and in the export",
+                "Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness",
+                "Add a timeline check before every export (turned on in the “Check the film” window)",
+                "Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers",
+                "Add “Minimise all tracks” and “Expand all tracks”"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Naprawiono eksport z plików AVI, FLV i TS: klip nie zaczyna się już w złym miejscu ani bez obrazu."
+              ],
+              "en": [
+                "Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture"
+              ]
+            }
+          ],
+          "pl": [
+            "Zmieniono wskaźnik głośności ścieżki: pokazuje decybele.",
+            "Zmieniono pole głośności klipu: obok procentów widać decybele, także w nazwie klipu na osi czasu.",
+            "Dodano linię głośności na klipach audio: przeciągnięcie zmienia głośność, Ctrl + kliknięcie stawia klatkę kluczową.",
+            "Dodano „Ścisz muzykę pod mową”: muzyka schodzi niżej tam, gdzie na innej ścieżce słychać mowę.",
+            "Dodano „Automatyczny miks”: mowa dostaje równą głośność, a muzyka jest cichsza i schodzi niżej pod mową.",
+            "Dodano „Montaż do rytmu”: z zaznaczonych plików i muzyki powstaje sekwencja z ujęciami zmienianymi na uderzeniach.",
+            "Dodano klatki kluczowe przycięcia i kolorów klipu, w podglądzie i w eksporcie.",
+            "Dodano „Sprawdź film”: lista przerw, czarnych i stojących klatek, brakujących plików, pomyłek w napisach i głośności.",
+            "Dodano sprawdzanie osi czasu przed każdym eksportem (do włączenia w oknie „Sprawdź film”).",
+            "Dodano menu „Co pokazuje oś czasu”: miniatury, wykres dźwięku, linia głośności, nazwy, uderzenia rytmu i znaczniki.",
+            "Dodano „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”.",
+            "Naprawiono eksport z plików AVI, FLV i TS: klip nie zaczyna się już w złym miejscu ani bez obrazu."
+          ],
+          "en": [
+            "Show the track volume in decibels",
+            "Show decibels beside the clip volume and in the clip name on the timeline",
+            "Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe",
+            "Add “Turn the music down under speech”: music goes lower where speech sounds on another track",
+            "Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech",
+            "Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats",
+            "Add keyframes for the crop and the colours of a clip, in the preview and in the export",
+            "Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness",
+            "Add a timeline check before every export (turned on in the “Check the film” window)",
+            "Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers",
+            "Add “Minimise all tracks” and “Expand all tracks”",
+            "Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture"
+          ]
+        },
         {
           "version": "0.3.1-beta",
           "date": "2026-12-24",
@@ -959,52 +1026,119 @@
       ]
     },
     "stable": {
-      "version": "0.3.1-beta",
+      "version": "0.3.2-beta",
       "date": "2026-12-24",
       "notes": [
-        "Zmieniono układ „Montażowy”: „Właściwości” są stale otwarte obok podglądów.",
-        "Zmieniono cięcie: zaznaczony klip zostaje zaznaczony po przecięciu, więc następne cięcie nie rusza innych ścieżek.",
-        "Zmieniono wprowadzenie: kroki mają numery, a nazwa i opis kroku animacji stoją nad obrazem.",
-        "Zmieniono krok „Cache” we wprowadzeniu: wyjaśnia, że cache zajmuje miejsce na dysku i jak je zwolnić.",
-        "Zmieniono nazwę pola „Początek s” na „Miejsce na osi”.",
-        "Zmieniono przyciski „Do kursora” i „Od kursora”: mają ikony.",
-        "Dodano „Przyciąganie do rytmu” na pasku osi czasu: klipy, cięcia i kursor trafiają w uderzenia muzyki.",
-        "Dodano „Wykryj rytm” w menu klipu audio na osi czasu.",
-        "Dodano klatki kluczowe obrotu i szerokości obrazu.",
-        "Dodano panel powiadomień pod dzwonkiem: zbiera komunikaty programu i pokazuje, co teraz trwa.",
-        "Dodano skórkę „Ciemny granat”.",
-        "Dodano siedem trybów mieszania obrazu, między innymi „Różnica” i „Ostre światło”.",
-        "Dodano we wprowadzeniu zakładki o miejscu na dysku, cięciu do rytmu i animowaniu obrazu.",
-        "Naprawiono dodawanie pliku przy włączonym „Nadpisywaniu”: klip trafia w wybrane miejsce, a nie na koniec.",
-        "Naprawiono „Mieszanie”: lista jest wyłączona, gdy pod klipem nie ma innego obrazu.",
-        "Naprawiono skróty klawiszowe w dymkach: klawisz jest czytelny.",
-        "Naprawiono dymki: jednoliterowe słowa nie zostają na końcu wiersza.",
-        "Naprawiono odstęp pod przełącznikiem „Montaż / Eksport”: jest taki sam jak między panelami."
+        "Zmieniono wskaźnik głośności ścieżki: pokazuje decybele.",
+        "Zmieniono pole głośności klipu: obok procentów widać decybele, także w nazwie klipu na osi czasu.",
+        "Dodano linię głośności na klipach audio: przeciągnięcie zmienia głośność, Ctrl + kliknięcie stawia klatkę kluczową.",
+        "Dodano „Ścisz muzykę pod mową”: muzyka schodzi niżej tam, gdzie na innej ścieżce słychać mowę.",
+        "Dodano „Automatyczny miks”: mowa dostaje równą głośność, a muzyka jest cichsza i schodzi niżej pod mową.",
+        "Dodano „Montaż do rytmu”: z zaznaczonych plików i muzyki powstaje sekwencja z ujęciami zmienianymi na uderzeniach.",
+        "Dodano klatki kluczowe przycięcia i kolorów klipu, w podglądzie i w eksporcie.",
+        "Dodano „Sprawdź film”: lista przerw, czarnych i stojących klatek, brakujących plików, pomyłek w napisach i głośności.",
+        "Dodano sprawdzanie osi czasu przed każdym eksportem (do włączenia w oknie „Sprawdź film”).",
+        "Dodano menu „Co pokazuje oś czasu”: miniatury, wykres dźwięku, linia głośności, nazwy, uderzenia rytmu i znaczniki.",
+        "Dodano „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”.",
+        "Naprawiono eksport z plików AVI, FLV i TS: klip nie zaczyna się już w złym miejscu ani bez obrazu."
       ],
       "notes_en": [
-        "Keep “Properties” open beside the monitors in the “Cutting” layout",
-        "Keep a selected clip selected after a cut, so the next cut leaves the other tracks alone",
-        "Number the steps of the introduction and show the name and text of an animation step above the picture",
-        "Explain in the “Cache” step that the cache takes up disk space and how to free it",
-        "Rename the “Start s” field to “Place on timeline”",
-        "Add icons to the “Before” and “After” cut buttons",
-        "Add “Snap to the beats” to the timeline bar: clips, cuts and the playhead go to the beats of the music",
-        "Add “Find the beats” to the menu of an audio clip on the timeline",
-        "Add keyframes for the rotation and the width of the picture",
-        "Add a notifications panel under the bell: it keeps the program's messages and shows what is running",
-        "Add the “Dark navy” skin",
-        "Add seven blend modes, among them “Difference” and “Hard light”",
-        "Add tabs about disk space, cutting to the beat and animating the picture to the introduction",
-        "Put a dropped file where it was dropped when “Overwrite” is on, not at the end",
-        "Turn the “Blending” list off when there is no other picture under the clip",
-        "Make the key in tooltips readable",
-        "Keep one-letter words off the end of a tooltip line",
-        "Make the gap under the “Edit / Export” switch match the gap between the panels"
+        "Show the track volume in decibels",
+        "Show decibels beside the clip volume and in the clip name on the timeline",
+        "Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe",
+        "Add “Turn the music down under speech”: music goes lower where speech sounds on another track",
+        "Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech",
+        "Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats",
+        "Add keyframes for the crop and the colours of a clip, in the preview and in the export",
+        "Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness",
+        "Add a timeline check before every export (turned on in the “Check the film” window)",
+        "Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers",
+        "Add “Minimise all tracks” and “Expand all tracks”",
+        "Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture"
       ],
       "url": "https://raw.githubusercontent.com/Moskito1116/mimban-clip-snapper/main/ClipSnapper.exe",
-      "sha256": "704cc509781fc451bef34e0eae93d391af775149fe7a4bb746665f1c94785dd2",
-      "size": 11905536,
+      "sha256": "aacb65eee1d7429f8d071e6c9501287fed686fdfbca5e4d54bb650e87f7271a6",
+      "size": 12018176,
       "changes": [
+        {
+          "version": "0.3.2-beta",
+          "date": "2026-12-24",
+          "groups": [
+            {
+              "type": "changed",
+              "pl": [
+                "Zmieniono wskaźnik głośności ścieżki: pokazuje decybele.",
+                "Zmieniono pole głośności klipu: obok procentów widać decybele, także w nazwie klipu na osi czasu."
+              ],
+              "en": [
+                "Show the track volume in decibels",
+                "Show decibels beside the clip volume and in the clip name on the timeline"
+              ]
+            },
+            {
+              "type": "added",
+              "pl": [
+                "Dodano linię głośności na klipach audio: przeciągnięcie zmienia głośność, Ctrl + kliknięcie stawia klatkę kluczową.",
+                "Dodano „Ścisz muzykę pod mową”: muzyka schodzi niżej tam, gdzie na innej ścieżce słychać mowę.",
+                "Dodano „Automatyczny miks”: mowa dostaje równą głośność, a muzyka jest cichsza i schodzi niżej pod mową.",
+                "Dodano „Montaż do rytmu”: z zaznaczonych plików i muzyki powstaje sekwencja z ujęciami zmienianymi na uderzeniach.",
+                "Dodano klatki kluczowe przycięcia i kolorów klipu, w podglądzie i w eksporcie.",
+                "Dodano „Sprawdź film”: lista przerw, czarnych i stojących klatek, brakujących plików, pomyłek w napisach i głośności.",
+                "Dodano sprawdzanie osi czasu przed każdym eksportem (do włączenia w oknie „Sprawdź film”).",
+                "Dodano menu „Co pokazuje oś czasu”: miniatury, wykres dźwięku, linia głośności, nazwy, uderzenia rytmu i znaczniki.",
+                "Dodano „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”."
+              ],
+              "en": [
+                "Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe",
+                "Add “Turn the music down under speech”: music goes lower where speech sounds on another track",
+                "Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech",
+                "Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats",
+                "Add keyframes for the crop and the colours of a clip, in the preview and in the export",
+                "Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness",
+                "Add a timeline check before every export (turned on in the “Check the film” window)",
+                "Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers",
+                "Add “Minimise all tracks” and “Expand all tracks”"
+              ]
+            },
+            {
+              "type": "fixed",
+              "pl": [
+                "Naprawiono eksport z plików AVI, FLV i TS: klip nie zaczyna się już w złym miejscu ani bez obrazu."
+              ],
+              "en": [
+                "Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture"
+              ]
+            }
+          ],
+          "pl": [
+            "Zmieniono wskaźnik głośności ścieżki: pokazuje decybele.",
+            "Zmieniono pole głośności klipu: obok procentów widać decybele, także w nazwie klipu na osi czasu.",
+            "Dodano linię głośności na klipach audio: przeciągnięcie zmienia głośność, Ctrl + kliknięcie stawia klatkę kluczową.",
+            "Dodano „Ścisz muzykę pod mową”: muzyka schodzi niżej tam, gdzie na innej ścieżce słychać mowę.",
+            "Dodano „Automatyczny miks”: mowa dostaje równą głośność, a muzyka jest cichsza i schodzi niżej pod mową.",
+            "Dodano „Montaż do rytmu”: z zaznaczonych plików i muzyki powstaje sekwencja z ujęciami zmienianymi na uderzeniach.",
+            "Dodano klatki kluczowe przycięcia i kolorów klipu, w podglądzie i w eksporcie.",
+            "Dodano „Sprawdź film”: lista przerw, czarnych i stojących klatek, brakujących plików, pomyłek w napisach i głośności.",
+            "Dodano sprawdzanie osi czasu przed każdym eksportem (do włączenia w oknie „Sprawdź film”).",
+            "Dodano menu „Co pokazuje oś czasu”: miniatury, wykres dźwięku, linia głośności, nazwy, uderzenia rytmu i znaczniki.",
+            "Dodano „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”.",
+            "Naprawiono eksport z plików AVI, FLV i TS: klip nie zaczyna się już w złym miejscu ani bez obrazu."
+          ],
+          "en": [
+            "Show the track volume in decibels",
+            "Show decibels beside the clip volume and in the clip name on the timeline",
+            "Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe",
+            "Add “Turn the music down under speech”: music goes lower where speech sounds on another track",
+            "Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech",
+            "Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats",
+            "Add keyframes for the crop and the colours of a clip, in the preview and in the export",
+            "Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness",
+            "Add a timeline check before every export (turned on in the “Check the film” window)",
+            "Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers",
+            "Add “Minimise all tracks” and “Expand all tracks”",
+            "Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture"
+          ]
+        },
         {
           "version": "0.3.1-beta",
           "date": "2026-12-24",

@@ -1,6 +1,6 @@
 # Clip Snapper
 
-`ClipSnapper.exe` (wersja 0.3.1-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
+`ClipSnapper.exe` (wersja 0.3.2-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
 a od 0.3.0 także narzędzia do dłuższych prac: transkrypt pliku, multicam po dźwięku, rytm muzyki, opis ujęć.
 
 ## Zasady
@@ -371,6 +371,11 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 
 **Klatki kluczowe** (przycisk z rombem na pasku osi czasu albo `K`)
 
+- Od 0.3.2-beta klatki kluczowe mają też **przycięcie** (lewo, góra, prawo, dół – romb przy polach „Przytnij”) i **kolory**
+  (romb przy każdym suwaku „Koloru”). Wiersze przycięcia i kolorów są w panelu wtedy, gdy mają klatki. Podgląd i eksport
+  liczą je tak samo; w eksporcie kolory między klatkami przechodzą płynnie (tabele kolorów co 0,25 s, mieszane klatka po
+  klatce). „Montaż do Premiere” nie przenosi klatek przycięcia ani kolorów i wypisuje to w raporcie.
+
 - Od 0.3.1-beta klatki kluczowe mają też „Obrót °” (stopnie dodawane do kąta klipu; obraz obraca się wokół środka) oraz
   „Szerokość %” (sama szerokość; wiersz jest w panelu, gdy przy „Skali” wyłączone są „Proporcje”). Podgląd i eksport
   liczą je tak samo jak skalę i pozycję. „Montaż do Premiere” przenosi obrót w czasie; szerokości w czasie nie przenosi
@@ -672,6 +677,63 @@ Okno otwiera się samo na komputerze, na którym program nie ma jeszcze ustawie�
 Kroki u góry okna mają numery 1/4…4/4, a przy pierwszym uruchomieniu pod nimi stoi znaczek „Zajmie kilka minut”
 (od 0.3.1-beta). „Pomiń wprowadzenie” i `Esc` zamykają okno.
 
+**Głośność w decybelach i linia głośności** (od 0.3.2-beta)
+
+- Głowica ścieżki audio pokazuje głośność w decybelach („0 dB”, „−6,0 dB”); dwuklik na suwaku wraca do 0 dB. Pole
+  „Głośność” w zakładce „Klip” ma obok procentów decybele, a klip o zmienionej głośności ma je w nazwie na osi czasu.
+- Na każdym klipie audio leży pozioma **linia głośności**: 0 dB jest w jednej trzeciej wysokości, góra to +12 dB.
+  Przeciągnięcie linii w górę albo w dół zmienia głośność klipu (obok kursora widać decybele). `Ctrl` + kliknięcie
+  na linii stawia klatkę kluczową głośności; klatkę przeciąga się w czasie i w głośności; `Ctrl` + kliknięcie na klatce
+  ją usuwa; dwuklik na linii bez klatek wraca do 0 dB. Wykres dźwięku na klipie rośnie i maleje razem z klatkami.
+- Z klawiatury to samo robi pole „Głośność” i romb obok niego (zakładka „Klip”) oraz panel klatek kluczowych (`K`).
+
+**Co pokazuje oś czasu** (od 0.3.2-beta; przycisk z okiem na pasku osi czasu)
+
+- Sześć przełączników: „Miniatury wideo”, „Wykres dźwięku”, „Linia głośności”, „Nazwy klipów”, „Uderzenia rytmu”,
+  „Linie znaczników”. Ustawienie zapisuje się w projekcie. Niżej: „Zwiń wszystkie ścieżki” i „Rozwiń wszystkie ścieżki”.
+- Wyłączona „Linia głośności” wyłącza też zmianę głośności przeciąganiem po klipie.
+
+**Ścisz muzykę pod mową i Automatyczny miks** (od 0.3.2-beta; menu „Edycja”, pierwsze także w menu klipu audio)
+
+- **„Ścisz muzykę pod mową…”**: zaznacz klip (albo klipy) z muzyką. Program szuka na pozostałych ścieżkach audio miejsc,
+  w których dźwięk jest głośniejszy niż próg (domyślnie −35 dB), i w tych miejscach ścisza zaznaczony klip klatkami
+  kluczowymi głośności (domyślnie o 12 dB, przejście 0,4 s). W oknie ustawia się ściszenie, próg, czas przejścia
+  i ścieżkę z mową. Wcześniejsze klatki głośności klipu są zastępowane; jedno „Cofnij” przywraca stan sprzed.
+  Program nie rozróżnia mowy od innych dźwięków – liczy się sama głośność drugiej ścieżki.
+- **„Automatyczny miks…”**: klipy z dźwiękiem nagrań dostają równą głośność −14 LUFS (jak „Wyrównaj głośność”),
+  muzyka – czyli klipy z plików bez obrazu – jest o 10 dB cichsza i schodzi o kolejne 8 dB tam, gdzie słychać mowę.
+  Głośność klipu nie przekracza +12 dB; komunikat podaje, ilu klipów to dotyczyło.
+
+**Montaż do rytmu** (od 0.3.2-beta; menu zaznaczonych plików roboczych)
+
+- Zaznacz jeden plik z muzyką i co najmniej jeden plik z obrazem (`Ctrl` + kliknięcie), potem „Montaż do rytmu…”
+  w menu pliku. Powstaje nowa sekwencja: muzyka na A1 i ujęcia na V1, zmieniane co uderzenie, 2 uderzenia, takt
+  (domyślnie), 2 albo 4 takty. Kolejność jak na liście albo losowa; ujęcia bez dźwięku albo z dźwiękiem (na A2).
+- Każdy plik jest brany po kolei od miejsca, w którym skończyło się jego poprzednie ujęcie; gdy pliku nie starcza,
+  zaczyna od początku. Plik krótszy niż jego miejsce zostawia przerwę – komunikat podaje, ile ich jest.
+- Istniejące sekwencje zostają bez zmian. Pierwsze ujęcie krótsze niż połowa pozostałych jest łączone z następnym.
+
+**Sprawdź film** (od 0.3.2-beta; przycisk na stronie „Eksport” i menu „Edycja”)
+
+- Od razu, z samej osi czasu: brakujące pliki, przerwy w obrazie (do kilku klatek – „Czarne klatki”), dźwięk przesunięty
+  względem swojego obrazu, ten sam fragment pliku użyty drugi raz, kolor zmieniony na cięciu w tym samym ujęciu,
+  napisy puste albo wyglądające na niedokończone, pomyłki w napisach (podwójna spacja, to samo słowo dwa razy z rzędu,
+  spacja przed znakiem interpunkcyjnym, słowo różne o jedną literę od częstszego w tym samym filmie), bardzo głośne
+  i bardzo ciche klipy.
+- „Sprawdź obraz i dźwięk” liczy film w małym rozmiarze i dodaje: czarny obraz, obraz stojący w miejscu dłużej niż
+  pół sekundy, głośność całego filmu (LUFS) i szczyt dochodzący do granicy.
+- Kliknięcie uwagi przenosi kursor w to miejsce osi czasu. „Sprawdzaj oś czasu przed każdym eksportem” (zapisane
+  w projekcie) pokazuje listę przed eksportem, gdy są uwagi: „Eksportuj mimo to” albo „Anuluj”.
+- Czego program nie rozpoznaje: znaków wodnych i napisów zastępczych w samym obrazie, literówek bez porównania z innymi
+  słowami filmu (nie ma słownika), rozjechanego dźwięku wewnątrz pliku źródłowego.
+
+**Pliki AVI, FLV i TS w eksporcie** (od 0.3.2-beta)
+
+- Klip z takiego pliku zaczyna się w eksporcie tam, gdzie na osi czasu (w testach: do 1 klatki, AVI do 2 klatek).
+  Wcześniej zaczynał się od najbliższej klatki kluczowej pliku (do 2 s później) albo nie miał obrazu.
+- Cena: plik TS jest czytany od początku, więc klip z dalekiego miejsca długiego pliku TS eksportuje się wolniej.
+  Pliki MP4, MOV, MKV i WebM działają jak dotąd.
+
 **Powiadomienia** (od 0.3.1-beta; dzwonek w górnym pasku, po lewej stronie pytajnika)
 
 - Panel zbiera komunikaty programu z godziną: wszystko, co pojawiło się jako powiadomienie na dole okna. „Pokaż też
@@ -711,6 +773,21 @@ Kroki u góry okna mają numery 1/4…4/4, a przy pierwszym uruchomieniu pod nim
 - Okno: min. 1120 × 700; przy innej skali interfejsu najmniejsze okno zmienia się razem z nią, najwyżej do wielkości ekranu.
 
 ## Zmiany
+
+Clip Snapper 0.3.2-beta (24.12):
+- **Głośność w decybelach**: głowice ścieżek, pole „Głośność” i nazwa klipu na osi czasu.
+- **Linia głośności** na klipach audio: przeciąganie, klatki kluczowe `Ctrl` + kliknięciem, dwuklik = 0 dB.
+- **„Co pokazuje oś czasu”** (oko na pasku osi czasu): sześć przełączników oraz „Zwiń / Rozwiń wszystkie ścieżki”.
+- **„Ścisz muzykę pod mową…”** i **„Automatyczny miks…”** w menu „Edycja”.
+- **„Montaż do rytmu…”** w menu zaznaczonych plików roboczych: nowa sekwencja z ujęciami zmienianymi na uderzeniach.
+- **Klatki kluczowe przycięcia i kolorów** – w podglądzie i w eksporcie; „Montaż do Premiere” wypisuje je w raporcie
+  jako nieprzeniesione.
+- **„Sprawdź film”** na stronie „Eksport” i w menu „Edycja”, z opcją sprawdzania przed każdym eksportem.
+- **Eksport z AVI, FLV i TS**: klip zaczyna się we właściwym miejscu (pomiar: AVI i FLV dawały obraz od klatki
+  kluczowej 2 s później albo wcale, TS – od następnej klatki kluczowej).
+- Testy: `t_810.py` (eksport z AVI/FLV/TS, klatki przycięcia i kolorów na pikselach pliku), `t_820.py` (dźwięk, widok
+  osi czasu, montaż do rytmu, „Sprawdź film”).
+- Niesprawdzone na Windows: całość powyżej była uruchamiana tylko w testach na Linuksie (ten sam kod strony i ffmpeg).
 
 Clip Snapper 0.3.1-beta (24.12):
 - **Plik upuszczony przy „Nadpisywaniu”.** W logu z 24.12 (01:03 i 01:08) plik przeciągnięty na zajęte miejsce osi czasu

@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.2-beta - 2026-12-24
+
+### Changed
+
+- Show the track volume in decibels
+- Show decibels beside the clip volume and in the clip name on the timeline
+
+### Added
+
+- Add a volume line on audio clips: drag it to change the volume, Ctrl + click to set a keyframe
+- Add “Turn the music down under speech”: music goes lower where speech sounds on another track
+- Add “Automatic mix”: speech gets an even loudness, music is quieter and goes lower under speech
+- Add “Cut to the beat”: selected files and music become a sequence with shots changing on the beats
+- Add keyframes for the crop and the colours of a clip, in the preview and in the export
+- Add “Check the film”: a list of gaps, black and still frames, missing files, caption slips and loudness
+- Add a timeline check before every export (turned on in the “Check the film” window)
+- Add the “What the timeline shows” menu: thumbnails, waveform, volume line, names, beats and markers
+- Add “Minimise all tracks” and “Expand all tracks”
+
+### Fixed
+
+- Fix exports from AVI, FLV and TS files: a clip no longer starts at the wrong place or without a picture
+
 ## 0.3.1-beta - 2026-12-24
 
 ### Changed
