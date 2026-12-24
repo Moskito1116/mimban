@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.1-beta - 2026-12-24
+
+### Changed
+
+- Keep “Properties” open beside the monitors in the “Cutting” layout
+- Keep a selected clip selected after a cut, so the next cut leaves the other tracks alone
+- Number the steps of the introduction and show the name and text of an animation step above the picture
+- Explain in the “Cache” step that the cache takes up disk space and how to free it
+- Rename the “Start s” field to “Place on timeline”
+- Add icons to the “Before” and “After” cut buttons
+
+### Added
+
+- Add “Snap to the beats” to the timeline bar: clips, cuts and the playhead go to the beats of the music
+- Add “Find the beats” to the menu of an audio clip on the timeline
+- Add keyframes for the rotation and the width of the picture
+- Add a notifications panel under the bell: it keeps the program's messages and shows what is running
+- Add the “Dark navy” skin
+- Add seven blend modes, among them “Difference” and “Hard light”
+- Add tabs about disk space, cutting to the beat and animating the picture to the introduction
+
+### Fixed
+
+- Put a dropped file where it was dropped when “Overwrite” is on, not at the end
+- Turn the “Blending” list off when there is no other picture under the clip
+- Make the key in tooltips readable
+- Keep one-letter words off the end of a tooltip line
+- Make the gap under the “Edit / Export” switch match the gap between the panels
+
 ## 0.3.0-beta - 2026-12-23
 
 ### Changed

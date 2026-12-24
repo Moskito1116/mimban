@@ -1,6 +1,6 @@
 # Clip Snapper
 
-`ClipSnapper.exe` (wersja 0.3.0-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
+`ClipSnapper.exe` (wersja 0.3.1-beta) – szybkie cięcie wideo, split-screen 2–3 wideo, napisy, eksport klipów,
 a od 0.3.0 także narzędzia do dłuższych prac: transkrypt pliku, multicam po dźwięku, rytm muzyki, opis ujęć.
 
 ## Zasady
@@ -112,6 +112,10 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   wyłączeniu „Proporcje”), Obrót (dowolny kąt, wokół środka obrazu) i Kadrowanie. Wartości to same liczby:
   przeciąga się je w lewo lub w prawo (`Shift` – dziesięć razy szybciej, `Ctrl` – dziesięć razy dokładniej),
   klika i wpisuje albo zmienia strzałkami. Przyciski −90° / +90° obracają o ćwierć obrotu.
+  Od 0.3.1-beta romb przy „Obrocie” i przy „Szerokości” stawia klatkę kluczową, tak jak przy pozycji i skali.
+- „Czas na osi” (zakładka „Klip”): „Miejsce na osi” to czas, w którym klip zaczyna się na osi czasu – w sekundach od
+  początku sekwencji, do wpisania; obok ten sam czas jako minuty, sekundy i klatki (do 0.3.0-beta pole nazywało się
+  „Początek s”). „Utnij”: „Do kursora” i „Od kursora” (z ikonami od 0.3.1-beta).
 - Kadrowanie na podglądzie: „Kadruj” włącza ramkę z siatką trójpodziału – przeciągnij krawędź albo róg,
   żeby obciąć obraz, albo środek, żeby przesunąć wycięcie po obrazie; obcięta część jest przyciemniona.
   `Enter`, `Esc` albo „Gotowe” kończy. Te same wartości widać w wierszu „Obcięte %” (L, G, P, D).
@@ -139,7 +143,10 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   albo „Prawy kanał na oba” kopiuje ten kanał na obie strony – w podglądzie i w eksporcie (także WAV i MP3).
   Ustawia się w menu klipu albo we „Właściwościach” klipu (pole „Kanały” pod głośnością); prawy przycisk na klipie
   wideo zmienia połączony z nim dźwięk. Klip z takim ustawieniem ma na osi czasu znaczek „L” albo „P”.
-- „Przeciągany klip ucina inne” (dawniej „Nadpisywanie”; przycisk obok przyciągania, klawisz `B`): gdy włączone, przeciągnięty klip ucina to, na co nachodzi –
+- „Nadpisywanie” (przycisk obok przyciągania, klawisz `B`): gdy włączone, przeciągnięty klip ucina to, na co nachodzi.
+  Od 0.3.1-beta tak samo działa plik upuszczony z listy na zajęte miejsce osi czasu: ląduje tam, gdzie został upuszczony,
+  i ucina klipy pod sobą na ścieżkach, na które trafia (komunikat podaje, ile klipów ucięto; `Ctrl`+`Z` cofa). Bez
+  „Nadpisywania” taki plik trafia na koniec ścieżki z komunikatem „Brak miejsca – klip dodany na końcu.” Dalej –
   klip przykryty w całości znika, częściowo przykryty zostaje przycięty, przykryty w środku dzieli się na dwa
   Klipy, które zostaną ucięte, są przygaszone w trakcie przeciągania. Gdy wyłączone
   (domyślnie), klip nie wejdzie na inny – po puszczeniu trafia w najbliższe wolne miejsce. `Ctrl`+`Z` cofa.
@@ -332,14 +339,21 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 - Przyciąganie (`N`): kursor przyciąga najmocniej. Nożyczki blisko kursora „zatrzaskują się” na niej
   (linia zmienia kolor i pokazuje „w miejscu kursora”); `S` tnie zawsze dokładnie w kursora.
   Kursor i cięcia trzymają się siatki klatek.
+- „Przyciąganie do rytmu” (od 0.3.1-beta; przycisk z kreskami obok przyciągania, `Shift`+`N`, domyślnie włączone): klipy,
+  krawędzie, kursor i nożyczki trafiają w uderzenia muzyki – także wtedy, gdy zwykłe przyciąganie (`N`) jest wyłączone.
+  Działa dla plików, w których wykryto rytm (patrz „Rytm muzyki”).
+- Cięcie zaznaczonego klipu (`S`): po cięciu obie części zostają zaznaczone (od 0.3.1-beta), więc następne cięcie dalej
+  na osi znów tnie tylko ten klip, a nie wszystkie ścieżki pod kursorem.
 
 **Krycie, zanikanie i mieszanie** (zakładka „Klip” → „Krycie i zanikanie”)
 
 - „Krycie %”: 100 = klip w pełni widoczny, 0 = niewidoczny.
 - „Wejście s” i „Wyjście s”: czas, w którym klip pojawia się na początku i znika na końcu.
 - „Mieszanie”: sposób łączenia obrazu klipu z obrazem na niższych ścieżkach – „Zwykłe”, „Mnożenie” (przyciemnia),
-  „Ekran” (rozjaśnia), „Nakładka” (zwiększa kontrast). Działa na klipie, który leży na ścieżce nad innym obrazem;
-  na najniższej ścieżce wideo lista jest nieaktywna. Krycie i zanikanie działają razem z mieszaniem. Podgląd
+  „Ekran” (rozjaśnia), „Nakładka” (zwiększa kontrast) oraz od 0.3.1-beta „Ostre światło”, „Ciemniejsze”, „Jaśniejsze”,
+  „Rozjaśnianie”, „Ściemnianie”, „Różnica” i „Wykluczenie”. Działa na klipie, który leży na ścieżce nad innym obrazem;
+  gdy pod klipem nie ma żadnego obrazu (najniższa ścieżka albo puste miejsce pod spodem), lista jest nieaktywna, a pod
+  nią stoi powód. Tryb ustawiony wcześniej można zawsze zmienić z powrotem na „Zwykłe”. Krycie i zanikanie działają razem z mieszaniem. Podgląd
   i eksport dają ten sam wynik.
 - „Resetuj” przywraca krycie 100, brak zanikania i mieszanie „Zwykłe”.
 
@@ -356,6 +370,11 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   dźwięk tego klipu dostaje średnią prędkość.
 
 **Klatki kluczowe** (przycisk z rombem na pasku osi czasu albo `K`)
+
+- Od 0.3.1-beta klatki kluczowe mają też „Obrót °” (stopnie dodawane do kąta klipu; obraz obraca się wokół środka) oraz
+  „Szerokość %” (sama szerokość; wiersz jest w panelu, gdy przy „Skali” wyłączone są „Proporcje”). Podgląd i eksport
+  liczą je tak samo jak skalę i pozycję. „Montaż do Premiere” przenosi obrót w czasie; szerokości w czasie nie przenosi
+  i wypisuje to w raporcie.
 
 - Panel pod osią czasu pokazuje zaznaczony klip rozciągnięty na całą szerokość. Wiersze: „Skala %”, „Pozycja X”,
   „Pozycja Y”, „Krycie %”, „Prędkość %” oraz – dla dźwięku – „Głośność %”. Liczby są te same co w zakładce „Klip”.
@@ -428,7 +447,7 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
 
 **Aktualizacje i okno programu**
 
-- Kilka sekund po uruchomieniu program sprawdza, czy w repozytorium `github.com/Moskito1116/mimban` jest nowsza
+- Kilka sekund po uruchomieniu program sprawdza, czy w repozytorium `github.com/Moskito1116/mimban-clip-snapper` (dawniej `mimban`; stary adres nadal działa) jest nowsza
   wersja. Gdy jest, pyta „Pobrać ją teraz?” i pokazuje listę zmian: „Pobierz”, „Później” (zapyta przy następnym
   uruchomieniu) albo „Pomiń tę wersję”. Po pobraniu pyta „Uruchom ponownie” / „Później”; po „Później” nowa wersja
   instaluje się przy zamknięciu programu. Poprzedni plik programu zostaje w `update\`.
@@ -464,7 +483,9 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   eksportu). Przy zamykaniu okna z niezapisanymi zmianami program pyta: Zapisz / Nie zapisuj / Anuluj.
 - „Układ”: standardowy, dwa podglądy (źródło i sekwencja obok siebie u góry, pliki i oś czasu na dole),
   panel boczny oraz montażowy (dwa podglądy + narzędzia osi czasu jako pionowy
-  pasek między plikami a osią).
+  pasek między plikami a osią). Od 0.3.1-beta w „Montażowym” „Właściwości” są stale otwarte po prawej stronie podglądów
+  (w „Dwóch podglądach” są zakładką lewego panelu), panele mają mniejsze odstępy i ostrzejsze rogi, a aktywny podgląd
+  ma niebieską krawędź u góry.
 - Panele można rozciągać: chwyć uchwyt (krótka kreska) w odstępie między panelami i przeciągnij;
   dwuklik przywraca rozmiar domyślny, strzałki zmieniają rozmiar z klawiatury. Rozmiary są pamiętane
   osobno dla każdego układu; „Opcje” → „Wygląd” → „Rozmiary paneli” → „Przywróć domyślne” czyści wszystkie.
@@ -551,12 +572,13 @@ Mały montaż do szybkiego cięcia: wrzucasz wideo, wybierasz fragmenty, tniesz 
   i eksportu. Jest zapisywany w projekcie. „Wszystkie ścieżki razem” miesza ścieżki bez ściszania.
 - Dźwięk każdego wyboru zostaje w cache, więc powrót do poprzedniej ścieżki nie dekoduje filmu od nowa.
 
-**Rytm muzyki** (od 0.3.0-beta; menu pliku roboczego → „Wykryj rytm”)
+**Rytm muzyki** (od 0.3.0-beta; menu pliku roboczego → „Wykryj rytm”; od 0.3.1-beta także prawy przycisk na klipie audio na osi czasu)
 
 - Program analizuje dźwięk pliku: tempo (uderzenia na minutę) i miejsce każdego uderzenia. Na klipach audio tego
   pliku pojawiają się kreski uderzeń; dłuższa i jaśniejsza kreska zaczyna takt (co cztery uderzenia, licząc od
   uderzenia z najmocniejszym basem). Przy małym powiększeniu widać same takty.
-- Z włączonym przyciąganiem (`N`) klipy, krawędzie i cięcia przyciągają się do uderzeń tak jak do krawędzi klipów.
+- Klipy, krawędzie, kursor i cięcia przyciągają się do uderzeń, gdy włączone jest „Przyciąganie do rytmu” (`Shift`+`N`;
+  do 0.3.0-beta decydowało o tym zwykłe przyciąganie `N`).
 - „Ukryj rytm” wyłącza kreski i przyciąganie dla pliku. Gdy plik nie ma równego rytmu (mowa, szum), program to mówi.
 - Ograniczenia: jedno tempo na cały plik (utwór, który wyraźnie zwalnia albo przyspiesza, będzie się rozjeżdżał);
   takt liczony zawsze po cztery; części utworu (zwrotka, refren) nie są rozpoznawane. Klipy ze zmienną prędkością
@@ -638,12 +660,25 @@ Okno otwiera się samo na komputerze, na którym program nie ma jeszcze ustawie�
 1. **Start** – czym jest program i wybór języka (domyślnie język systemu).
 2. **Potrzebne pliki** – pobranie FFmpeg i sprawdzenie, czy jest nowsza wersja. Pobieranie trwa w tle; po ponownym uruchomieniu
    z nową wersją wprowadzenie wraca do tego samego kroku. Inne pytania programu czekają, aż okno się zamknie.
-3. **Cache** – folder, wolne miejsce na dysku i limit rozmiaru.
-4. **Jak zacząć** – pięć zakładek (dodaj pliki, potnij nagranie, ułóż obraz, dodaj napisy, zapisz film) z animacją interfejsu.
-   Animację można zatrzymać, a kliknięcie opisu przenosi ją do tego miejsca. Gdy w Windows wyłączone są efekty animacji,
+3. **Cache** – folder, wolne miejsce na dysku i limit rozmiaru. Od 0.3.1-beta wyróżniona ramka mówi, że cache zajmuje
+   miejsce na dysku, że rośnie z liczbą i długością filmów, jak czyści się sam (limit, czyszczenie przy zamykaniu) i jak
+   wyczyścić go ręcznie („Opcje” → „Cache” → „Wyczyść”) oraz że czyszczenie nie rusza projektów ani oryginałów.
+4. **Jak zacząć** – osiem zakładek z animacją interfejsu: dodaj pliki, potnij nagranie, ułóż obraz, dodaj napisy, zapisz
+   film oraz od 0.3.1-beta miejsce na dysku (cache), tnij do rytmu i animuj obraz (klatki kluczowe). Nad animacją stoi
+   nagłówek „Krok 1 z 3: nazwa” z opisem kroku, pod nią same nazwy kroków z paskami czasu.
+   Animację można zatrzymać, a kliknięcie nazwy kroku przenosi ją do tego miejsca. Gdy w Windows wyłączone są efekty animacji,
    nie rusza sama.
 
-„Pomiń wprowadzenie” i `Esc` zamykają okno.
+Kroki u góry okna mają numery 1/4…4/4, a przy pierwszym uruchomieniu pod nimi stoi znaczek „Zajmie kilka minut”
+(od 0.3.1-beta). „Pomiń wprowadzenie” i `Esc` zamykają okno.
+
+**Powiadomienia** (od 0.3.1-beta; dzwonek w górnym pasku, po lewej stronie pytajnika)
+
+- Panel zbiera komunikaty programu z godziną: wszystko, co pojawiło się jako powiadomienie na dole okna. „Pokaż też
+  drobne zmiany” dopisuje krótkie potwierdzenia (dodano, usunięto, cofnięto…), które nie są pokazywane jako powiadomienia.
+- „Teraz” na górze panelu pokazuje, co trwa: eksport z procentem, rozpoznawanie mowy, szukanie rytmu, pobieranie nowej
+  wersji. Kropka na dzwonku znaczy, że coś trwa; liczba – ile jest nowych komunikatów od ostatniego otwarcia.
+- Lista mieści 200 ostatnich komunikatów i żyje do zamknięcia programu. „Wyczyść” ją opróżnia; `Esc` zamyka panel.
 
 **Dobrze wiedzieć**
 
@@ -677,6 +712,29 @@ Okno otwiera się samo na komputerze, na którym program nie ma jeszcze ustawie�
 
 ## Zmiany
 
+Clip Snapper 0.3.1-beta (24.12):
+- **Plik upuszczony przy „Nadpisywaniu”.** W logu z 24.12 (01:03 i 01:08) plik przeciągnięty na zajęte miejsce osi czasu
+  trafił na koniec („Brak miejsca – klip dodany na końcu.”), choć „Nadpisywanie” było włączone: przełącznik działał
+  tylko przy przesuwaniu klipów. Teraz plik ląduje tam, gdzie został upuszczony, i ucina to, co leży pod nim.
+- **Zaznaczenie po cięciu.** Po przecięciu zaznaczonego klipu obie części zostają zaznaczone – kolejne cięcie nie tnie
+  już innych ścieżek (np. muzyki).
+- **„Przyciąganie do rytmu”** – osobny przycisk na pasku osi czasu (`Shift`+`N`); klipy, cięcia, kursor i nożyczki
+  trafiają w uderzenia także przy wyłączonym zwykłym przyciąganiu. **„Wykryj rytm”** jest też w menu klipu audio na osi.
+- **Klatki kluczowe obrotu i szerokości** – w podglądzie, w eksporcie i (obrót) w „Montażu do Premiere”.
+- **Powiadomienia** – dzwonek obok pytajnika z panelem komunikatów i tym, co teraz trwa.
+- **Układ „Montażowy”** różni się od „Dwóch podglądów”: „Właściwości” stoją otwarte obok podglądów.
+- **Mieszanie:** lista jest nieczynna, gdy pod klipem nie ma obrazu (wcześniej tylko na najniższej ścieżce); siedem
+  nowych trybów, sprawdzonych na pikselach wyeksportowanego pliku.
+- **Skórka „Ciemny granat”** – granatowa z ciemniejszymi powierzchniami.
+- **Wprowadzenie:** numery kroków i znaczek „Zajmie kilka minut”; wyróżniona informacja o miejscu, które zajmuje cache;
+  trzy nowe zakładki „Jak zacząć” (miejsce na dysku, tnij do rytmu, animuj obraz); nazwa i opis kroku nad animacją.
+- **Drobne:** w dymkach jednoliterowe słowa („i”, „w”, „z”…) nie zostają na końcu wiersza, a klawisz skrótu jest ciemną
+  plakietką na jasnym dymku; odstęp pod przełącznikiem „Montaż / Eksport” taki sam jak między panelami (8 px; było 16 px); ikony na „Do kursora” i
+  „Od kursora”; pole „Początek s” nazywa się „Miejsce na osi”.
+- Adres aktualizacji w programie wskazuje repozytorium pod nową nazwą `mimban-clip-snapper`.
+- Niesprawdzone na Windows (testy działają na wersji linuksowej w Chromium): wygląd nowych elementów w oknie WebView2
+  i eksport obrotu w czasie koderem karty graficznej.
+
 Clip Snapper 0.3.0-beta – nowy folder `mimban_process_beta_0.3.0` (20.12):
 - **Nowy wygląd (23.12).** Stonowany granat, pełne ikony i krój Roboto. Zasady wspólne dla wszystkich ekranów: niebieski
   oznacza to, co wybrane (zakładki, narzędzia, wiersze list i menu); pola do wpisywania są ciemne i wklęsłe, przyciski
@@ -686,7 +744,7 @@ Clip Snapper 0.3.0-beta – nowy folder `mimban_process_beta_0.3.0` (20.12):
   sekwencje, mają czerwony przycisk. Style nowego wyglądu są w `web/look.css`, test w `tests/t_770.py` (kontrast tekstu
   co najmniej 4,5 : 1, napisy przycisków i list mieszczą się po polsku i po angielsku). Oś czasu
   ma jeden kolor tła (#080a10), panele – #131722; ścieżki dzieli cienka linia, a kreski czasu są tylko na podziałce.
-- **Skórki (23.12).** „Opcje” → „Wygląd” → „Skórka”: Granatowa (domyślna), Grafitowa, Czarna, Fioletowa, Neonowa, Szmaragdowa
+- **Skórki (23.12).** „Opcje” → „Wygląd” → „Skórka”: Granatowa (domyślna), Ciemny granat (od 0.3.1-beta), Grafitowa, Czarna, Fioletowa, Neonowa, Szmaragdowa
   i Miedziana, w dwóch grupach: domyślne i kolorowe. Skórka zmienia od razu kolory całego programu i paska tytułu okna (Windows 11), nie zmienia filmu ani kolorów
   klipów. Program ją pamięta, także w nowych projektach. Kolory są w `web/skins.css`, zapisuje je `tools/skins.py`; test `tests/t_780.py`
   mierzy kontrast w każdej skórce.
